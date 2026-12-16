@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import Logo from './Logo'
 
@@ -16,6 +16,11 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 40))
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+  const isHome = pathname === '/'
+  // لو مفيش صفحة قبلها في التاريخ (فتح اللينك مباشرة) نرجع للرئيسية
+  const goBack = () => (window.history.state?.idx > 0 ? navigate(-1) : navigate('/'))
 
   return (
     <motion.header
@@ -31,6 +36,8 @@ export default function Header() {
       >
         <Logo />
 
+        {isHome ? (
+        <>
         <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <NavLink
@@ -67,6 +74,22 @@ export default function Header() {
             </svg>
           </button>
         </div>
+        </>
+        ) : (
+          <motion.button
+            onClick={goBack}
+            whileHover={{ x: 4 }}
+            whileTap={{ scale: 0.9 }}
+            className="flex items-center gap-3 text-xl font-bold text-gold-200"
+          >
+            رجوع
+            <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-gold-400/70 text-gold-300">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </span>
+          </motion.button>
+        )}
       </div>
 
       <AnimatePresence>

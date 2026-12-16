@@ -1,19 +1,35 @@
-import { Outlet } from 'react-router-dom'
-import { MotionConfig } from 'motion/react'
+import { useEffect } from 'react'
+import { useLocation, useOutlet } from 'react-router-dom'
+import { MotionConfig, motion } from 'motion/react'
 import StarryBackground from './StarryBackground'
 import Header from './Header'
 import BottomNav from './BottomNav'
 
 export default function Layout() {
+  const { pathname } = useLocation()
+  const outlet = useOutlet()
+
+  // كل صفحة جديدة تفتح من فوق
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
   return (
     // reducedMotion="user": لو الجهاز مفعّل "تقليل الحركة" الأنيميشن بيهدى تلقائيًا
     <MotionConfig reducedMotion="user">
       <div className="relative min-h-screen overflow-x-clip pb-28">
         <StarryBackground />
         <Header />
-        <main className="mx-auto w-[min(100%-1.5rem,72rem)]">
-          <Outlet />
-        </main>
+        {/* انتقال بين الصفحات: الصفحة الجديدة بتدخل من العمق */}
+        <motion.main
+          key={pathname}
+          initial={{ opacity: 0, scale: 0.96, y: 24 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: 'easeOut' }}
+          className="mx-auto w-[min(100%-1.5rem,72rem)]"
+        >
+          {outlet}
+        </motion.main>
         <BottomNav />
       </div>
     </MotionConfig>

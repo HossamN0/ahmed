@@ -1,11 +1,15 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { motion, useScroll, useTransform } from 'motion/react'
+import { motion } from 'motion/react'
 import ContentCard from '../components/ContentCard'
 import Orb3D from '../components/fx/Orb3D'
+import HeroTitle from '../components/fx/HeroTitle'
 import Mascot from '../components/fx/Mascot'
 import Reveal from '../components/fx/Reveal'
 import Tilt3D from '../components/fx/Tilt3D'
+import useScrollAway from '../components/fx/useScrollAway'
+import { fadeUp } from '../components/fx/fadeUp'
+import SectionHeader from '../components/SectionHeader'
 import { latestContent } from '../data/content'
 
 const quickFilters = [
@@ -15,49 +19,21 @@ const quickFilters = [
   { to: '/activities', label: 'أغاني وأنشطة', icon: '🎵' },
 ]
 
-// كلمة "فانوس" بتنزل حرف حرف (الحروف العربية متصلة، فبنحرّك الكلمة كلها بـ 3D flip)
-function HeroTitle() {
-  return (
-    <motion.h1
-      initial={{ opacity: 0, rotateX: -90, y: -40 }}
-      animate={{ opacity: 1, rotateX: 0, y: 0 }}
-      transition={{ type: 'spring', stiffness: 80, damping: 10, delay: 0.15 }}
-      style={{ transformPerspective: 800 }}
-      className="text-glow-3d text-7xl leading-tight font-extrabold sm:text-9xl"
-    >
-      فانوس
-    </motion.h1>
-  )
-}
-
-const fadeUp = (delay: number) => ({
-  initial: { opacity: 0, y: 30, filter: 'blur(8px)' },
-  animate: { opacity: 1, y: 0, filter: 'blur(0px)' },
-  transition: { duration: 0.7, delay },
-})
-
 export default function HomePage() {
   const [q, setQ] = useState('')
   const navigate = useNavigate()
-  const heroRef = useRef<HTMLElement>(null)
-
-  // الهيرو بيبعد لورا (يصغر ويختفي ويميل) وإنت بتنزل
-  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, 220])
-  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 0.82])
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0])
-  const heroRotX = useTransform(scrollYProgress, [0, 1], [0, 18])
+  const hero = useScrollAway<HTMLElement>()
 
   return (
     <>
       {/* الهيرو */}
       <motion.section
-        ref={heroRef}
-        style={{ y: heroY, scale: heroScale, opacity: heroOpacity, rotateX: heroRotX, transformPerspective: 1200 }}
+        ref={hero.ref}
+        style={hero.style}
         className="pt-10 text-center"
       >
         <div className="flex items-center justify-center gap-2">
-          <HeroTitle />
+          <HeroTitle text="فانوس" className="text-7xl sm:text-9xl" />
           <Mascot className="h-28 sm:h-48" />
         </div>
         <motion.p {...fadeUp(0.6)} className="mt-2 text-2xl font-extrabold sm:text-4xl">
@@ -120,23 +96,7 @@ export default function HomePage() {
 
       {/* أحدث المحتوى */}
       <section className="mx-auto mt-14 max-w-5xl">
-        <Reveal>
-          <div className="mb-4 flex items-end justify-between">
-            <h2 className="text-3xl font-extrabold">
-              أحدث المحتوى{' '}
-              <motion.span
-                className="inline-block text-gold-400"
-                animate={{ rotate: 360, scale: [1, 1.3, 1] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-              >
-                ★
-              </motion.span>
-            </h2>
-            <Link to="/videos" className="text-gold-200 transition hover:-translate-x-1 hover:text-gold-300">
-              عرض الكل ‹
-            </Link>
-          </div>
-        </Reveal>
+        <SectionHeader title="أحدث المحتوى" moreTo="/videos" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {latestContent.map((item, i) => (
             <Reveal key={item.id} delay={i * 0.12} className="h-full">

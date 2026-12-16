@@ -1,11 +1,13 @@
 import type { ContentItem } from '../data/content'
 import Tilt3D from './fx/Tilt3D'
 
-export default function ContentCard({ item }: { item: ContentItem }) {
+// variant="lesson": شكل كروت الدروس (العنوان في النص، والمدة بساعة على الشمال)
+export default function ContentCard({ item, variant = 'default' }: { item: ContentItem; variant?: 'default' | 'lesson' }) {
+  const lesson = variant === 'lesson'
   return (
     <Tilt3D className="h-full">
       <article className="glass-gold group h-full cursor-pointer overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_20px_50px_-10px_rgb(255_201_40/.45)]">
-        <div className="relative aspect-[2.4/1] overflow-hidden">
+        <div className={`relative ${lesson ? 'aspect-[1.68/1]' : 'aspect-[2.4/1]'} overflow-hidden`}>
           <img src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
           <span
             style={{ transform: 'translateZ(50px)' }}
@@ -13,9 +15,16 @@ export default function ContentCard({ item }: { item: ContentItem }) {
           >
             ▶
           </span>
-          <span className="absolute right-2 bottom-2 rounded-full bg-white/90 px-2.5 text-sm font-bold text-night-900">{item.duration}</span>
+          {lesson ? (
+            // مقاسه نسبة من الصورة عشان يغطي أي مدة مرسومة في الصورة المؤقتة
+            <span className="absolute bottom-[1.5%] left-[1.5%] flex h-[19%] w-[30%] items-center justify-center gap-1 rounded-full border border-gold-300/60 bg-night-900 text-sm font-bold sm:text-base">
+              {item.duration} <span aria-hidden>🕒</span>
+            </span>
+          ) : (
+            <span className="absolute right-2 bottom-2 rounded-full bg-white/90 px-2.5 text-sm font-bold text-night-900">{item.duration}</span>
+          )}
         </div>
-        <div className="p-3" style={{ transform: 'translateZ(30px)' }}>
+        <div className={`p-3 ${lesson ? 'text-center' : ''}`} style={{ transform: 'translateZ(30px)' }}>
           <h3 className="text-xl font-extrabold">{item.title}</h3>
           <p className="text-sm text-white/70">{item.tags.join(' • ')}</p>
         </div>
