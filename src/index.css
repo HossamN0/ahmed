@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@import "@fontsource-variable/baloo-bhaijaan-2";
+
+@theme {
+  --font-sans: "Baloo Bhaijaan 2 Variable", system-ui, sans-serif;
+  --color-night-950: #070b2e;
+  --color-night-900: #0b1242;
+  --color-night-800: #121a5c;
+  --color-night-700: #1b2577;
+  --color-gold-100: #fff6d6;
+  --color-gold-200: #ffe9a3;
+  --color-gold-300: #ffd95c;
+  --color-gold-400: #ffc928;
+  --color-gold-500: #f5b301;
+  --color-gold-600: #d48f00;
+  --color-lilac: #c9b8ff;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-night-950);
+  color: white;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* زرار ذهبي لامع */
+.btn-gold {
+  background: linear-gradient(180deg, var(--color-gold-300), var(--color-gold-500));
+  color: var(--color-night-900);
+  box-shadow: 0 0 18px rgb(255 201 40 / .45), inset 0 2px 0 rgb(255 255 255 / .5);
+}
+/* إطار شفاف بحافة ذهبية */
+.glass-gold {
+  background: rgb(11 18 66 / .55);
+  border: 1.5px solid rgb(255 201 40 / .55);
+  box-shadow: 0 0 14px rgb(255 201 40 / .15);
+  backdrop-filter: blur(6px);
+}
+/* نص ذهبي متوهج */
+.text-glow {
+  background: linear-gradient(180deg, #fffbe8 0%, var(--color-gold-200) 45%, var(--color-gold-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 0 var(--color-gold-600)) drop-shadow(0 0 18px rgb(255 201 40 / .5));
+}
+
+@keyframes twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+@keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+.animate-twinkle { animation: twinkle 3s ease-in-out infinite; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+/* صورة الشخصية: تنعيم الحواف عشان تندمج مع الخلفية */
+.mascot-img {
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 55%, transparent 72%);
+}
