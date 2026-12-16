@@ -4,6 +4,7 @@ import { MotionConfig, motion } from 'motion/react'
 import StarryBackground from './StarryBackground'
 import Header from './Header'
 import BottomNav from './BottomNav'
+import MagicTrail from './fx/MagicTrail'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -31,6 +32,7 @@ export default function Layout() {
           {outlet}
         </motion.main>
         <BottomNav />
+        <MagicTrail />
       </div>
     </MotionConfig>
   )

@@ -79,3 +79,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* الماوس: عصاية سحرية بنجمة (على الأجهزة اللي فيها ماوس بس) */
+@media (pointer: fine) {
+  html, body { cursor: url('/cursor/wand.svg') 8 7, auto; }
+  a, button, [role='button'], label, summary, .cursor-pointer {
+    cursor: url('/cursor/wand-hover.svg') 9 8, pointer !important;
+  }
+  input, textarea { cursor: text; }
+}

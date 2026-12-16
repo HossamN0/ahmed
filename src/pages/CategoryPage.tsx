@@ -4,32 +4,17 @@ import LearningPath from '../components/LearningPath'
 import LessonCard from '../components/LessonCard'
 import SectionHeader from '../components/SectionHeader'
 import TopicTile from '../components/TopicTile'
-import HeroTitle from '../components/fx/HeroTitle'
-import Mascot from '../components/fx/Mascot'
+import PageHero from '../components/PageHero'
 import Reveal from '../components/fx/Reveal'
 import { fadeUp } from '../components/fx/fadeUp'
-import useScrollAway from '../components/fx/useScrollAway'
 import { getCategory } from '../data/categories'
 import ComingSoon from './ComingSoon'
-
-const decorColors = ['text-sky-400', 'text-rose-400', 'text-green-400', 'text-gold-300', 'text-teal-300', 'text-red-400', 'text-violet-300']
-// أماكن الرموز حوالين العنوان (نسبة من عرض/طول الجزء اللي فوق)
-const decorSpots = [
-  { top: '16%', left: '12%' },
-  { top: '12%', left: '80%' },
-  { top: '55%', left: '6%' },
-  { top: '60%', left: '90%' },
-  { top: '78%', left: '22%' },
-  { top: '30%', left: '94%' },
-  { top: '82%', left: '72%' },
-]
 
 const ENGLISH_COLORS = ['#ffd95c', '#ffd95c', '#4cc3ff', '#5be37a', '#ff8ad8', '#c48bff', '#ff9b3d']
 
 export default function CategoryPage() {
   const { category: slug } = useParams()
   const cat = getCategory(slug)
-  const hero = useScrollAway<HTMLElement>()
   if (!cat) return <ComingSoon />
 
   const circles = cat.topicShape === 'circle'
@@ -37,32 +22,7 @@ export default function CategoryPage() {
 
   return (
     <>
-      {/* الهيرو */}
-      <motion.section ref={hero.ref} style={hero.style} className="relative pt-10 text-center">
-        {cat.decor.map((d, i) => (
-          <motion.span
-            key={i}
-            aria-hidden
-            initial={{ opacity: 0, scale: 0 }}
-            animate={{ opacity: 1, scale: 1, y: [0, -16, 0], rotate: [0, i % 2 ? 12 : -12, 0] }}
-            transition={{
-              opacity: { delay: 0.8 + i * 0.1 },
-              scale: { type: 'spring', delay: 0.8 + i * 0.1 },
-              y: { duration: 3 + i * 0.4, repeat: Infinity, ease: 'easeInOut' },
-              rotate: { duration: 4 + i * 0.3, repeat: Infinity, ease: 'easeInOut' },
-            }}
-            style={decorSpots[i % decorSpots.length]}
-            className={`pointer-events-none absolute text-3xl font-extrabold drop-shadow-[0_4px_0_rgb(0_0_0/.35)] sm:text-5xl ${decorColors[i % decorColors.length]}`}
-          >
-            {d}
-          </motion.span>
-        ))}
-
-        <div className="flex items-center justify-center gap-2">
-          <HeroTitle text={cat.title} className="max-w-[14ch] text-5xl sm:text-7xl lg:text-8xl" />
-          <Mascot className="h-24 shrink-0 sm:h-40" />
-        </div>
-
+      <PageHero title={cat.title} decor={cat.decor} subtitle={cat.subtitle}>
         {cat.tagline && (
           <motion.p {...fadeUp(0.5)} dir="ltr" className="mt-1 text-4xl font-extrabold sm:text-6xl">
             <span className="text-gold-100">Let’s Learn </span>
@@ -86,10 +46,7 @@ export default function CategoryPage() {
             <span className="text-gold-300/70"> •••</span>
           </motion.p>
         )}
-        <motion.p {...fadeUp(0.7)} className="mt-3 text-lg text-lilac sm:text-xl">
-          ••• {cat.subtitle} •••
-        </motion.p>
-      </motion.section>
+      </PageHero>
 
       {/* المواضيع */}
       <section className={`mx-auto mt-10 flex flex-wrap justify-center gap-y-6 ${circles ? '' : 'max-w-5xl'}`}>
