@@ -57,3 +57,25 @@ body {
   -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 72%);
   mask-image: radial-gradient(ellipse at center, #000 55%, transparent 72%);
 }
+
+/* نص مجسّم 3D: طبقات ضل متراكمة بتعمل عمق */
+.text-3d {
+  color: #fff7d1;
+  text-shadow:
+    0 1px 0 #f0b400, 0 2px 0 #e3a600, 0 3px 0 #d69900, 0 4px 0 #c98c00,
+    0 5px 0 #bb7f00, 0 6px 0 #a87000, 0 10px 14px rgb(0 0 0 / .45);
+}
+.text-glow-3d {
+  background: linear-gradient(180deg, #fffbe8 0%, var(--color-gold-200) 40%, var(--color-gold-400) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(0 1px 0 #e9a800) drop-shadow(0 1px 0 #d89a00) drop-shadow(0 1px 0 #c98c00)
+    drop-shadow(0 1px 0 #b87e00) drop-shadow(0 1px 0 #a66f00) drop-shadow(0 1px 0 #946200)
+    drop-shadow(0 8px 10px rgb(0 0 0 / .5)) drop-shadow(0 0 22px rgb(255 201 40 / .45));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

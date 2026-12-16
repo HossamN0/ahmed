@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import Logo from './Logo'
 
 const links = [
@@ -12,10 +13,22 @@ const links = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  const { scrollY } = useScroll()
+  useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 40))
 
   return (
-    <header className="sticky top-3 z-30 mx-auto w-[min(100%-1.5rem,72rem)]">
-      <div className="glass-gold flex items-center justify-between gap-4 rounded-full px-5 py-2.5">
+    <motion.header
+      initial={{ y: -100, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ type: 'spring', stiffness: 90, damping: 14 }}
+      className="sticky top-3 z-30 mx-auto w-[min(100%-1.5rem,72rem)]"
+    >
+      <div
+        className={`glass-gold flex items-center justify-between gap-4 rounded-full px-5 transition-all duration-300 ${
+          scrolled ? 'bg-night-900/85 py-1.5 shadow-[0_10px_40px_rgb(0_0_0/.5)]' : 'py-2.5'
+        }`}
+      >
         <Logo />
 
         <nav className="hidden items-center gap-1 md:flex">
@@ -25,18 +38,23 @@ export default function Header() {
               to={l.to}
               end
               className={({ isActive }) =>
-                `rounded-full px-4 py-1.5 text-lg font-bold transition ${
-                  isActive ? 'btn-gold' : 'text-gold-200 hover:text-gold-300'
+                `relative rounded-full px-4 py-1.5 text-lg font-bold transition ${
+                  isActive ? 'text-night-900' : 'text-gold-200 hover:-translate-y-0.5 hover:text-gold-300'
                 }`
               }
             >
-              {l.label}
+              {({ isActive }) => (
+                <>
+                  {isActive && <motion.span layoutId="top-pill" className="btn-gold absolute inset-0 -z-10 rounded-full" />}
+                  {l.label}
+                </>
+              )}
             </NavLink>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link to="/register" className="btn-gold hidden rounded-full px-5 py-1.5 text-lg font-extrabold sm:block">
+          <Link to="/register" className="btn-gold hidden rounded-full px-5 py-1.5 text-lg font-extrabold transition hover:scale-105 hover:shadow-[0_0_30px_rgb(255_201_40/.8)] active:scale-95 sm:block">
             ★ سجّل الآن
           </Link>
           <button
@@ -51,8 +69,15 @@ export default function Header() {
         </div>
       </div>
 
+      <AnimatePresence>
       {open && (
-        <div className="glass-gold mt-2 flex flex-col gap-1 rounded-3xl p-3 md:hidden">
+        <motion.div
+          initial={{ opacity: 0, y: -20, scale: 0.95, rotateX: -20 }}
+          animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+          exit={{ opacity: 0, y: -20, scale: 0.95 }}
+          style={{ transformPerspective: 800, transformOrigin: 'top' }}
+          className="glass-gold mt-2 flex flex-col gap-1 rounded-3xl bg-night-900/90 p-3"
+        >
           {links.map((l) => (
             <NavLink key={l.to} to={l.to} end onClick={() => setOpen(false)} className="rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
               {l.label}
@@ -61,8 +86,9 @@ export default function Header() {
           <Link to="/register" onClick={() => setOpen(false)} className="btn-gold mt-1 rounded-full px-4 py-2 text-center text-lg font-extrabold">
             ★ سجّل الآن
           </Link>
-        </div>
+        </motion.div>
       )}
-    </header>
+      </AnimatePresence>
+    </motion.header>
   )
 }
