@@ -19,4 +19,8 @@ export const clock = (s: number) => `\u2066${ar(Math.floor(s / 60))}:${ar(Math.f
 export const durationLabel = (s: number) => (s < 120 ? clock(s) : minutesLabel(Math.round(s / 60)))
 
 // لينك أي حاجة في Fun (الأناشيد بتشتغل على طول)
-export const funItemLink = (it: { section: string; slug: string }) => `/fun/${it.section}?${it.section === 'songs' ? 'play' : 'item'}=${it.slug}`
+export const funItemLink = (it: { section: string; slug: string }) =>
+  it.section === 'songs' ? `/fun/songs?play=${it.slug}` : it.section === 'cartoons' ? `/fun/cartoons/${it.slug}` : `/fun/${it.section}?item=${it.slug}`
+
+// بحث عربي: من غير فرق بين أ إ آ ا، ولا ة ه، ولا ى ي
+export const norm = (s: string) => s.trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')

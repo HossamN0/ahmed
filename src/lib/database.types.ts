@@ -85,6 +85,46 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"fun_episode_scenes": {
+                  Row: {
+                    "item_id": string,"number": number,"scenes": (string)[]
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"number": number,"scenes": (string)[]
+                  }
+                  Update: {
+                    "item_id"?: string,"number"?: number,"scenes"?: (string)[]
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fun_episode_scenes_item_id_number_fkey"
+      columns: ["item_id","number"]
+isOneToOne: true
+      referencedRelation: "fun_episodes"
+      referencedColumns: ["item_id","number"]
+    }
+                  ]
+                },"fun_episodes": {
+                  Row: {
+                    "item_id": string,"number": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"number": number,"title": string
+                  }
+                  Update: {
+                    "item_id"?: string,"number"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fun_episodes_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "fun_items"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"fun_items": {
                   Row: {
                     "age_max": number,"age_min": number,"artist": string | null,"badge": string | null,"category": string,"featured": boolean,"free": boolean,"id": string,"image": string,"rating": number | null,"seconds": number,"section": string,"slug": string,"sort": number,"subtitle": string | null,"title": string
@@ -339,6 +379,26 @@ isOneToOne: false
 isOneToOne: false
       referencedRelation: "plans"
       referencedColumns: ["slug"]
+    }
+                  ]
+                },"watch_history": {
+                  Row: {
+                    "episode": number,"item_id": string,"scene": number,"total": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "episode": number,"item_id": string,"scene": number,"total": number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "episode"?: number,"item_id"?: string,"scene"?: number,"total"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "watch_history_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "fun_items"
+      referencedColumns: ["id"]
     }
                   ]
                 }

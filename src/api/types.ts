@@ -163,3 +163,5 @@ export type FunItem = {
 export type FunHub = { sections: FunSection[]; featured: FunItem[] }
 export type FunSectionData = { section: FunSection; categories: FunCategory[]; items: FunItem[] }
 export type Lyric = { t: number; line: string }
+export type FunEpisode = { number: number; title: string }
+export type FunItemData = { item: FunItem; section: FunSection; episodes: FunEpisode[]; related: FunItem[] }

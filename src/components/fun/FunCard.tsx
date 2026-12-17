@@ -12,6 +12,7 @@ export default function FunCard({
   active,
   playing,
   done,
+  doneLabel = '⭐ سمعتها',
   meta,
   onClick,
 }: {
@@ -21,6 +22,7 @@ export default function FunCard({
   active?: boolean
   playing?: boolean
   done?: boolean
+  doneLabel?: string
   meta?: React.ReactNode // بدل السطر اللي تحت (للصفحة الرئيسية)
   onClick: () => void
 }) {
@@ -48,7 +50,7 @@ export default function FunCard({
             {item.free && (
               <span className="absolute top-0 left-0 rounded-br-2xl bg-gradient-to-b from-rose-500 to-red-700 px-3 py-0.5 text-sm font-extrabold shadow-[0_4px_10px_rgb(0_0_0/.4)] sm:text-base">★ مجاني</span>
             )}
-            {done && <span className="absolute top-1.5 right-1.5 rounded-full bg-green-500 px-2 py-0.5 text-xs font-extrabold shadow-[0_0_12px_#22c55e]">⭐ سمعتها</span>}
+            {done && <span className="absolute top-1.5 right-1.5 rounded-full bg-green-500 px-2 py-0.5 text-xs font-extrabold shadow-[0_0_12px_#22c55e]">{doneLabel}</span>}
             <span
               className={`absolute right-[3%] bottom-[5%] grid aspect-square w-[17%] min-w-10 place-items-center rounded-full border-2 border-gold-100 text-xl text-white shadow-[0_0_24px_rgb(255_201_40/.8)] transition group-hover:scale-125 sm:text-2xl ${
                 locked ? 'bg-night-900/90' : 'bg-[radial-gradient(circle_at_35%_30%,#fff3b0,#ffc928_50%,#e09a00)]'

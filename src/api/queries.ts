@@ -13,6 +13,8 @@ import type {
   ListItem,
   Plan,
   FunCategory,
+  FunEpisode,
+  FunItemData,
   FunHub,
   FunItem,
   FunSection,
@@ -314,3 +316,25 @@ export const useFunHub = () => useQuery({ queryKey: ['funHub'], queryFn: fetchFu
 export const useFunSection = (slug = '') => useQuery({ queryKey: ['funSection', slug], queryFn: () => fetchFunSection(slug), enabled: !!slug })
 export const useFunMedia = (itemId: string | undefined, enabled: boolean) =>
   useQuery({ queryKey: ['scenes', 'fun', itemId], queryFn: () => fetchFunMedia(itemId!), enabled: !!itemId && enabled, staleTime: 50 * 60_000 })
+
+// صفحة عنصر واحد (مسلسل كرتون): الحلقات + حاجات شبهه
+const fetchFunItem = async (section: string, slug: string): Promise<FunItemData | null> => {
+  const [sec, items] = await Promise.all([
+    supabase.from('fun_sections').select('*').eq('slug', section).maybeSingle(),
+    supabase.from('fun_items').select('*').eq('section', section).order('sort'),
+  ])
+  const s = must(sec)
+  const all = must(items).map(toFunItem)
+  const item = all.find((x) => x.slug === slug)
+  if (!s || !item) return null
+  const eps = must(await supabase.from('fun_episodes').select('number, title').eq('item_id', item.id).order('number'))
+  return { item, section: toFunSection(s), episodes: eps as FunEpisode[], related: all.filter((x) => x.id !== item.id).slice(0, 3) }
+}
+
+// مشاهد الحلقة — null لو مقفولة
+const fetchEpisodeScenes = async (itemId: string, n: number) =>
+  must(await supabase.from('fun_episode_scenes').select('scenes').eq('item_id', itemId).eq('number', n).maybeSingle())?.scenes ?? null
+
+export const useFunItem = (section: string, slug = '') => useQuery({ queryKey: ['funItem', section, slug], queryFn: () => fetchFunItem(section, slug), enabled: !!slug })
+export const useEpisodeScenes = (itemId: string | undefined, n: number, enabled: boolean) =>
+  useQuery({ queryKey: ['scenes', 'episode', itemId, n], queryFn: () => fetchEpisodeScenes(itemId!, n), enabled: !!itemId && enabled })

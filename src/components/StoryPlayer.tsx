@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import type { Story } from '../api/types'
 import { hush, narrate } from '../lib/sound'
 
 // مدة تقديرية لكل مشهد (لو الراوي مش شغال بنمشي بيها)
@@ -17,13 +16,33 @@ const CAMERA = [
 
 // مشغّل القصة: صورة بتتحرك + ترجمة + راوي، بدل الفيديو لحد ما الفيديوهات الحقيقية تترفع
 // scenes = نص القصة (جاي من قاعدة البيانات، وبيبقى فاضي لو القصة مقفولة)
-export default function StoryPlayer({ story, scenes, locked, loading = false, onDone }: { story: Story; scenes: string[]; locked: boolean; loading?: boolean; onDone: () => void }) {
+export default function StoryPlayer({
+  story,
+  scenes,
+  locked,
+  loading = false,
+  onDone,
+  startScene = 0,
+  onScene,
+  endText = 'انتهت الحكاية ✨ جاوب سؤال الحلقة تحت',
+  lockedText = 'القصة دي للمشتركين',
+}: {
+  story: { imageWide: string; free: boolean }
+  scenes: string[]
+  locked: boolean
+  loading?: boolean
+  onDone: () => void
+  startScene?: number // نكمّل من المكان اللي وقفنا فيه
+  onScene?: (scene: number, total: number) => void // بيتنادى مع كل مشهد بيبدأ
+  endText?: string
+  lockedText?: string
+}) {
   const durations = scenes.map(estimate)
   const total = durations.reduce((a, b) => a + b, 0)
   const before = (i: number) => durations.slice(0, i).reduce((a, b) => a + b, 0)
 
   const [playing, setPlaying] = useState(false)
-  const [scene, setScene] = useState(0)
+  const [scene, setScene] = useState(() => Math.min(startScene, Math.max(0, scenes.length - 1)))
   const [ended, setEnded] = useState(false)
   const [muted, setMuted] = useState(false)
   const [inScene, setInScene] = useState(0)
@@ -33,6 +52,7 @@ export default function StoryPlayer({ story, scenes, locked, loading = false, on
   // كل مرة المشهد يتغيّر وهو شغّال: الراوي يقرا، ولما يخلص نروح للي بعده
   useEffect(() => {
     if (!playing) return
+    onScene?.(scene, scenes.length)
     const my = ++token.current
     const started = performance.now()
     const next = () => {
@@ -156,7 +176,7 @@ export default function StoryPlayer({ story, scenes, locked, loading = false, on
             )}
             {ended && (
               <motion.p key="end" initial={{ scale: 0 }} animate={{ scale: 1 }} className="text-glow text-lg font-extrabold sm:text-4xl">
-                انتهت الحكاية ✨ جاوب سؤال الحلقة تحت
+                {endText}
               </motion.p>
             )}
           </AnimatePresence>
@@ -198,7 +218,7 @@ export default function StoryPlayer({ story, scenes, locked, loading = false, on
               <motion.div animate={{ rotate: [-8, 8, -8] }} transition={{ duration: 1.6, repeat: Infinity }} className="text-6xl sm:text-7xl">
                 🔒
               </motion.div>
-              <p className="mt-2 text-xl font-extrabold sm:text-3xl">القصة دي للمشتركين</p>
+              <p className="mt-2 text-xl font-extrabold sm:text-3xl">{lockedText}</p>
               <p className="text-sm text-lilac sm:text-base">اشترك وافتح كل القصص والدروس</p>
               <Link to="/subscribe" className="btn-gold mt-3 inline-block rounded-full px-6 py-2 text-lg font-extrabold">
                 ★ اشترك دلوقتي
