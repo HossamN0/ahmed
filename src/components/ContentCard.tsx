@@ -1,11 +1,11 @@
+import { Link } from 'react-router-dom'
 import type { ContentItem } from '../data/content'
 import Tilt3D from './fx/Tilt3D'
 
 // variant="lesson": شكل كروت الدروس (العنوان في النص، والمدة بساعة على الشمال)
 export default function ContentCard({ item, variant = 'default' }: { item: ContentItem; variant?: 'default' | 'lesson' }) {
   const lesson = variant === 'lesson'
-  return (
-    <Tilt3D className="h-full">
+  const card = (
       <article className="glass-gold group h-full cursor-pointer overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_20px_50px_-10px_rgb(255_201_40/.45)]">
         <div className={`relative ${lesson ? 'aspect-[1.68/1]' : 'aspect-[2.4/1]'} overflow-hidden`}>
           <img src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
@@ -29,6 +29,6 @@ export default function ContentCard({ item, variant = 'default' }: { item: Conte
           <p className="text-sm text-white/70">{item.tags.join(' • ')}</p>
         </div>
       </article>
-    </Tilt3D>
   )
+  return <Tilt3D className="h-full">{item.to ? <Link to={item.to} className="block h-full">{card}</Link> : card}</Tilt3D>
 }

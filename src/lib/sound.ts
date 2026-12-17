@@ -36,3 +36,23 @@ export function speak(text: string, lang: 'ar-SA' | 'en-US') {
   if (voice) u.voice = voice
   synth.speak(u)
 }
+
+// قراءة جملة طويلة (للقصص) وبينادي onEnd لما الراوي يخلص — بيرجّع false لو مفيش صوت
+export function narrate(text: string, onEnd: () => void) {
+  if (!('speechSynthesis' in window)) return false
+  const synth = window.speechSynthesis
+  synth.cancel()
+  const u = new SpeechSynthesisUtterance(text)
+  u.lang = 'ar-SA'
+  u.rate = 0.9
+  u.pitch = 1.1
+  const voice = synth.getVoices().find((v) => v.lang.replace('_', '-').startsWith('ar'))
+  if (voice) u.voice = voice
+  u.onend = onEnd
+  synth.speak(u)
+  return true
+}
+
+export function hush() {
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+}

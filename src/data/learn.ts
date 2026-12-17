@@ -17,7 +17,7 @@ export const learnCategories: LearnCategory[] = [
 ]
 
 export const featuredLessons: ContentItem[] = [
-  { id: 'prophet-ishaq', title: 'قصة إسحاق عليه السلام', tags: ['قصص الأنبياء', '٤٥ دقيقة'], duration: '٠٨:٤٥', thumbnail: '/img/learn/lesson-ishaq.jpg' },
-  { id: 'arabic-letters', title: 'حروف العربية', tags: ['لغة عربية', 'للمبتدئين'], duration: '٠٦:٢٠', thumbnail: '/img/learn/lesson-arabic-letters.jpg' },
-  { id: 'fun-numbers', title: 'أرقام ممتعة', tags: ['رياضيات', 'أطفال'], duration: '٠٥:٣٠', thumbnail: '/img/learn/lesson-numbers.jpg' },
+  { id: 'prophet-ishaq', title: 'قصة إسحاق عليه السلام', tags: ['قصص الأنبياء', '٤٥ دقيقة'], duration: '٠٨:٤٥', thumbnail: '/img/learn/lesson-ishaq.jpg', to: '/learn/islamic-stories/prophets/ishaq' },
+  { id: 'arabic-letters', title: 'حروف العربية', tags: ['لغة عربية', 'للمبتدئين'], duration: '٠٦:٢٠', thumbnail: '/img/learn/lesson-arabic-letters.jpg', to: '/learn/arabic/letters' },
+  { id: 'fun-numbers', title: 'أرقام ممتعة', tags: ['رياضيات', 'أطفال'], duration: '٠٥:٣٠', thumbnail: '/img/learn/lesson-numbers.jpg', to: '/learn/math/numbers' },
 ]

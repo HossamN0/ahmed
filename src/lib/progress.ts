@@ -28,14 +28,18 @@ function write(next: Store) {
   listeners.forEach((l) => l())
 }
 
+const subscribe = (l: () => void) => {
+  listeners.add(l)
+  return () => {
+    listeners.delete(l)
+  }
+}
+
+// كل التقدّم (لصفحات القوايم اللي محتاجة تعرف كذا درس مرة واحدة)
+export const useAllProgress = () => useSyncExternalStore(subscribe, read)
+
 export function useLessonProgress(lessonKey: string) {
-  const store = useSyncExternalStore(
-    (l) => {
-      listeners.add(l)
-      return () => listeners.delete(l)
-    },
-    read,
-  )
+  const store = useAllProgress()
   const done = store[lessonKey] ?? {}
   const complete = useCallback(
     (activity: Activity, stars = 3) => {

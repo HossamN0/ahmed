@@ -5,6 +5,7 @@ export type ContentItem = {
   tags: string[]
   duration: string
   thumbnail: string
+  to?: string // رابط الصفحة لو موجودة
 }
 
 export const latestContent: ContentItem[] = [
