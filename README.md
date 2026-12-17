@@ -1,32 +1,57 @@
-# React + TypeScript + Vite
+# فانوس
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+منصة تعليمية وترفيهية للأطفال (٣–٨ سنوات): React + Vite + TypeScript + Tailwind، والباك إند Supabase.
 
-Currently, two official plugins are available:
+كل المحتوى (الأقسام، المواضيع، الأرقام والحروف، الدروس، القصص، نصوص الصفحات، والصور) جاي من Supabase.
+تقدّم الطفل والاشتراك متخزّنين في قاعدة البيانات كمان.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## التشغيل على جهازك
 
-## React Compiler
+محتاج Node 20+ و Docker.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npx supabase start          # بيشغّل Supabase محلي (أول مرة بياخد وقت)
+npx supabase db reset       # بيعمل الجداول ويملا البيانات ويرفع الصور
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+`npx supabase status` بيطلع لك الـ API URL والـ Publishable key. حطهم في `.env.local` (شوف `.env.example`)، وبعدين:
+
+```bash
+npm run dev
+```
+
+## الرفع على مشروع Supabase حقيقي
+
+```bash
+npx supabase link --project-ref <project-ref>
+npx supabase db push                # الجداول والصلاحيات
+npx supabase db push --include-seed # أول مرة بس: البيانات الأولية
+npx supabase seed buckets --remote  # الصور
+```
+
+من لوحة Supabase: Authentication ← Sign In / Providers ← فعّل **Anonymous sign-ins** (كل زائر بياخد حساب ضيف علشان تقدّمه يتحفظ).
+
+وفي الاستضافة حط `VITE_SUPABASE_URL` و `VITE_SUPABASE_PUBLISHABLE_KEY`.
+
+## فين إيه
+
+| المكان | فيه إيه |
+| --- | --- |
+| `supabase/migrations/` | الجداول والصلاحيات (RLS) |
+| `supabase/seed.sql` | البيانات الأولية |
+| `supabase/media/` | الصور اللي بتترفع على باكت `media` |
+| `src/api/queries.ts` | كل قراءة البيانات (react-query) |
+| `src/lib/progress.ts` | حفظ تقدّم الطفل |
+| `src/lib/access.ts` | الاشتراك |
+
+## تعديل المحتوى
+
+المحتوى بيتعدّل من لوحة Supabase (Table Editor) أو بـ SQL، والصور من Storage ← `media`.
+الموقع نفسه مش بيقدر يكتب على المحتوى؛ بيقرا بس.
+
+بعد أي تعديل على الجداول حدّث الأنواع:
+
+```bash
+npx supabase gen types typescript --local > src/lib/database.types.ts
+```

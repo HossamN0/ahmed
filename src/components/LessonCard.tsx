@@ -1,4 +1,4 @@
-import type { Lesson } from '../data/categories'
+import type { Lesson } from '../api/types'
 import Tilt3D from './fx/Tilt3D'
 
 function Stars({ n }: { n: number }) {

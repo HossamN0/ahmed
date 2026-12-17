@@ -1,5 +1,5 @@
 import { motion } from 'motion/react'
-import type { Category, PathStep } from '../data/categories'
+import type { LearningPathData, PathStep } from '../api/types'
 
 function Node({ step, index }: { step: PathStep; index: number }) {
   const current = step.state === 'current'
@@ -35,7 +35,7 @@ function Node({ step, index }: { step: PathStep; index: number }) {
 }
 
 // مسار التقدّم: الخط بيترسم مع الـ scroll، والنقط بتظهر واحدة ورا التانية
-export default function LearningPath({ path }: { path: NonNullable<Category['path']> }) {
+export default function LearningPath({ path }: { path: LearningPathData }) {
   return (
     <section className="glass-gold mx-auto mt-14 max-w-5xl rounded-[2rem] p-5">
       <div className="mb-3 flex flex-wrap items-end justify-between gap-2">
@@ -71,8 +71,8 @@ export default function LearningPath({ path }: { path: NonNullable<Category['pat
             className="relative z-10 shrink-0"
           >
             <img
-              src={`/img/learn/reward-${path.reward}.png`}
-              alt={path.reward === 'chest' ? 'كنز' : 'كأس'}
+              src={path.rewardImage}
+              alt="الجايزة"
               className="h-20 w-auto [mask-image:radial-gradient(ellipse,#000_55%,transparent_72%)] drop-shadow-[0_0_20px_rgb(255_201_40/.8)] sm:h-24"
             />
           </motion.div>

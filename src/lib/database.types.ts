@@ -1,0 +1,347 @@
+
+export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+
+export type Database = {
+  
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
+          Tables: {
+            "categories": {
+                  Row: {
+                    "decor": (string)[],"headline": string | null,"lessons_layout": string,"orb_image": string,"path": Json | null,"short_title": string,"slug": string,"sort": number,"subtitle": string,"tagline_en": string | null,"title": string,"topic_shape": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"orb_image": string,"path"?: Json | null,"short_title": string,"slug": string,"sort"?: number,"subtitle": string,"tagline_en"?: string | null,"title": string,"topic_shape"?: string
+                  }
+                  Update: {
+                    "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"orb_image"?: string,"path"?: Json | null,"short_title"?: string,"slug"?: string,"sort"?: number,"subtitle"?: string,"tagline_en"?: string | null,"title"?: string,"topic_shape"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"content_items": {
+                  Row: {
+                    "duration": string | null,"id": string,"link": string | null,"section": string,"sort": number,"tags": (string)[],"thumbnail": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "duration"?: string | null,"id": string,"link"?: string | null,"section": string,"sort"?: number,"tags"?: (string)[],"thumbnail": string,"title": string
+                  }
+                  Update: {
+                    "duration"?: string | null,"id"?: string,"link"?: string | null,"section"?: string,"sort"?: number,"tags"?: (string)[],"thumbnail"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"count_nouns": {
+                  Row: {
+                    "emoji": string,"id": number,"many": string,"one": string,"two": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "emoji": string,"id": number,"many": string,"one": string,"two": string
+                  }
+                  Update: {
+                    "emoji"?: string,"id"?: number,"many"?: string,"one"?: string,"two"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"lessons": {
+                  Row: {
+                    "access": string | null,"category_slug": string,"duration": string | null,"id": string,"link": string | null,"meta": (string)[],"sort": number,"thumb_has_ui": boolean,"thumbnail": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "access"?: string | null,"category_slug": string,"duration"?: string | null,"id": string,"link"?: string | null,"meta"?: (string)[],"sort"?: number,"thumb_has_ui"?: boolean,"thumbnail": string,"title": string
+                  }
+                  Update: {
+                    "access"?: string | null,"category_slug"?: string,"duration"?: string | null,"id"?: string,"link"?: string | null,"meta"?: (string)[],"sort"?: number,"thumb_has_ui"?: boolean,"thumbnail"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "lessons_category_slug_fkey"
+      columns: ["category_slug"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["slug"]
+    }
+                  ]
+                },"progress": {
+                  Row: {
+                    "activity": string,"lesson_key": string,"stars": number,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity": string,"lesson_key": string,"stars": number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "activity"?: string,"lesson_key"?: string,"stars"?: number,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"site_blocks": {
+                  Row: {
+                    "key": string,"value": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "key": string,"value": NonNullable<Json>
+                  }
+                  Update: {
+                    "key"?: string,"value"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"stories": {
+                  Row: {
+                    "activity": NonNullable<Json>,"age_max": number,"age_min": number,"coloring_image": string | null,"free": boolean,"id": number,"image": string,"image_wide": string,"minutes": number,"prophet": string | null,"question": NonNullable<Json>,"slug": string,"sort": number,"summary": string,"title": string,"topic_id": number,"value": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity": NonNullable<Json>,"age_max": number,"age_min": number,"coloring_image"?: string | null,"free"?: boolean,"id"?: never,"image": string,"image_wide": string,"minutes": number,"prophet"?: string | null,"question": NonNullable<Json>,"slug": string,"sort"?: number,"summary": string,"title": string,"topic_id": number,"value": string
+                  }
+                  Update: {
+                    "activity"?: NonNullable<Json>,"age_max"?: number,"age_min"?: number,"coloring_image"?: string | null,"free"?: boolean,"id"?: never,"image"?: string,"image_wide"?: string,"minutes"?: number,"prophet"?: string | null,"question"?: NonNullable<Json>,"slug"?: string,"sort"?: number,"summary"?: string,"title"?: string,"topic_id"?: number,"value"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "stories_topic_id_fkey"
+      columns: ["topic_id"]
+isOneToOne: false
+      referencedRelation: "topics"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"story_scenes": {
+                  Row: {
+                    "scenes": (string)[],"story_id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "scenes": (string)[],"story_id": number
+                  }
+                  Update: {
+                    "scenes"?: (string)[],"story_id"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "story_scenes_story_id_fkey"
+      columns: ["story_id"]
+isOneToOne: true
+      referencedRelation: "stories"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"subscriptions": {
+                  Row: {
+                    "created_at": string,"current_period_end": string,"status": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"current_period_end": string,"status": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"current_period_end"?: string,"status"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"topic_items": {
+                  Row: {
+                    "char": string,"examples": NonNullable<Json>,"featured_desc": string,"featured_title": string,"id": number,"image": string | null,"lesson_subtitle": string,"lesson_title": string,"name": string,"say": string,"slug": string,"sort": number,"topic_id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "char": string,"examples"?: NonNullable<Json>,"featured_desc": string,"featured_title": string,"id"?: never,"image"?: string | null,"lesson_subtitle": string,"lesson_title": string,"name": string,"say": string,"slug": string,"sort"?: number,"topic_id": number
+                  }
+                  Update: {
+                    "char"?: string,"examples"?: NonNullable<Json>,"featured_desc"?: string,"featured_title"?: string,"id"?: never,"image"?: string | null,"lesson_subtitle"?: string,"lesson_title"?: string,"name"?: string,"say"?: string,"slug"?: string,"sort"?: number,"topic_id"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topic_items_topic_id_fkey"
+      columns: ["topic_id"]
+isOneToOne: false
+      referencedRelation: "topics"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"topics": {
+                  Row: {
+                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"slug": string,"sort": number,"tagline": Json | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"slug": string,"sort"?: number,"tagline"?: Json | null,"title": string
+                  }
+                  Update: {
+                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"slug"?: string,"sort"?: number,"tagline"?: Json | null,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topics_category_slug_fkey"
+      columns: ["category_slug"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["slug"]
+    }
+                  ]
+                }
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "is_subscriber":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"save_progress":
+{ Args: { "p_activity": string,"p_lesson_key": string,"p_stars": number }; Returns: undefined
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        }
+}
+
+type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
+
+export type Tables<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
+  ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+      Row: infer R
+    }
+    ? R
+    : never
+  : never
+
+export type TablesInsert<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Insert: infer I
+    }
+    ? I
+    : never
+  : never
+
+export type TablesUpdate<
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
+  TableName extends DefaultSchemaTableNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never = never
+> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+  ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
+      Update: infer U
+    }
+    ? U
+    : never
+  : never
+
+export type Enums<
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
+  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never = never
+> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+  ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
+  : never
+
+export type CompositeTypes<
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
+  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+    schema: keyof DatabaseWithoutInternals
+  }
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never = never
+> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+  ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
+  : never
+
+export const Constants = {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
+          Enums: {
+            
+          }
+        }
+} as const

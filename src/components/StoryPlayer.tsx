@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import type { Story } from '../data/stories'
+import type { Story } from '../api/types'
 import { hush, narrate } from '../lib/sound'
 
 // مدة تقديرية لكل مشهد (لو الراوي مش شغال بنمشي بيها)
@@ -16,8 +16,8 @@ const CAMERA = [
 ]
 
 // مشغّل القصة: صورة بتتحرك + ترجمة + راوي، بدل الفيديو لحد ما الفيديوهات الحقيقية تترفع
-export default function StoryPlayer({ story, locked, onDone }: { story: Story; locked: boolean; onDone: () => void }) {
-  const { scenes } = story
+// scenes = نص القصة (جاي من قاعدة البيانات، وبيبقى فاضي لو القصة مقفولة)
+export default function StoryPlayer({ story, scenes, locked, loading = false, onDone }: { story: Story; scenes: string[]; locked: boolean; loading?: boolean; onDone: () => void }) {
   const durations = scenes.map(estimate)
   const total = durations.reduce((a, b) => a + b, 0)
   const before = (i: number) => durations.slice(0, i).reduce((a, b) => a + b, 0)
@@ -64,7 +64,7 @@ export default function StoryPlayer({ story, locked, onDone }: { story: Story; l
   useEffect(() => hush, [])
 
   const play = () => {
-    if (locked) return
+    if (locked || loading) return
     if (ended) {
       setScene(0)
       setEnded(false)
@@ -113,7 +113,7 @@ export default function StoryPlayer({ story, locked, onDone }: { story: Story; l
           animate={playing ? cam.to : cam.from}
           transition={{ duration: durations[scene] / 1000 + 1, ease: 'linear' }}
         >
-          <img src={story.image.replace('.jpg', '-wide.jpg')} alt="" className="h-full w-full object-cover" />
+          <img src={story.imageWide} alt="" className="h-full w-full object-cover" />
         </motion.div>
         {/* نور دهبي بيطفو */}
         {[...Array(10)].map((_, i) => (
@@ -170,7 +170,10 @@ export default function StoryPlayer({ story, locked, onDone }: { story: Story; l
 
         {/* زرار التشغيل / القفل */}
         <AnimatePresence>
-          {!playing && !locked && (
+          {loading && (
+            <motion.span key="loading" className="absolute inset-0 m-auto mb-[22%] h-16 w-16 rounded-full border-4 border-gold-300 border-t-transparent" animate={{ rotate: 360 }} transition={{ duration: 1, repeat: Infinity, ease: 'linear' }} />
+          )}
+          {!playing && !locked && !loading && (
             <motion.button
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}

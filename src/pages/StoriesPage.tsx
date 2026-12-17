@@ -4,11 +4,13 @@ import { AnimatePresence, motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import StoryCard from '../components/StoryCard'
 import { fadeUp } from '../components/fx/fadeUp'
-import { getStoryTopic, matchesAge, type StoryAge } from '../data/stories'
+import { Async } from '../components/QueryState'
+import { useStoryTopic } from '../api/queries'
+import type { StoryTopic } from '../api/types'
+import { matchesAge, type StoryAge } from '../lib/storyFormat'
 import { canWatch, useSubscription } from '../lib/access'
 import { useAllProgress } from '../lib/progress'
 import { pop } from '../lib/sound'
-import ComingSoon from './ComingSoon'
 
 const AGES: { id: StoryAge; label: string; icon: string }[] = [
   { id: 'all', label: 'الكل', icon: '⭐' },
@@ -20,7 +22,12 @@ const AGES: { id: StoryAge; label: string; icon: string }[] = [
 // صفحة قايمة القصص (قصص الأنبياء): بحث + فلتر بالسن + كروت
 export default function StoriesPage() {
   const { category, topic } = useParams()
-  const data = getStoryTopic(category, topic)
+  const q = useStoryTopic(category, topic)
+  return <Async {...q}>{(data) => <StoriesView data={data} />}</Async>
+}
+
+function StoriesView({ data }: { data: StoryTopic }) {
+  const { category, topic } = data
   const { subscribed } = useSubscription()
   const progress = useAllProgress()
   const [query, setQuery] = useState('')
@@ -29,12 +36,11 @@ export default function StoriesPage() {
 
   const list = useMemo(() => {
     const q = query.trim().replace(/[أإآ]/g, 'ا')
-    return (data?.stories ?? []).filter(
+    return data.stories.filter(
       (st) => matchesAge(st, age) && (!freeOnly || st.free) && (!q || `${st.title} ${st.value}`.replace(/[أإآ]/g, 'ا').includes(q)),
     )
   }, [data, query, age, freeOnly])
 
-  if (!data) return <ComingSoon />
   const base = `/learn/${category}/${topic}`
 
   return (

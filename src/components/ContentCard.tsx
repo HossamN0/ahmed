@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import type { ContentItem } from '../data/content'
+import type { ContentItem } from '../api/types'
 import Tilt3D from './fx/Tilt3D'
 
 // variant="lesson": شكل كروت الدروس (العنوان في النص، والمدة بساعة على الشمال)

@@ -10,21 +10,20 @@ import Tilt3D from '../components/fx/Tilt3D'
 import useScrollAway from '../components/fx/useScrollAway'
 import { fadeUp } from '../components/fx/fadeUp'
 import SectionHeader from '../components/SectionHeader'
-import { latestContent } from '../data/content'
-
-const quickFilters = [
-  { to: '/videos', label: 'فيديوهات تعليمية', icon: '▶️' },
-  { to: '/stories', label: 'قصص مصوّرة', icon: '📖' },
-  { to: '/games', label: 'ألعاب تفاعلية', icon: '🎮' },
-  { to: '/activities', label: 'أغاني وأنشطة', icon: '🎵' },
-]
+import Marked from '../components/Marked'
+import { Async } from '../components/QueryState'
+import { useContent, useSiteBlock } from '../api/queries'
 
 export default function HomePage() {
   const [q, setQ] = useState('')
   const navigate = useNavigate()
   const hero = useScrollAway<HTMLElement>()
+  const block = useSiteBlock('home')
+  const latest = useContent('home_latest')
 
   return (
+    <Async {...block}>
+      {(home) => (
     <>
       {/* الهيرو */}
       <motion.section
@@ -33,14 +32,14 @@ export default function HomePage() {
         className="pt-10 text-center"
       >
         <div className="flex items-center justify-center gap-2">
-          <HeroTitle text="فانوس" className="text-7xl sm:text-9xl" />
+          <HeroTitle text={home.title} className="text-7xl sm:text-9xl" />
           <Mascot className="h-28 sm:h-48" />
         </div>
         <motion.p {...fadeUp(0.6)} className="mt-2 text-2xl font-extrabold sm:text-4xl">
-          حيث يضيء <span className="text-gold-300">التعلّم</span> و<span className="text-gold-300">المتعة</span> كل ليلة
+          <Marked text={home.tagline} />
         </motion.p>
         <motion.p {...fadeUp(0.8)} className="mt-3 text-base text-lilac sm:text-lg">
-          ••• فيديوهات وقصص وألعاب تعليمية ممتعة للأطفال من ٣ إلى ٨ سنوات •••
+          ••• {home.subtitle} •••
         </motion.p>
 
         <div className="mt-12 flex items-center justify-center gap-8 sm:gap-16">
@@ -71,7 +70,7 @@ export default function HomePage() {
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="ابحث عن فيديو، قصة، أو لعبة..."
+            placeholder={home.search_placeholder}
             className="min-w-0 flex-1 bg-transparent text-lg outline-none placeholder:text-white/70"
           />
           <motion.button whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.92 }} className="btn-gold rounded-full px-6 py-2 text-lg font-extrabold">
@@ -82,7 +81,7 @@ export default function HomePage() {
 
       {/* اختصارات */}
       <div className="mx-auto mt-5 grid max-w-4xl grid-cols-2 gap-3 md:grid-cols-4">
-        {quickFilters.map((f, i) => (
+        {home.quick_links.map((f, i) => (
           <Reveal key={f.to} delay={i * 0.08}>
             <Tilt3D max={18}>
               <Link to={f.to} className="glass-gold group flex items-center justify-center gap-2 rounded-2xl px-3 py-3 text-lg font-bold transition hover:border-gold-300 hover:bg-night-700/60">
@@ -96,9 +95,9 @@ export default function HomePage() {
 
       {/* أحدث المحتوى */}
       <section className="mx-auto mt-14 max-w-5xl">
-        <SectionHeader title="أحدث المحتوى" moreTo="/videos" />
+        <SectionHeader title={home.latest_title} moreTo="/videos" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {latestContent.map((item, i) => (
+          {(latest.data ?? []).map((item, i) => (
             <Reveal key={item.id} delay={i * 0.12} className="h-full">
               <ContentCard item={item} />
             </Reveal>
@@ -106,5 +105,7 @@ export default function HomePage() {
         </div>
       </section>
     </>
+      )}
+    </Async>
   )
 }

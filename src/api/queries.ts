@@ -1,0 +1,226 @@
+// كل قراءة البيانات من Supabase — الصفحات بتستخدم الـ hooks دي بس
+import { useQuery } from '@tanstack/react-query'
+import { buildLesson } from '../lib/lessonLogic'
+import { mediaUrl, supabase } from '../lib/supabase'
+import type { Database } from '../lib/database.types'
+import type {
+  Category,
+  CategorySummary,
+  ContentItem,
+  CountNoun,
+  Example,
+  LearningPathData,
+  ListItem,
+  SiteBlocks,
+  Story,
+  StoryTopic,
+  Topic,
+  TopicList,
+} from './types'
+
+type Row<T extends keyof Database['public']['Tables']> = Database['public']['Tables'][T]['Row']
+
+// بيرمي الخطأ علشان react-query يعرضه ويحاول تاني
+type Res = { data: unknown; error: { message: string } | null }
+function must<R extends Res>(r: R): Extract<R, { error: null }>['data'] {
+  if (r.error) throw new Error(r.error.message)
+  return r.data as Extract<R, { error: null }>['data']
+}
+
+// ───────────── التحويل من صفوف الجداول لأشكال الصفحات ─────────────
+
+const toContent = (r: Row<'content_items'>): ContentItem => ({
+  id: r.id,
+  title: r.title,
+  tags: r.tags,
+  duration: r.duration ?? '',
+  thumbnail: mediaUrl(r.thumbnail)!,
+  to: r.link ?? undefined,
+})
+
+const toTopic = (r: Pick<Row<'topics'>, 'slug' | 'title' | 'image' | 'layout'>): Topic => ({
+  slug: r.slug,
+  title: r.title,
+  image: mediaUrl(r.image)!,
+  layout: (r.layout as Topic['layout']) ?? null,
+})
+
+type PathJson = Omit<LearningPathData, 'rewardImage'> & { reward_image: string }
+
+const toItem = (r: Row<'topic_items'>): ListItem => {
+  const examples = (r.examples as Example[]) ?? []
+  return {
+    slug: r.slug,
+    char: r.char,
+    name: r.name,
+    say: r.say,
+    examples,
+    example: examples[0],
+    image: mediaUrl(r.image),
+    featuredTitle: r.featured_title,
+    featuredDesc: r.featured_desc,
+    lessonTitle: r.lesson_title,
+    lessonSubtitle: r.lesson_subtitle,
+  }
+}
+
+const toStory = (r: Row<'stories'>): Story => ({
+  slug: r.slug,
+  title: r.title,
+  image: mediaUrl(r.image)!,
+  imageWide: mediaUrl(r.image_wide)!,
+  coloringImage: mediaUrl(r.coloring_image),
+  ages: [r.age_min, r.age_max],
+  minutes: r.minutes,
+  free: r.free,
+  summary: r.summary,
+  value: r.value,
+  question: r.question as Story['question'],
+  activity: r.activity as Story['activity'],
+})
+
+// ───────────── الاستعلامات ─────────────
+
+const fetchBlock = async <K extends keyof SiteBlocks>(key: K) =>
+  must(await supabase.from('site_blocks').select('value').eq('key', key).single()).value as SiteBlocks[K]
+
+const fetchContent = async (section: 'home_latest' | 'learn_featured') =>
+  must(await supabase.from('content_items').select('*').eq('section', section).order('sort')).map(toContent)
+
+const fetchCategories = async (): Promise<CategorySummary[]> =>
+  must(await supabase.from('categories').select('slug, short_title, orb_image').order('sort')).map((c) => ({
+    slug: c.slug,
+    title: c.short_title,
+    image: mediaUrl(c.orb_image)!,
+  }))
+
+async function fetchCategory(slug: string): Promise<Category | null> {
+  const c = must(
+    await supabase
+      .from('categories')
+      .select('*, topics(slug, title, image, layout, sort), lessons(*)')
+      .eq('slug', slug)
+      .order('sort', { referencedTable: 'topics' })
+      .order('sort', { referencedTable: 'lessons' })
+      .maybeSingle(),
+  )
+  if (!c) return null
+  const path = c.path as PathJson | null
+  return {
+    slug: c.slug,
+    title: c.title,
+    tagline: c.tagline_en ? { en: c.tagline_en } : undefined,
+    headline: c.headline ?? undefined,
+    subtitle: c.subtitle,
+    decor: c.decor,
+    topicShape: c.topic_shape as Category['topicShape'],
+    lessonsLayout: c.lessons_layout as Category['lessonsLayout'],
+    topics: c.topics.map(toTopic),
+    lessons: c.lessons.map((l) => ({
+      id: l.id,
+      title: l.title,
+      thumbnail: mediaUrl(l.thumbnail)!,
+      meta: l.meta,
+      duration: l.duration ?? undefined,
+      access: (l.access as 'free' | 'locked' | null) ?? undefined,
+      thumbHasUi: l.thumb_has_ui,
+      to: l.link ?? undefined,
+    })),
+    path: path ? { ...path, rewardImage: mediaUrl(path.reward_image)! } : undefined,
+  }
+}
+
+// الموضوع نفسه (علشان نعرف شكل صفحته)
+const topicQuery = (category: string, topic: string) =>
+  supabase.from('topics').select('*').eq('category_slug', category).eq('slug', topic).maybeSingle()
+
+async function fetchTopic(category: string, topic: string) {
+  const t = must(await topicQuery(category, topic))
+  return t ? toTopic(t) : null
+}
+
+async function fetchTopicList(category: string, topic: string): Promise<TopicList | null> {
+  const t = must(await topicQuery(category, topic))
+  if (!t || t.layout !== 'items') return null
+  const items = must(await supabase.from('topic_items').select('*').eq('topic_id', t.id).order('sort'))
+  return {
+    category,
+    topic,
+    title: t.page_title ?? t.title,
+    subtitle: t.page_subtitle ?? '',
+    tagline: (t.tagline as TopicList['tagline']) ?? undefined,
+    decor: t.decor,
+    kind: t.item_kind as TopicList['kind'],
+    lang: t.lang as TopicList['lang'],
+    dir: t.dir as TopicList['dir'],
+    meta: t.meta ?? '',
+    chooseTitle: t.choose_title ?? '',
+    items: items.map(toItem),
+  }
+}
+
+async function fetchStoryTopic(category: string, topic: string): Promise<StoryTopic | null> {
+  const t = must(await topicQuery(category, topic))
+  if (!t || t.layout !== 'stories') return null
+  const stories = must(await supabase.from('stories').select('*').eq('topic_id', t.id).order('sort'))
+  return {
+    category,
+    topic,
+    title: t.page_title ?? t.title,
+    subtitle: t.page_subtitle ?? '',
+    decor: t.decor,
+    stories: stories.map(toStory),
+  }
+}
+
+// نص القصة: بيرجع null لو القصة مقفولة والمستخدم مش مشترك (الحماية في قاعدة البيانات نفسها)
+async function fetchScenes(category: string, topic: string, slug: string) {
+  const t = must(await topicQuery(category, topic))
+  if (!t) return null
+  const st = must(await supabase.from('stories').select('id').eq('topic_id', t.id).eq('slug', slug).maybeSingle())
+  if (!st) return null
+  const sc = must(await supabase.from('story_scenes').select('scenes').eq('story_id', st.id).maybeSingle())
+  return sc?.scenes ?? null
+}
+
+const fetchNouns = async (): Promise<CountNoun[]> => must(await supabase.from('count_nouns').select('one, two, many, emoji').order('id'))
+
+// ───────────── الـ hooks ─────────────
+
+export const useSiteBlock = <K extends keyof SiteBlocks>(key: K) => useQuery({ queryKey: ['block', key], queryFn: () => fetchBlock(key) })
+
+export const useContent = (section: 'home_latest' | 'learn_featured') => useQuery({ queryKey: ['content', section], queryFn: () => fetchContent(section) })
+
+export const useCategories = () => useQuery({ queryKey: ['categories'], queryFn: fetchCategories })
+
+export const useCategory = (slug = '') => useQuery({ queryKey: ['category', slug], queryFn: () => fetchCategory(slug), enabled: !!slug })
+
+export const useTopic = (category = '', topic = '') =>
+  useQuery({ queryKey: ['topic', category, topic], queryFn: () => fetchTopic(category, topic), enabled: !!category && !!topic })
+
+export const useTopicList = (category = '', topic = '') =>
+  useQuery({ queryKey: ['topicList', category, topic], queryFn: () => fetchTopicList(category, topic), enabled: !!category && !!topic })
+
+export const useStoryTopic = (category = '', topic = '') =>
+  useQuery({ queryKey: ['storyTopic', category, topic], queryFn: () => fetchStoryTopic(category, topic), enabled: !!category && !!topic })
+
+export const useStoryScenes = (category: string, topic: string, slug: string, enabled: boolean) =>
+  useQuery({ queryKey: ['scenes', category, topic, slug], queryFn: () => fetchScenes(category, topic, slug), enabled })
+
+export const useCountNouns = () => useQuery({ queryKey: ['nouns'], queryFn: fetchNouns, staleTime: Infinity })
+
+// درس رقم/حرف = لستة الموضوع + أسماء العدّ
+export function useLesson(category = '', topic = '', slug = '') {
+  const list = useTopicList(category, topic)
+  const nouns = useCountNouns()
+  const lesson = list.data && nouns.data ? (buildLesson(list.data, slug, nouns.data) ?? null) : undefined
+  return {
+    data: lesson,
+    isLoading: list.isLoading || nouns.isLoading,
+    error: list.error ?? nouns.error,
+    refetch: () => {
+      list.refetch()
+      nouns.refetch()
+    },
+  }
+}

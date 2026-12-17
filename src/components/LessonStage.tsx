@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import type { Lesson } from '../data/lessons'
+import type { Lesson } from '../lib/lessonLogic'
 import EmojiGroup from './EmojiGroup'
 import Coin3D, { COIN_COLORS } from './fx/Coin3D'
 import { speak } from '../lib/sound'

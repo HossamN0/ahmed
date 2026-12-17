@@ -5,9 +5,11 @@ import FeaturedLesson from '../components/FeaturedLesson'
 import PageHero from '../components/PageHero'
 import Coin3D, { COIN_COLORS } from '../components/fx/Coin3D'
 import { fadeUp } from '../components/fx/fadeUp'
-import { getTopicList, type ListItem, type TopicList } from '../data/topicLists'
+import { Async } from '../components/QueryState'
+import { useTopicList } from '../api/queries'
+import type { ListItem, TopicList } from '../api/types'
+import { useAllProgress } from '../lib/progress'
 import { pop, speak } from '../lib/sound'
-import ComingSoon from './ComingSoon'
 
 function YouAreHere() {
   return (
@@ -138,10 +140,20 @@ type CardProps = {
 
 export default function TopicListPage() {
   const { category, topic } = useParams()
-  const list = getTopicList(category, topic)
-  const [selected, setSelected] = useState(list?.progress.current ?? 0)
+  const q = useTopicList(category, topic)
+  return <Async {...q}>{(list) => <TopicListView list={list} />}</Async>
+}
+
+function TopicListView({ list }: { list: TopicList }) {
+  // التقدّم من حساب الطفل: الدرس "خلص" لو عمل فيه أي نشاط، و"أنت هنا" = أول درس لسه
+  const progress = useAllProgress()
+  const base = `/learn/${list.category}/${list.topic}`
+  const done = list.items.flatMap((it, i) => (progress[`${base}/${it.slug}`] ? [i] : []))
+  const firstTodo = list.items.findIndex((_, i) => !done.includes(i))
+  const current = firstTodo < 0 ? list.items.length - 1 : firstTodo
+  const [picked, setSelected] = useState<number | null>(null)
+  const selected = picked ?? current
   const [flips, setFlips] = useState<Record<number, number>>({})
-  if (!list) return <ComingSoon />
 
   const pick = (i: number) => {
     setSelected(i)
@@ -186,7 +198,7 @@ export default function TopicListPage() {
               index={i}
               list={list}
               selected={selected === i}
-              current={list.progress.current === i}
+              current={current === i}
               flipKey={flips[i] ?? 0}
               onPick={() => pick(i)}
             />
@@ -201,8 +213,8 @@ export default function TopicListPage() {
               index={i}
               list={list}
               selected={selected === i}
-              current={list.progress.current === i}
-              done={list.progress.done.includes(i)}
+              current={current === i}
+              done={done.includes(i)}
               flipKey={flips[i] ?? 0}
               onPick={() => pick(i)}
             />

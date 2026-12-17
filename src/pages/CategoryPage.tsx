@@ -7,16 +7,19 @@ import TopicTile from '../components/TopicTile'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/fx/Reveal'
 import { fadeUp } from '../components/fx/fadeUp'
-import { getCategory } from '../data/categories'
-import ComingSoon from './ComingSoon'
+import { Async } from '../components/QueryState'
+import { useCategory } from '../api/queries'
+import type { Category } from '../api/types'
 
 const ENGLISH_COLORS = ['#ffd95c', '#ffd95c', '#4cc3ff', '#5be37a', '#ff8ad8', '#c48bff', '#ff9b3d']
 
 export default function CategoryPage() {
   const { category: slug } = useParams()
-  const cat = getCategory(slug)
-  if (!cat) return <ComingSoon />
+  const q = useCategory(slug)
+  return <Async {...q}>{(cat) => <CategoryView cat={cat} />}</Async>
+}
 
+function CategoryView({ cat }: { cat: Category }) {
   const circles = cat.topicShape === 'circle'
   const many = cat.topics.length > 6
 

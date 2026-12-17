@@ -6,15 +6,21 @@ import EmojiGroup from '../../components/EmojiGroup'
 import PageHero from '../../components/PageHero'
 import Celebrate from '../../components/fx/Celebrate'
 import { fadeUp } from '../../components/fx/fadeUp'
-import { buildQuestions, getLesson } from '../../data/lessons'
+import {buildQuestions} from '../../lib/lessonLogic'
+import type { Lesson } from '../../lib/lessonLogic'
+import { useLesson } from '../../api/queries'
+import { Async } from '../../components/QueryState'
 import { useLessonProgress } from '../../lib/progress'
 import { pop, speak } from '../../lib/sound'
-import ComingSoon from '../ComingSoon'
 
 // نشاط "عدّ واختر" (أرقام) / "اختر الصورة الصحيحة" (حروف): ٥ أسئلة
 export default function ChoosePage() {
   const { category, topic, item } = useParams()
-  const lesson = getLesson(category, topic, item)
+  const q = useLesson(category, topic, item)
+  return <Async {...q}>{(lesson) => <ChooseView lesson={lesson} />}</Async>
+}
+
+function ChooseView({ lesson }: { lesson: Lesson }) {
   const { complete } = useLessonProgress(lesson?.base ?? '')
   const questions = useMemo(() => (lesson ? buildQuestions(lesson) : []), [lesson?.base]) // eslint-disable-line react-hooks/exhaustive-deps
   const [q, setQ] = useState(0)
@@ -33,7 +39,7 @@ export default function ChoosePage() {
     if (question) speak(question.say, lang)
   }, [q, question, lang])
 
-  if (!lesson || !question) return <ComingSoon />
+  if (!question) return null
 
   const solved = picked !== null && question.choices[picked].correct
   const stars = mistakes <= 1 ? 3 : mistakes <= 3 ? 2 : 1

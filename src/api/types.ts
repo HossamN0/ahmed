@@ -1,0 +1,105 @@
+// أشكال البيانات اللي الصفحات بتستخدمها (بتتبني من جداول Supabase في api/queries.ts)
+
+export type ContentItem = {
+  id: string
+  title: string
+  tags: string[]
+  duration: string
+  thumbnail: string
+  to?: string
+}
+
+export type Topic = { slug: string; title: string; image: string; layout: 'items' | 'stories' | null }
+
+export type Lesson = {
+  id: string
+  title: string
+  thumbnail: string
+  meta: string[]
+  duration?: string
+  access?: 'free' | 'locked'
+  stars?: number
+  thumbHasUi?: boolean
+  to?: string
+}
+
+export type PathStep = { label: string; state: 'done' | 'current' | 'locked' | 'todo' }
+export type LearningPathData = { title: string; subtitle: string; steps: PathStep[]; stars?: string; rewardImage: string }
+
+export type CategorySummary = { slug: string; title: string; image: string }
+
+export type Category = {
+  slug: string
+  title: string
+  tagline?: { en: string }
+  headline?: string
+  subtitle: string
+  decor: string[]
+  topicShape: 'pill' | 'circle'
+  topics: Topic[]
+  lessons: Lesson[]
+  lessonsLayout: 'three' | 'two'
+  path?: LearningPathData
+}
+
+export type Example = { word: string; emoji: string; count: number }
+
+export type ListItem = {
+  slug: string
+  char: string
+  name: string
+  say: string
+  example?: Example
+  examples: Example[]
+  image?: string
+  featuredTitle: string
+  featuredDesc: string
+  lessonTitle: string
+  lessonSubtitle: string
+}
+
+export type TopicList = {
+  category: string
+  topic: string
+  title: string
+  subtitle: string
+  tagline?: { colored: string; rest: string }
+  decor: string[]
+  kind: 'numbers' | 'letters'
+  lang: 'ar-SA' | 'en-US'
+  dir: 'rtl' | 'ltr'
+  items: ListItem[]
+  meta: string
+  chooseTitle: string
+}
+
+export type CountNoun = { one: string; two: string; many: string; emoji: string }
+
+export type Story = {
+  slug: string
+  title: string
+  image: string
+  imageWide: string
+  coloringImage?: string
+  ages: [number, number]
+  minutes: number
+  free: boolean
+  summary: string
+  value: string
+  question: { q: string; options: string[]; answer: number }
+  activity: { title: string; lines: string[] }
+}
+
+export type StoryTopic = { category: string; topic: string; title: string; subtitle: string; decor: string[]; stories: Story[] }
+
+export type SiteBlocks = {
+  home: {
+    title: string
+    tagline: string
+    subtitle: string
+    search_placeholder: string
+    latest_title: string
+    quick_links: { to: string; label: string; icon: string }[]
+  }
+  learn: { title: string; tagline: string; subtitle: string; featured_title: string }
+}

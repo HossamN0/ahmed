@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'motion/react'
-import { agesLabel, minutesLabel, type Story } from '../data/stories'
+import type { Story } from '../api/types'
+import { agesLabel, minutesLabel } from '../lib/storyFormat'
 import Tilt3D from './fx/Tilt3D'
 
 // شارة مجاني/مقفل — مقاسها نسبة من الصورة علشان تغطي الشارة المرسومة في الصورة المؤقتة

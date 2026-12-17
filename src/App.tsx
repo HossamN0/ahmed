@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
@@ -11,17 +12,20 @@ import ChoosePage from './pages/activities/ChoosePage'
 import GamePage from './pages/activities/GamePage'
 import StoriesPage from './pages/StoriesPage'
 import StoryPage from './pages/StoryPage'
-import { getStoryTopic } from './data/stories'
+import { useTopic } from './api/queries'
+import { LoadError, PageLoading } from './components/QueryState'
 
 // أقسام القصص ليها شكل صفحات مختلف عن الأرقام والحروف
-function TopicRoute() {
+// شكل الصفحة بيتحدد من الموضوع في قاعدة البيانات (layout)
+function ByLayout({ stories, items }: { stories: ReactNode; items: ReactNode }) {
   const { category, topic } = useParams()
-  return getStoryTopic(category, topic) ? <StoriesPage /> : <TopicListPage />
+  const t = useTopic(category, topic)
+  if (t.isLoading) return <PageLoading />
+  if (t.error) return <LoadError onRetry={() => t.refetch()} />
+  return t.data?.layout === 'stories' ? stories : items
 }
-function ItemRoute() {
-  const { category, topic } = useParams()
-  return getStoryTopic(category, topic) ? <StoryPage /> : <LessonPage />
-}
+const TopicRoute = () => <ByLayout stories={<StoriesPage />} items={<TopicListPage />} />
+const ItemRoute = () => <ByLayout stories={<StoryPage />} items={<LessonPage />} />
 
 export default function App() {
   return (

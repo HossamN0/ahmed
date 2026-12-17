@@ -1,54 +1,53 @@
-// تقدّم الطفل في الدروس — متخزّن في المتصفح دلوقتي، وهيتنقل لـ Supabase في مرحلة الباك إند
-import { useCallback, useSyncExternalStore } from 'react'
-import type { Activity } from '../data/lessons'
+// تقدّم الطفل — متخزّن في Supabase (جدول progress) على حساب الطفل (ضيف لحد ما يسجّل)
+import { useCallback } from 'react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import type { Activity } from './lessonLogic'
+import { ensureSession, supabase } from './supabase'
 
-const KEY = 'fanous:progress'
-type Store = Record<string, Partial<Record<Activity, number>>> // نشاط → عدد النجوم (١-٣)
+type Store = Record<string, Partial<Record<Activity, number>>> // درس → نشاط → نجوم (١-٣)
 
-const listeners = new Set<() => void>()
-let cache: Store | null = null
-
-function read(): Store {
-  if (cache) return cache
-  try {
-    cache = JSON.parse(localStorage.getItem(KEY) || '{}')
-  } catch {
-    cache = {}
-  }
-  return cache!
+async function fetchProgress(): Promise<Store> {
+  if (!(await ensureSession())) return {}
+  const { data, error } = await supabase.from('progress').select('lesson_key, activity, stars')
+  if (error) throw new Error(error.message)
+  const store: Store = {}
+  for (const r of data) (store[r.lesson_key] ??= {})[r.activity as Activity] = r.stars
+  return store
 }
 
-function write(next: Store) {
-  cache = next
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next))
-  } catch {
-    // التخزين مقفول (وضع خاص مثلًا): نكمّل من غير حفظ
-  }
-  listeners.forEach((l) => l())
-}
-
-const subscribe = (l: () => void) => {
-  listeners.add(l)
-  return () => {
-    listeners.delete(l)
-  }
-}
-
-// كل التقدّم (لصفحات القوايم اللي محتاجة تعرف كذا درس مرة واحدة)
-export const useAllProgress = () => useSyncExternalStore(subscribe, read)
+export const useAllProgress = () => useQuery({ queryKey: ['progress'], queryFn: fetchProgress, staleTime: 60_000 }).data ?? {}
 
 export function useLessonProgress(lessonKey: string) {
   const store = useAllProgress()
-  const done = store[lessonKey] ?? {}
+  const qc = useQueryClient()
+  const save = useMutation({
+    mutationFn: async ({ activity, stars }: { activity: Activity; stars: number }) => {
+      if (!(await ensureSession())) throw new Error('مفيش حساب')
+      const { error } = await supabase.rpc('save_progress', { p_lesson_key: lessonKey, p_activity: activity, p_stars: stars })
+      if (error) throw new Error(error.message)
+    },
+    // بنحدّث الشاشة على طول، ولو الحفظ فشل بنرجّع اللي كان
+    onMutate: async ({ activity, stars }) => {
+      await qc.cancelQueries({ queryKey: ['progress'] })
+      const prev = qc.getQueryData<Store>(['progress'])
+      qc.setQueryData<Store>(['progress'], (s = {}) => {
+        const old = s[lessonKey]?.[activity] ?? 0
+        return stars > old ? { ...s, [lessonKey]: { ...s[lessonKey], [activity]: stars } } : s
+      })
+      return { prev }
+    },
+    onError: (err, _v, ctx) => {
+      console.warn('تعذّر حفظ التقدّم:', err)
+      if (ctx?.prev) qc.setQueryData(['progress'], ctx.prev)
+    },
+  })
+  const { mutate } = save
   const complete = useCallback(
     (activity: Activity, stars = 3) => {
-      const cur = read()
-      const prev = cur[lessonKey]?.[activity] ?? 0
-      if (stars <= prev) return
-      write({ ...cur, [lessonKey]: { ...cur[lessonKey], [activity]: stars } })
+      const prev = qc.getQueryData<Store>(['progress'])?.[lessonKey]?.[activity] ?? 0
+      if (lessonKey && stars > prev) mutate({ activity, stars })
     },
-    [lessonKey],
+    [lessonKey, mutate, qc],
   )
-  return { done, complete }
+  return { done: store[lessonKey] ?? {}, complete }
 }

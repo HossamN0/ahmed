@@ -5,17 +5,23 @@ import ActivityDone from '../../components/ActivityDone'
 import EmojiGroup from '../../components/EmojiGroup'
 import PageHero from '../../components/PageHero'
 import Celebrate from '../../components/fx/Celebrate'
-import { buildPairs, getLesson, shuffle } from '../../data/lessons'
+import {buildPairs, shuffle} from '../../lib/lessonLogic'
+import type { Lesson } from '../../lib/lessonLogic'
+import { useLesson } from '../../api/queries'
+import { Async } from '../../components/QueryState'
 import { useLessonProgress } from '../../lib/progress'
 import { pop, speak } from '../../lib/sound'
-import ComingSoon from '../ComingSoon'
 
 type Card = ReturnType<typeof buildPairs>[number] & { id: number }
 
 // لعبة الذاكرة: ١٢ بطاقة (٦ أزواج) بتتقلب 3D
 export default function GamePage() {
   const { category, topic, item } = useParams()
-  const lesson = getLesson(category, topic, item)
+  const q = useLesson(category, topic, item)
+  return <Async {...q}>{(lesson) => <GameView lesson={lesson} />}</Async>
+}
+
+function GameView({ lesson }: { lesson: Lesson }) {
   const { complete } = useLessonProgress(lesson?.base ?? '')
   const [seed, setSeed] = useState(0)
   const cards = useMemo<Card[]>(
@@ -29,7 +35,6 @@ export default function GamePage() {
   const [party, setParty] = useState(false)
   const busy = useRef(false)
 
-  if (!lesson) return <ComingSoon />
   const lang = lesson.list.lang
   const english = lang === 'en-US'
   const pairs = cards.length / 2

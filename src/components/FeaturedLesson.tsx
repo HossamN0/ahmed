@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
-import type { ListItem, TopicList } from '../data/topicLists'
+import type { ListItem, TopicList } from '../api/types'
 import { COIN_COLORS } from './fx/Coin3D'
 import Tilt3D from './fx/Tilt3D'
 
@@ -34,10 +34,10 @@ export default function FeaturedLesson({ list, item, index }: { list: TopicList;
               </p>
             ) : (
               <p className="text-4xl font-extrabold sm:text-6xl">
-                <span className="text-glow-3d">{list.featuredTitle(item)}</span>
+                <span className="text-glow-3d">{item.featuredTitle}</span>
               </p>
             )}
-            <p className="mt-3 text-xl font-bold sm:text-2xl">★ {list.featuredDesc(item)}</p>
+            <p className="mt-3 text-xl font-bold sm:text-2xl">★ {item.featuredDesc}</p>
             {item.example && !english && list.kind === 'letters' && (
               <p className="mt-1 text-lg text-gold-200">
                 {item.char} — {item.example.word} {item.example.emoji}

@@ -6,11 +6,13 @@ import HeroTitle from '../components/fx/HeroTitle'
 import Reveal from '../components/fx/Reveal'
 import { MetaPill } from '../components/StoryCard'
 import StoryPlayer from '../components/StoryPlayer'
-import { agesLabel, getStory, minutesLabel, type Story } from '../data/stories'
+import { Async } from '../components/QueryState'
+import { useStoryScenes, useStoryTopic } from '../api/queries'
+import type { Story, StoryTopic } from '../api/types'
+import { agesLabel, minutesLabel } from '../lib/storyFormat'
 import { canWatch, useSubscription } from '../lib/access'
 import { useLessonProgress } from '../lib/progress'
 import { pop, speak } from '../lib/sound'
-import ComingSoon from './ComingSoon'
 
 const LETTERS = [
   { l: 'أ', bg: 'from-gold-300 to-gold-500 text-night-900' },
@@ -19,14 +21,14 @@ const LETTERS = [
 ]
 
 // صورة نشاط التلوين: لو مفيش رسمة جاهزة بنحوّل صورة القصة لخطوط
-const coloringOf = (st: Story) => (st.slug === 'ishaq' ? { src: '/img/stories/coloring.jpg', lineart: false } : { src: st.image, lineart: true })
+const coloringOf = (st: Story) => (st.coloringImage ? { src: st.coloringImage, lineart: false } : { src: st.image, lineart: true })
 const LINEART = 'grayscale(1) contrast(2.2) brightness(1.5)'
 
 function printActivity(st: Story) {
   const c = coloringOf(st)
   const w = window.open('', '_blank', 'width=800,height=1000')
   if (!w) return
-  const img = new URL(c.src, location.origin).href
+  const img = c.src
   w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${st.title} - نشاط</title>
 <style>body{font-family:sans-serif;text-align:center;padding:24px}h1{font-size:28px;margin:0 0 8px}p{font-size:20px;margin:4px}
 img{width:90%;margin-top:16px;border:3px dashed #999;border-radius:16px;${c.lineart ? `filter:${LINEART}` : ''}}
@@ -39,16 +41,28 @@ img{width:90%;margin-top:16px;border:3px dashed #999;border-radius:16px;${c.line
 // صفحة القصة: مشغّل + معلومات + سؤال الحلقة + نشاط ورقي + الحلقة التالية
 export default function StoryPage() {
   const { category, topic, item } = useParams()
-  const found = getStory(category, topic, item)
+  const q = useStoryTopic(category, topic)
+  const i = q.data?.stories.findIndex((st) => st.slug === item) ?? -1
+  return (
+    <Async {...q} data={i < 0 ? (q.data ? null : undefined) : q.data}>
+      {(data) => <StoryView key={data.stories[i].slug} data={data} index={i} />}
+    </Async>
+  )
+}
+
+function StoryView({ data, index }: { data: StoryTopic; index: number }) {
+  const story = data.stories[index]
+  const next = data.stories[index + 1]
+  const base = `/learn/${data.category}/${data.topic}`
   const { subscribed } = useSubscription()
-  const { done, complete } = useLessonProgress(found ? `${found.base}/${found.story.slug}` : '')
+  const locked = !canWatch(story, subscribed)
+  // نص القصة بييجي بس لو مسموح (قاعدة البيانات نفسها بتمنعه عن غير المشترك)
+  const scenes = useStoryScenes(data.category, data.topic, story.slug, !locked)
+  const { done, complete } = useLessonProgress(`${base}/${story.slug}`)
   const [picked, setPicked] = useState<number | null>(null)
   const [wrong, setWrong] = useState<number[]>([])
   const [party, setParty] = useState(false)
 
-  if (!found) return <ComingSoon />
-  const { story, next, base } = found
-  const locked = !canWatch(story, subscribed)
   const solved = picked === story.question.answer
   const coloring = coloringOf(story)
 
@@ -70,7 +84,7 @@ export default function StoryPage() {
   return (
     <>
       <motion.div initial={{ opacity: 0, y: 40, rotateX: 20 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }} style={{ transformPerspective: 1200 }} className="mt-6">
-        <StoryPlayer key={story.slug} story={story} locked={locked} onDone={() => complete('watch')} />
+        <StoryPlayer key={`${story.slug}-${scenes.data?.length ?? 0}`} story={story} scenes={scenes.data ?? [story.summary]} locked={locked || (scenes.isFetched && !scenes.data)} loading={!locked && scenes.isLoading} onDone={() => complete('watch')} />
       </motion.div>
 
       {/* العنوان والمعلومات */}

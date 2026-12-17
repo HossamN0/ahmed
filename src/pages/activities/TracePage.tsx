@@ -5,10 +5,11 @@ import ActivityDone from '../../components/ActivityDone'
 import EmojiGroup from '../../components/EmojiGroup'
 import PageHero from '../../components/PageHero'
 import Celebrate from '../../components/fx/Celebrate'
-import { getLesson } from '../../data/lessons'
+import {type Lesson} from '../../lib/lessonLogic'
+import { useLesson } from '../../api/queries'
+import { Async } from '../../components/QueryState'
 import { useLessonProgress } from '../../lib/progress'
 import { pop, speak } from '../../lib/sound'
-import ComingSoon from '../ComingSoon'
 
 const ROUNDS = 3
 const SIZE = 600 // دقة اللوحة الداخلية
@@ -20,7 +21,11 @@ const MIN_INSIDE = 0.3 // على الأقل ٣٠٪ من الرسم لازم يب
 // نشاط "اكتب الحرف/الرقم": الطفل يتتبّع الشكل بإصبعه، وبنحسب قد إيه غطّى منه
 export default function TracePage() {
   const { category, topic, item } = useParams()
-  const lesson = getLesson(category, topic, item)
+  const q = useLesson(category, topic, item)
+  return <Async {...q}>{(lesson) => <TraceView lesson={lesson} />}</Async>
+}
+
+function TraceView({ lesson }: { lesson: Lesson }) {
   const { complete } = useLessonProgress(lesson?.base ?? '')
   const canvas = useRef<HTMLCanvasElement>(null)
   const mask = useRef<Uint8Array | null>(null) // نقط الشكل
@@ -88,7 +93,6 @@ export default function TracePage() {
     }
   }, [lesson?.base, font, char, english, paintGuide]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (!lesson) return <ComingSoon />
 
   // قد إيه الشكل اتلوّن، وقد إيه الرسم جوه الشكل مش برّه (علشان الشخبطة على اللوحة كلها متعدّيش)
   const measure = () => {

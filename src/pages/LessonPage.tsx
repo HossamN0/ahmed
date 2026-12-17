@@ -6,10 +6,12 @@ import PageHero from '../components/PageHero'
 import Reveal from '../components/fx/Reveal'
 import Tilt3D from '../components/fx/Tilt3D'
 import { fadeUp } from '../components/fx/fadeUp'
-import { ACTIVITIES, getLesson, type Activity } from '../data/lessons'
+import {ACTIVITIES, type Activity} from '../lib/lessonLogic'
+import type { Lesson } from '../lib/lessonLogic'
+import { useLesson } from '../api/queries'
+import { Async } from '../components/QueryState'
 import { useLessonProgress } from '../lib/progress'
 import { pop, speak } from '../lib/sound'
-import ComingSoon from './ComingSoon'
 
 function ActivityTile({ icon, bg, title, sub, to, onClick, done, index }: {
   icon: string
@@ -55,9 +57,12 @@ function ActivityTile({ icon, bg, title, sub, to, onClick, done, index }: {
 
 export default function LessonPage() {
   const { category, topic, item: slug } = useParams()
-  const lesson = getLesson(category, topic, slug)
+  const q = useLesson(category, topic, slug)
+  return <Async {...q}>{(lesson) => <LessonView lesson={lesson} />}</Async>
+}
+
+function LessonView({ lesson }: { lesson: Lesson }) {
   const { done, complete } = useLessonProgress(lesson?.base ?? '')
-  if (!lesson) return <ComingSoon />
 
   const { item, list, numbers, examples } = lesson
   const english = list.lang === 'en-US'
