@@ -1,14 +1,15 @@
 import { useState, type FormEvent } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useSiteBlock } from '../../api/queries'
 import { Async } from '../../components/QueryState'
 import { AuthShell, Check, Field, FormAlert, GoldButton, GoldLink, SocialButtons } from '../../components/auth/AuthUI'
-import { authMessage, EMAIL_RE, login, useAccount } from '../../lib/auth'
+import { authMessage, EMAIL_RE, login, safeNext, useAccount, withNext } from '../../lib/auth'
 
 export default function LoginPage() {
   const block = useSiteBlock('auth')
   const { account } = useAccount()
   const navigate = useNavigate()
+  const next = safeNext(useLocation().search)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [remember, setRemember] = useState(true)
@@ -16,7 +17,7 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [tried, setTried] = useState(false)
 
-  if (account && !busy) return <Navigate to="/" replace />
+  if (account && !busy) return <Navigate to={next} replace />
 
   const emailErr = tried && !EMAIL_RE.test(email.trim()) ? 'اكتب إيميل صحيح' : null
   const passErr = tried && !password ? 'اكتب كلمة المرور' : null
@@ -30,7 +31,7 @@ export default function LoginPage() {
     const err = await login(email, password, remember)
     setBusy(false)
     if (err) return setError(authMessage(err))
-    navigate('/', { replace: true })
+    navigate(next, { replace: true })
   }
 
   return (
@@ -47,9 +48,9 @@ export default function LoginPage() {
             </div>
             <GoldButton busy={busy}>تسجيل الدخول</GoldButton>
           </form>
-          <SocialButtons onError={setError} />
+          <SocialButtons onError={setError} next={next} />
           <p className="mt-6 text-center text-lg font-bold">
-            جديد على فانوس؟ <GoldLink to="/register">أنشئ حسابك</GoldLink>
+            جديد على فانوس؟ <GoldLink to={withNext('/register', next)}>أنشئ حسابك</GoldLink>
           </p>
         </AuthShell>
       )}

@@ -29,7 +29,7 @@ export function startAuth(qc: QueryClient) {
       resetSession()
       setTimeout(() => ensureSession())
     }
-    if (changed) setTimeout(() => qc.invalidateQueries({ predicate: (q) => ['progress', 'subscribed', 'profile'].includes(q.queryKey[0] as string) }))
+    if (changed) setTimeout(() => qc.invalidateQueries({ predicate: (q) => ['progress', 'subscribed', 'subscription', 'profile'].includes(q.queryKey[0] as string) }))
   })
 }
 
@@ -75,13 +75,20 @@ export async function login(email: string, password: string, remember: boolean) 
   return error
 }
 
-export async function register(p: { parentName: string; email: string; phone: string; password: string }) {
+// الصفحة اللي يرجع لها بعد الدخول (?next=) — مسارات جوه الموقع بس
+export function safeNext(search: string) {
+  const n = new URLSearchParams(search).get('next')
+  return n && n.startsWith('/') && !n.startsWith('//') && !n.includes('\\') ? n : '/'
+}
+export const withNext = (path: string, next: string) => (next === '/' ? path : `${path}?next=${encodeURIComponent(next)}`)
+
+export async function register(p: { parentName: string; email: string; phone: string; password: string; next?: string }) {
   const { data, error } = await supabase.auth.signUp({
     email: p.email.trim(),
     password: p.password,
     options: {
       data: { parent_name: p.parentName.trim(), phone: p.phone || null },
-      emailRedirectTo: back('/'),
+      emailRedirectTo: back(p.next ?? '/'),
     },
   })
   return { error, needsConfirm: !error && !data.session }
@@ -109,7 +116,7 @@ export const useProviders = () =>
     staleTime: Infinity,
   })
 
-export const oauth = (provider: Provider) => supabase.auth.signInWithOAuth({ provider, options: { redirectTo: back('/') } }).then((r) => r.error)
+export const oauth = (provider: Provider, next = '/') => supabase.auth.signInWithOAuth({ provider, options: { redirectTo: back(next) } }).then((r) => r.error)
 
 // ---------- التحقق والرسايل ----------
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/

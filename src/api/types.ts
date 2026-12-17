@@ -102,7 +102,34 @@ export type SiteBlocks = {
     quick_links: { to: string; label: string; icon: string }[]
   }
   learn: { title: string; tagline: string; subtitle: string; featured_title: string }
+  subscribe: {
+    plans: { title: string; subtitle: string }
+    checkout: { title: string; subtitle: string }
+    features: { label: string; icon: string }[]
+    methods: { key: string; label: string; desc: string; icon: string }[]
+    cta: string
+    cancel_note: string
+    secure_note: string
+    charge_note: string
+  }
   auth: Record<'login' | 'register' | 'forgot' | 'reset', { title: string; subtitle: string }> & {
     badges: { icon: string; label: string; color: string }[]
   }
+}
+
+export type Plan = {
+  slug: string
+  title: string
+  fullTitle: string
+  price: number
+  currency: string
+  period: 'month' | 'year'
+  periodLabel: string
+  icon: string
+  note: string | null
+  equivalent: string | null
+  badge: string | null
+  tagline: string | null
+  highlighted: boolean
+  trialDays: number
 }

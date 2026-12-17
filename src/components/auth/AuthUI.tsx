@@ -151,11 +151,11 @@ const providerUI: Record<Provider, { label: string; icon: ReactNode; cls: string
 }
 
 // جوجل وآبل: لو لسه متفعّلوش في Supabase بنقول كده بدل ما نودّي الزائر لصفحة خطأ
-export function SocialButtons({ onError }: { onError: (msg: string) => void }) {
+export function SocialButtons({ onError, next = '/' }: { onError: (msg: string) => void; next?: string }) {
   const { data } = useProviders()
   const go = async (p: Provider) => {
     if (!data?.[p]) return onError(`الدخول بـ${p === 'google' ? 'جوجل' : 'آبل'} لسه مش متاح — استخدم الإيميل`)
-    const err = await oauth(p)
+    const err = await oauth(p, next)
     if (err) onError('مقدرناش نفتح صفحة الدخول، جرّب تاني')
   }
   return (

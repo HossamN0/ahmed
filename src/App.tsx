@@ -16,6 +16,8 @@ import LoginPage from './pages/auth/LoginPage'
 import RegisterPage from './pages/auth/RegisterPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
+import PlansPage from './pages/billing/PlansPage'
+import CheckoutPage from './pages/billing/CheckoutPage'
 import { useTopic } from './api/queries'
 import { LoadError, PageLoading } from './components/QueryState'
 
@@ -47,6 +49,8 @@ export default function App() {
         <Route path="register" element={<RegisterPage />} />
         <Route path="forgot-password" element={<ForgotPasswordPage />} />
         <Route path="reset-password" element={<ResetPasswordPage />} />
+        <Route path="subscribe" element={<PlansPage />} />
+        <Route path="checkout" element={<CheckoutPage />} />
         <Route path="stories" element={<Navigate to="/learn/islamic-stories/prophets" replace />} />
         <Route path="*" element={<ComingSoon />} />
       </Route>

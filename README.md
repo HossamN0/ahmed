@@ -53,6 +53,7 @@ npx supabase seed buckets --remote  # الصور
 | `src/api/queries.ts` | كل قراءة البيانات (react-query) |
 | `src/lib/progress.ts` | حفظ تقدّم الطفل |
 | `src/lib/access.ts` | الاشتراك |
+| `src/pages/billing/` | صفحة الخطط وإتمام الدفع |
 | `src/lib/auth.ts` | الدخول والتسجيل ونقل تقدّم الضيف للحساب |
 | `supabase/templates/` | قوالب رسايل الإيميل |
 
@@ -66,3 +67,9 @@ npx supabase seed buckets --remote  # الصور
 ```bash
 npx supabase gen types typescript --local > src/lib/database.types.ts
 ```
+
+## الاشتراك
+
+- الخطط والأسعار في جدول `plans`، والمميزات وطرق الدفع في `site_blocks` (المفتاح `subscribe`).
+- التجربة المجانية بتبدأ من الدالة `start_trial` (مرة واحدة لكل حساب، ولازم حساب حقيقي).
+- الدفع الفعلي لسه مش متوصل ببوابة دفع: الاشتراك المدفوع هيتكتب في جدول `subscriptions` من السيرفر بعد ما البوابة تأكد الدفع. الموقع نفسه عمره ما بيستقبل بيانات الكارت.

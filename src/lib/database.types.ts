@@ -85,6 +85,20 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"plans": {
+                  Row: {
+                    "badge": string | null,"currency": string,"equivalent": string | null,"full_title": string,"highlighted": boolean,"icon": string,"note": string | null,"period": string,"period_label": string,"price": number,"slug": string,"sort": number,"tagline": string | null,"title": string,"trial_days": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "badge"?: string | null,"currency"?: string,"equivalent"?: string | null,"full_title": string,"highlighted"?: boolean,"icon": string,"note"?: string | null,"period": string,"period_label": string,"price": number,"slug": string,"sort"?: number,"tagline"?: string | null,"title": string,"trial_days"?: number
+                  }
+                  Update: {
+                    "badge"?: string | null,"currency"?: string,"equivalent"?: string | null,"full_title"?: string,"highlighted"?: boolean,"icon"?: string,"note"?: string | null,"period"?: string,"period_label"?: string,"price"?: number,"slug"?: string,"sort"?: number,"tagline"?: string | null,"title"?: string,"trial_days"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"profiles": {
                   Row: {
                     "created_at": string,"id": string,"parent_name": string,"phone": string | null
@@ -169,17 +183,23 @@ isOneToOne: true
                   ]
                 },"subscriptions": {
                   Row: {
-                    "created_at": string,"current_period_end": string,"status": string,"user_id": string
+                    "cancel_at_period_end": boolean,"created_at": string,"current_period_end": string,"plan": string | null,"status": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"current_period_end": string,"status": string,"user_id": string
+                    "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end": string,"plan"?: string | null,"status": string,"user_id": string
                   }
                   Update: {
-                    "created_at"?: string,"current_period_end"?: string,"status"?: string,"user_id"?: string
+                    "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end"?: string,"plan"?: string | null,"status"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "subscriptions_plan_fkey"
+      columns: ["plan"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["slug"]
+    }
                   ]
                 },"topic_items": {
                   Row: {
@@ -221,6 +241,26 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"trial_claims": {
+                  Row: {
+                    "plan": string,"started_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "plan": string,"started_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "plan"?: string,"started_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "trial_claims_plan_fkey"
+      columns: ["plan"]
+isOneToOne: false
+      referencedRelation: "plans"
+      referencedColumns: ["slug"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -235,6 +275,12 @@ isOneToOne: false
                            },
 "save_progress":
 { Args: { "p_activity": string,"p_lesson_key": string,"p_stars": number }; Returns: undefined
+                           },
+"set_cancel_at_period_end":
+{ Args: { "p_cancel": boolean }; Returns: undefined
+                           },
+"start_trial":
+{ Args: { "p_plan": string }; Returns: string
                            }
           }
           Enums: {

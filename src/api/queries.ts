@@ -11,6 +11,7 @@ import type {
   Example,
   LearningPathData,
   ListItem,
+  Plan,
   SiteBlocks,
   Story,
   StoryTopic,
@@ -224,3 +225,23 @@ export function useLesson(category = '', topic = '', slug = '') {
     },
   }
 }
+
+const fetchPlans = async (): Promise<Plan[]> =>
+  must(await supabase.from('plans').select('*').order('sort')).map((p) => ({
+    slug: p.slug,
+    title: p.title,
+    fullTitle: p.full_title,
+    price: p.price,
+    currency: p.currency,
+    period: p.period as Plan['period'],
+    periodLabel: p.period_label,
+    icon: p.icon,
+    note: p.note,
+    equivalent: p.equivalent,
+    badge: p.badge,
+    tagline: p.tagline,
+    highlighted: p.highlighted,
+    trialDays: p.trial_days,
+  }))
+
+export const usePlans = () => useQuery({ queryKey: ['plans'], queryFn: fetchPlans })

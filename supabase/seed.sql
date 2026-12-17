@@ -171,3 +171,11 @@ insert into public.story_scenes (story_id, scenes) values
 -- صفحات الدخول والتسجيل
 insert into public.site_blocks (key, value) values
   ('auth', '{"login":{"title":"أهلًا بعودتك","subtitle":"سجّل الدخول لمتابعة رحلة طفلك"},"register":{"title":"أنشئ حسابك","subtitle":"ابدأ رحلة طفلك مع فانوس"},"forgot":{"title":"نسيت كلمة المرور؟","subtitle":"اكتب إيميلك وهنبعت لك رابط تغيّرها بيه"},"reset":{"title":"كلمة مرور جديدة","subtitle":"اختار كلمة مرور سهلة عليك وصعبة على غيرك"},"badges":[{"icon":"🛡️","label":"آمن للأطفال","color":"from-sky-400 to-blue-700"},{"icon":"📢","label":"بدون إعلانات","color":"from-rose-400 to-pink-700"},{"icon":"⏰","label":"إلغاء في أي وقت","color":"from-violet-400 to-purple-700"}]}'::jsonb);
+
+-- الخطط
+insert into public.plans (slug, title, full_title, price, period, period_label, icon, note, equivalent, badge, tagline, highlighted, trial_days, sort) values
+  ('yearly', 'سنوي', 'الخطة السنوية', 899, 'year', 'سنة', '👑', null, 'يعادل ٧٥ جنيها شهريا', 'الأكثر توفيرًا', 'أفضل قيمة لعائلتك', true, 7, 1),
+  ('monthly', 'شهري', 'الخطة الشهرية', 179, 'month', 'شهر', '⏰', 'اشتراك شهري مرن', null, null, null, false, 7, 2);
+
+insert into public.site_blocks (key, value) values
+  ('subscribe', '{"plans":{"title":"اختر خطتك","subtitle":"٧ أيام تجربة مجانية"},"checkout":{"title":"إتمام الدفع","subtitle":"خطوة واحدة وتبدأ الرحلة"},"features":[{"label":"كل القصص والدروس","icon":"📖"},{"label":"ألعاب وكرتون وأناشيد","icon":"🧸"},{"label":"بدون إعلانات","icon":"🔇"},{"label":"يعمل على كل الأجهزة","icon":"📱"},{"label":"تقارير تقدم لولي الأمر","icon":"📊"}],"methods":[{"key":"card","label":"بطاقة بنكية","desc":"فيزا، ماستركارد، ميزة","icon":"💳"},{"key":"wallet","label":"محافظ إلكترونية","desc":"فودافون كاش، أورانج، وغيرها","icon":"👛"},{"key":"instapay","label":"إنستاباي","desc":"الدفع الفوري عبر تطبيق إنستاباي","icon":"⚡"}],"cta":"ابدأ التجربة المجانية","cancel_note":"الإلغاء في أي وقت","secure_note":"دفع آمن ومشفر","charge_note":"لن يتم الخصم قبل انتهاء التجربة المجانية"}'::jsonb);
