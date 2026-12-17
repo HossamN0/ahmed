@@ -621,3 +621,57 @@ select s.id, v.scenes from (values
 ) as v(topic, slug, scenes)
 join public.topics t on t.category_slug = 'science' and t.slug = v.topic
 join public.stories s on s.topic_id = t.id and s.slug = v.slug;
+
+-- ───────────── اللغة الإنجليزية (كروت كلمات + حوار) ─────────────
+update public.topics set layout = 'vocab', page_title = 'الألوان والأشكال', page_subtitle = 'تعلّم الألوان والأشكال وانطقها بثقة', vocab = '{"en": "Colors & Shapes", "mode": "sections", "counter": "أشكال وألوان", "groups": [{"id": "colors", "label": "الألوان", "en": "Colors", "icon": "🎨"}, {"id": "shapes", "label": "الأشكال", "en": "Shapes", "icon": "🔷"}]}'::jsonb, decor = array['🎨', '🌈', '🔺', '⭐', '🟦']::text[] where category_slug = 'english' and slug = 'colors-shapes';
+update public.topics set layout = 'vocab', page_title = 'الكلمات الأولى', page_subtitle = 'تعلّم كلمات جديدة واستمع إليها وانطقها بثقة', vocab = '{"en": "My First Words", "mode": "chips", "counter": "كلمات", "search": "ابحث عن كلمة...", "progress": "جمّع النجوم وافتح المفاجآت!", "groups": [{"id": "animals", "label": "حيوانات", "icon": "🐾"}, {"id": "food", "label": "طعام", "icon": "🍎"}, {"id": "things", "label": "أشياء", "icon": "📦"}]}'::jsonb, decor = array['🍎', '🐱', '☀️', '📘', '⚽']::text[] where category_slug = 'english' and slug = 'first-words';
+update public.topics set layout = 'vocab', page_title = 'العائلة والمدرسة', page_subtitle = 'تعلّم كلمات العائلة والمدرسة', vocab = '{"en": "Family & School", "mode": "sections", "counter": "كلمات", "groups": [{"id": "family", "label": "العائلة", "en": "Family", "icon": "👨‍👩‍👧"}, {"id": "school", "label": "المدرسة", "en": "School", "icon": "🏫"}]}'::jsonb, decor = array['👨‍👩‍👧', '🏫', '✏️', '📚', '❤️']::text[] where category_slug = 'english' and slug = 'family-school';
+update public.topics set layout = 'vocab', page_title = 'الحيوانات', page_subtitle = 'تعلّم أسماء الحيوانات واستمع لأصواتها', vocab = '{"en": "Animals", "mode": "chips", "counter": "حيوانات", "search": "ابحث عن حيوان...", "groups": [{"id": "pets", "label": "حيوانات أليفة", "icon": "🐶"}, {"id": "wild", "label": "حيوانات برية", "icon": "🦁"}]}'::jsonb, decor = array['🐱', '🦁', '🐘', '🐟', '🐰']::text[] where category_slug = 'english' and slug = 'animals';
+update public.topics set layout = 'vocab', page_title = 'المحادثة البسيطة', page_subtitle = 'تعلّم المحادثة بالإنجليزية', vocab = '{"en": "Simple Conversation", "mode": "dialog", "counter": "جمل", "a": {"name": "فانوس", "image": null}, "b": {"name": "يوسف", "image": "english/kid.webp"}}'::jsonb, decor = array['💬', '👋', '😊', '⭐', '🗣️']::text[] where category_slug = 'english' and slug = 'conversation';
+insert into public.topic_words (topic_id, slug, sort, word, meaning, image, emoji, grp, say, color, speaker) values
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'yellow', 0, 'Yellow', 'أصفر', 'english/yellow.webp', null, 'colors', null, '#facc15', null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'blue', 1, 'Blue', 'أزرق', 'english/blue.webp', null, 'colors', null, '#3b82f6', null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'red', 2, 'Red', 'أحمر', 'english/red.webp', null, 'colors', null, '#ef4444', null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'purple', 3, 'Purple', 'بنفسجي', 'english/purple.webp', null, 'colors', null, '#a855f7', null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'orange', 4, 'Orange', 'برتقالي', 'english/orange.webp', null, 'colors', null, '#f97316', null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'green', 5, 'Green', 'أخضر', 'english/green.webp', null, 'colors', null, '#22c55e', null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'triangle', 6, 'Triangle', 'مثلث', 'english/triangle.webp', null, 'shapes', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'square', 7, 'Square', 'مربع', 'english/square.webp', null, 'shapes', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'circle', 8, 'Circle', 'دائرة', 'english/circle.webp', null, 'shapes', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'rectangle', 9, 'Rectangle', 'مستطيل', 'english/rectangle.webp', null, 'shapes', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'heart', 10, 'Heart', 'قلب', 'english/heart.webp', null, 'shapes', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'colors-shapes'), 'star', 11, 'Star', 'نجمة', 'english/star.webp', null, 'shapes', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'apple', 0, 'Apple', 'تفاحة', 'english/apple.webp', null, 'food', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'cat', 1, 'Cat', 'قطة', 'english/cat.webp', null, 'animals', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'dog', 2, 'Dog', 'كلب', 'english/dog.webp', null, 'animals', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'sun', 3, 'Sun', 'شمس', 'english/sun.webp', null, 'things', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'moon', 4, 'Moon', 'قمر', 'english/moon.webp', null, 'things', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'book', 5, 'Book', 'كتاب', 'english/book.webp', null, 'things', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'ball', 6, 'Ball', 'كرة', 'english/ball.webp', null, 'things', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'first-words'), 'water', 7, 'Water', 'ماء', 'english/water.webp', null, 'food', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'father', 0, 'Father', 'أب', 'english/father.webp', null, 'family', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'mother', 1, 'Mother', 'أم', 'english/mother.webp', null, 'family', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'brother', 2, 'Brother', 'أخ', 'english/brother.webp', null, 'family', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'sister', 3, 'Sister', 'أخت', 'english/sister.webp', null, 'family', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'grandfather', 4, 'Grandfather', 'جد', 'english/grandfather.webp', null, 'family', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'grandmother', 5, 'Grandmother', 'جدة', 'english/grandmother.webp', null, 'family', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'teacher', 6, 'Teacher', 'معلم', 'english/teacher.webp', null, 'school', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'book', 7, 'Book', 'كتاب', 'english/book.webp', null, 'school', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'pen', 8, 'Pen', 'قلم', null, '✏️', 'school', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'bag', 9, 'Bag', 'حقيبة', null, '🎒', 'school', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'chair', 10, 'Chair', 'كرسي', null, '🪑', 'school', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'family-school'), 'desk', 11, 'Desk', 'مكتب', 'english/desk.webp', null, 'school', null, null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'fish', 0, 'Fish', 'سمكة', 'english/fish.webp', null, 'pets', 'Fish! Blub, blub!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'bird', 1, 'Bird', 'عصفور', 'english/bird.webp', null, 'pets', 'Bird! Tweet, tweet!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'dog', 2, 'Dog', 'كلب', 'english/dog-animal.webp', null, 'pets', 'Dog! Woof, woof!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'cat', 3, 'Cat', 'قطة', 'english/cat-animal.webp', null, 'pets', 'Cat! Meow, meow!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'horse', 4, 'Horse', 'حصان', 'english/horse.webp', null, 'pets', 'Horse! Neigh!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'rabbit', 5, 'Rabbit', 'أرنب', 'english/rabbit.webp', null, 'pets', 'Rabbit! Hop, hop!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'elephant', 6, 'Elephant', 'فيل', 'english/elephant.webp', null, 'wild', 'Elephant! Pawoo!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'animals'), 'lion', 7, 'Lion', 'أسد', 'english/lion.webp', null, 'wild', 'Lion! Roar!', null, null),
+  ((select id from public.topics where category_slug = 'english' and slug = 'conversation'), 'line-1', 0, 'Hello!', 'مرحبا', null, null, null, null, null, 'a'),
+  ((select id from public.topics where category_slug = 'english' and slug = 'conversation'), 'line-2', 1, 'What is your name?', 'ما اسمك؟', null, null, null, null, null, 'a'),
+  ((select id from public.topics where category_slug = 'english' and slug = 'conversation'), 'line-3', 2, 'My name is Yusuf.', 'اسمي يوسف', null, null, null, null, null, 'b'),
+  ((select id from public.topics where category_slug = 'english' and slug = 'conversation'), 'line-4', 3, 'How are you?', 'كيف حالك؟', null, null, null, null, null, 'a'),
+  ((select id from public.topics where category_slug = 'english' and slug = 'conversation'), 'line-5', 4, 'I am fine, thank you.', 'أنا بخير، شكرًا لك', null, null, null, null, null, 'b'),
+  ((select id from public.topics where category_slug = 'english' and slug = 'conversation'), 'line-6', 5, 'Goodbye!', 'إلى اللقاء!', null, null, null, null, null, 'a');

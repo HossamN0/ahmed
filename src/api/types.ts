@@ -9,7 +9,7 @@ export type ContentItem = {
   to?: string
 }
 
-export type Topic = { slug: string; title: string; image: string; layout: 'items' | 'stories' | 'concepts' | null }
+export type Topic = { slug: string; title: string; image: string; layout: 'items' | 'stories' | 'concepts' | 'vocab' | null }
 
 export type Lesson = {
   id: string
@@ -224,4 +224,24 @@ export type StoryLabels = {
   hideSearch?: boolean
   stars?: { title: string; subtitle: string } // شريط "نجومي" تحت الكروت
   notice?: { title: string; body: string; image?: string } // تنبيه فوق الكروت (التجارب)
+}
+
+// ───────── أقسام الكلمات (الإنجليزي) ─────────
+export type VocabWord = { slug: string; word: string; meaning: string; image?: string; emoji?: string; group?: string; say: string; color?: string; speaker?: 'a' | 'b' }
+export type VocabGroup = { id: string; label: string; en?: string; icon: string }
+export type VocabPerson = { name: string; image: string }
+export type VocabTopic = {
+  category: string
+  topic: string
+  title: string
+  subtitle: string
+  decor: string[]
+  en: string // العنوان بالإنجليزي تحت العنوان
+  mode: 'sections' | 'chips' | 'dialog'
+  counter: string // كلمات / حيوانات / جمل
+  search?: string
+  progress?: string
+  groups: VocabGroup[]
+  people?: { a: VocabPerson; b: VocabPerson }
+  words: VocabWord[]
 }

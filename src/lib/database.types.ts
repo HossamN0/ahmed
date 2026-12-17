@@ -461,16 +461,36 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
-                },"topics": {
+                },"topic_words": {
                   Row: {
-                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"reward_image": string | null,"search_placeholder": string | null,"slug": string,"sort": number,"story_filters": Json | null,"story_labels": Json | null,"story_view": string,"tagline": Json | null,"title": string
+                    "color": string | null,"emoji": string | null,"grp": string | null,"id": number,"image": string | null,"meaning": string,"say": string | null,"slug": string,"sort": number,"speaker": string | null,"topic_id": number,"word": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"story_filters"?: Json | null,"story_labels"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title": string
+                    "color"?: string | null,"emoji"?: string | null,"grp"?: string | null,"id"?: never,"image"?: string | null,"meaning": string,"say"?: string | null,"slug": string,"sort"?: number,"speaker"?: string | null,"topic_id": number,"word": string
                   }
                   Update: {
-                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"story_filters"?: Json | null,"story_labels"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title"?: string
+                    "color"?: string | null,"emoji"?: string | null,"grp"?: string | null,"id"?: never,"image"?: string | null,"meaning"?: string,"say"?: string | null,"slug"?: string,"sort"?: number,"speaker"?: string | null,"topic_id"?: number,"word"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topic_words_topic_id_fkey"
+      columns: ["topic_id"]
+isOneToOne: false
+      referencedRelation: "topics"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"topics": {
+                  Row: {
+                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"reward_image": string | null,"search_placeholder": string | null,"slug": string,"sort": number,"story_filters": Json | null,"story_labels": Json | null,"story_view": string,"tagline": Json | null,"title": string,"vocab": Json | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"story_filters"?: Json | null,"story_labels"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title": string,"vocab"?: Json | null
+                  }
+                  Update: {
+                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"story_filters"?: Json | null,"story_labels"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title"?: string,"vocab"?: Json | null
                   }
                   Relationships: [
                     {

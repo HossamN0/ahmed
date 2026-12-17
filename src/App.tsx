@@ -18,6 +18,7 @@ const ChoosePage = page(() => import('./pages/activities/ChoosePage'))
 const GamePage = page(() => import('./pages/activities/GamePage'))
 const StoriesPage = page(() => import('./pages/StoriesPage'))
 const StoryPage = page(() => import('./pages/StoryPage'))
+const VocabPage = page(() => import('./pages/VocabPage'))
 const ConceptsPage = page(() => import('./pages/ConceptsPage'))
 const ConceptActivityPage = page(() => import('./pages/ConceptActivityPage'))
 const LoginPage = page(() => import('./pages/auth/LoginPage'))
@@ -35,15 +36,21 @@ const FunGamePage = page(() => import('./pages/fun/GamePage'))
 
 // أقسام القصص ليها شكل صفحات مختلف عن الأرقام والحروف
 // شكل الصفحة بيتحدد من الموضوع في قاعدة البيانات (layout)
-function ByLayout({ stories, items, concepts }: { stories: ReactNode; items: ReactNode; concepts: ReactNode }) {
+function ByLayout({ stories, items, concepts, vocab }: { stories: ReactNode; items: ReactNode; concepts: ReactNode; vocab: ReactNode }) {
   const { category, topic } = useParams()
   const t = useTopic(category, topic)
   if (t.isLoading) return <PageLoading />
   if (t.error) return <LoadError onRetry={() => t.refetch()} />
-  return t.data?.layout === 'stories' ? stories : t.data?.layout === 'concepts' ? concepts : items
+  const l = t.data?.layout
+  return l === 'stories' ? stories : l === 'concepts' ? concepts : l === 'vocab' ? vocab : items
 }
-const TopicRoute = () => <ByLayout stories={<StoriesPage />} items={<TopicListPage />} concepts={<ConceptsPage />} />
-const ItemRoute = () => <ByLayout stories={<StoryPage />} items={<LessonPage />} concepts={<ConceptActivityPage />} />
+// صفحات الكلمات مالهاش صفحة لكل كلمة: نرجع لصفحة القسم
+function UpToTopic() {
+  const { category, topic } = useParams()
+  return <Navigate to={`/learn/${category}/${topic}`} replace />
+}
+const TopicRoute = () => <ByLayout stories={<StoriesPage />} items={<TopicListPage />} concepts={<ConceptsPage />} vocab={<VocabPage />} />
+const ItemRoute = () => <ByLayout stories={<StoryPage />} items={<LessonPage />} concepts={<ConceptActivityPage />} vocab={<UpToTopic />} />
 
 export default function App() {
   return (

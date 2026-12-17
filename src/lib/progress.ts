@@ -4,14 +4,15 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Activity } from './lessonLogic'
 import { ensureSession, supabase } from './supabase'
 
-type Store = Record<string, Partial<Record<Activity | 'play', number>>> // play = الألعاب // درس → نشاط → نجوم (١-٣)
+type Act = Activity | 'play' | 'say' // play = الألعاب، say = قالها بصوته
+type Store = Record<string, Partial<Record<Act, number>>> // play = الألعاب // درس → نشاط → نجوم (١-٣)
 
 async function fetchProgress(): Promise<Store> {
   if (!(await ensureSession())) return {}
   const { data, error } = await supabase.from('progress').select('lesson_key, activity, stars')
   if (error) throw new Error(error.message)
   const store: Store = {}
-  for (const r of data) (store[r.lesson_key] ??= {})[r.activity as Activity] = r.stars
+  for (const r of data) (store[r.lesson_key] ??= {})[r.activity as Act] = r.stars
   return store
 }
 
@@ -24,7 +25,7 @@ export function useLessonProgress(lessonKey: string) {
   const store = useAllProgress()
   const qc = useQueryClient()
   const save = useMutation({
-    mutationFn: async ({ activity, stars }: { activity: Activity; stars: number }) => {
+    mutationFn: async ({ activity, stars }: { activity: Act; stars: number }) => {
       if (!(await ensureSession())) throw new Error('مفيش حساب')
       const { error } = await supabase.rpc('save_progress', { p_lesson_key: lessonKey, p_activity: activity, p_stars: stars })
       if (error) throw new Error(error.message)
@@ -46,7 +47,7 @@ export function useLessonProgress(lessonKey: string) {
   })
   const { mutate } = save
   const complete = useCallback(
-    (activity: Activity, stars = 3) => {
+    (activity: Act, stars = 3) => {
       const prev = qc.getQueryData<Store>(['progress'])?.[lessonKey]?.[activity] ?? 0
       if (lessonKey && stars > prev) mutate({ activity, stars })
     },

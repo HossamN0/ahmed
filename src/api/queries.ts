@@ -7,6 +7,7 @@ import type {
   Category,
   CategorySummary,
   ConceptTopic,
+  VocabTopic,
   QuizConfig,
   ContentItem,
   CountNoun,
@@ -239,6 +240,45 @@ async function fetchConceptTopic(category: string, topic: string): Promise<Conce
   }
 }
 
+// صفحة الكلمات: كروت أو حوار
+type VocabJson = Omit<VocabTopic, 'category' | 'topic' | 'title' | 'subtitle' | 'decor' | 'words' | 'people' | 'groups'> & {
+  groups?: VocabTopic['groups']
+  a?: { name: string; image: string | null }
+  b?: { name: string; image: string | null }
+}
+async function fetchVocabTopic(category: string, topic: string): Promise<VocabTopic | null> {
+  const t = must(await topicQuery(category, topic))
+  if (!t || t.layout !== 'vocab') return null
+  const words = must(await supabase.from('topic_words').select('*').eq('topic_id', t.id).order('sort'))
+  const v = t.vocab as VocabJson
+  const person = (p?: { name: string; image: string | null }) => ({ name: p?.name ?? '', image: p?.image ? mediaUrl(p.image)! : '/img/mascot.webp' })
+  return {
+    category,
+    topic,
+    title: t.page_title ?? t.title,
+    subtitle: t.page_subtitle ?? '',
+    decor: t.decor,
+    en: v.en,
+    mode: v.mode,
+    counter: v.counter,
+    search: v.search,
+    progress: v.progress,
+    groups: v.groups ?? [],
+    people: v.mode === 'dialog' ? { a: person(v.a), b: person(v.b) } : undefined,
+    words: words.map((w) => ({
+      slug: w.slug,
+      word: w.word,
+      meaning: w.meaning,
+      image: mediaUrl(w.image),
+      emoji: w.emoji ?? undefined,
+      group: w.grp ?? undefined,
+      say: w.say ?? w.word,
+      color: w.color ?? undefined,
+      speaker: (w.speaker as 'a' | 'b' | null) ?? undefined,
+    })),
+  }
+}
+
 // أسئلة الدرس: بترجع null لو مقفول والمستخدم مش مشترك (الحماية في قاعدة البيانات)
 async function fetchActivityConfig(id: number): Promise<QuizConfig | null> {
   const r = must(await supabase.from('topic_activity_content').select('config').eq('activity_id', id).maybeSingle())
@@ -268,6 +308,9 @@ export const useStoryTopic = (category = '', topic = '') =>
 
 export const useConceptTopic = (category = '', topic = '') =>
   useQuery({ queryKey: ['conceptTopic', category, topic], queryFn: () => fetchConceptTopic(category, topic), enabled: !!category && !!topic })
+
+export const useVocabTopic = (category = '', topic = '') =>
+  useQuery({ queryKey: ['vocabTopic', category, topic], queryFn: () => fetchVocabTopic(category, topic), enabled: !!category && !!topic })
 
 export const useActivityConfig = (id: number | undefined, enabled: boolean) =>
   useQuery({ queryKey: ['scenes', 'activity', id], queryFn: () => fetchActivityConfig(id!), enabled: enabled && id !== undefined })
