@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import StoryCard from '../components/StoryCard'
+import Journey from '../components/Journey'
 import { fadeUp } from '../components/fx/fadeUp'
 import { Async } from '../components/QueryState'
 import { useStoryTopic } from '../api/queries'
@@ -32,14 +33,25 @@ function StoriesView({ data }: { data: StoryTopic }) {
   const progress = useAllProgress()
   const [query, setQuery] = useState('')
   const [age, setAge] = useState<StoryAge>('all')
+  const [group, setGroup] = useState<string | null>(null)
+  // فلتر مخصّص للقسم (الصحابة / الصحابيات) أو فلتر السن
+  const chips = data.filters
+    ? [{ id: 'all', label: 'الكل', icon: '⭐' }, ...data.filters]
+    : AGES
+  const chip = data.filters ? (group ?? 'all') : age
+  const pick = (id: string) => (data.filters ? setGroup(id === 'all' ? null : id) : setAge(id as StoryAge))
   const [freeOnly, setFreeOnly] = useState(false)
 
   const list = useMemo(() => {
     const q = query.trim().replace(/[أإآ]/g, 'ا')
     return data.stories.filter(
-      (st) => matchesAge(st, age) && (!freeOnly || st.free) && (!q || `${st.title} ${st.value}`.replace(/[أإآ]/g, 'ا').includes(q)),
+      (st) =>
+        matchesAge(st, age) &&
+        (!group || st.group === group) &&
+        (!freeOnly || st.free) &&
+        (!q || `${st.title} ${st.subtitle ?? ''} ${st.value}`.replace(/[أإآ]/g, 'ا').includes(q)),
     )
-  }, [data, query, age, freeOnly])
+  }, [data, query, age, group, freeOnly])
 
   const base = `/learn/${category}/${topic}`
 
@@ -56,7 +68,7 @@ function StoriesView({ data }: { data: StoryTopic }) {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="ابحث عن قصة..."
+          placeholder={data.searchPlaceholder}
           className="w-full bg-transparent text-lg outline-none placeholder:text-lilac/80"
         />
         {query && (
@@ -68,18 +80,19 @@ function StoriesView({ data }: { data: StoryTopic }) {
 
       {/* فلتر السن */}
       <motion.div {...fadeUp(0.9)} className="mx-auto mt-5 flex max-w-4xl flex-wrap items-center justify-center gap-2 sm:gap-3">
-        {AGES.map((a) => (
+        {chips.map((a) => (
           <button
             key={a.id}
+            aria-pressed={chip === a.id}
             onClick={() => {
-              setAge(a.id)
+              pick(a.id)
               pop(1.1)
             }}
             className={`relative flex items-center gap-2 rounded-full border px-4 py-1.5 text-base font-extrabold transition sm:px-6 sm:text-lg ${
-              age === a.id ? 'border-transparent text-night-900' : 'border-gold-400/60 hover:bg-white/5'
+              chip === a.id ? 'border-transparent text-night-900' : 'border-gold-400/60 hover:bg-white/5'
             }`}
           >
-            {age === a.id && <motion.span layoutId="age-pill" className="btn-gold absolute inset-0 -z-10 rounded-full" />}
+            {chip === a.id && <motion.span layoutId="age-pill" className="btn-gold absolute inset-0 -z-10 rounded-full" />}
             {a.label} <span aria-hidden>{a.icon}</span>
           </button>
         ))}
@@ -93,20 +106,32 @@ function StoriesView({ data }: { data: StoryTopic }) {
         </button>
       </motion.div>
 
-      <section className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <AnimatePresence mode="popLayout">
-          {list.map((st, i) => (
-            <StoryCard
-              key={st.slug}
-              story={st}
-              index={i}
-              to={`${base}/${st.slug}`}
-              locked={!canWatch(st, subscribed)}
-              watched={!!progress[`${base}/${st.slug}`]?.watch}
-            />
-          ))}
-        </AnimatePresence>
-      </section>
+      {data.view === 'journey' ? (
+        <Journey
+          items={list.map((st) => ({
+            story: st,
+            number: data.stories.indexOf(st) + 1,
+            locked: !canWatch(st, subscribed),
+            watched: !!progress[`${base}/${st.slug}`]?.watch,
+          }))}
+          base={base}
+        />
+      ) : (
+        <section className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {list.map((st, i) => (
+              <StoryCard
+                key={st.slug}
+                story={st}
+                index={i}
+                to={`${base}/${st.slug}`}
+                locked={!canWatch(st, subscribed)}
+                watched={!!progress[`${base}/${st.slug}`]?.watch}
+              />
+            ))}
+          </AnimatePresence>
+        </section>
+      )}
 
       {list.length === 0 && (
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="mt-8 text-center">
@@ -116,6 +141,7 @@ function StoriesView({ data }: { data: StoryTopic }) {
             onClick={() => {
               setQuery('')
               setAge('all')
+              setGroup(null)
               setFreeOnly(false)
             }}
             className="btn-gold mt-3 rounded-full px-6 py-2 font-extrabold"

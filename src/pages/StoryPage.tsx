@@ -90,6 +90,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
       {/* العنوان والمعلومات */}
       <section className="mx-auto mt-6 max-w-5xl text-center">
         <HeroTitle text={story.title} className="text-4xl sm:text-6xl" />
+        {story.subtitle && <p className="mt-1 text-xl font-bold text-gold-200">{story.subtitle}</p>}
         <div className="mt-3 flex flex-wrap justify-center gap-2 sm:gap-3">
           <span className={`flex items-center gap-1.5 rounded-full px-4 py-1 text-base font-extrabold ${story.free ? 'bg-gradient-to-b from-green-500 to-green-700 shadow-[0_0_14px_#22c55e]' : 'border border-gold-300/60 bg-night-900'}`}>
             {story.free ? '🎁 مجاني' : '🔒 للمشتركين'}

@@ -78,6 +78,8 @@ export type CountNoun = { one: string; two: string; many: string; emoji: string 
 export type Story = {
   slug: string
   title: string
+  subtitle?: string // رضي الله عنه
+  group?: string // للفلتر المخصّص (الصحابة / الصحابيات)
   image: string
   imageWide: string
   coloringImage?: string
@@ -90,7 +92,18 @@ export type Story = {
   activity: { title: string; lines: string[] }
 }
 
-export type StoryTopic = { category: string; topic: string; title: string; subtitle: string; decor: string[]; stories: Story[] }
+export type StoryFilter = { id: string; label: string; icon: string }
+export type StoryTopic = {
+  category: string
+  topic: string
+  title: string
+  subtitle: string
+  decor: string[]
+  searchPlaceholder: string
+  view: 'grid' | 'journey' // journey = كروت على طريق مرقّم (السيرة والصحابة)
+  filters: StoryFilter[] | null // null = فلتر السن
+  stories: Story[]
+}
 
 export type SiteBlocks = {
   home: {

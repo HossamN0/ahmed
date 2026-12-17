@@ -76,6 +76,8 @@ const toItem = (r: Row<'topic_items'>): ListItem => {
 const toStory = (r: Row<'stories'>): Story => ({
   slug: r.slug,
   title: r.title,
+  subtitle: r.subtitle ?? undefined,
+  group: r.grp ?? undefined,
   image: mediaUrl(r.image)!,
   imageWide: mediaUrl(r.image_wide)!,
   coloringImage: mediaUrl(r.coloring_image),
@@ -178,6 +180,9 @@ async function fetchStoryTopic(category: string, topic: string): Promise<StoryTo
     title: t.page_title ?? t.title,
     subtitle: t.page_subtitle ?? '',
     decor: t.decor,
+    searchPlaceholder: t.search_placeholder ?? 'ابحث عن قصة...',
+    view: t.story_view === 'journey' ? 'journey' : 'grid',
+    filters: (t.story_filters as StoryTopic['filters']) ?? null,
     stories: stories.map(toStory),
   }
 }
