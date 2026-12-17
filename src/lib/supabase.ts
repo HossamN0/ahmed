@@ -7,8 +7,25 @@ const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined
 
 export const supabaseConfigured = Boolean(url && key)
 
+// "تذكرني": لو مش متعلّمة الجلسة بتتحفظ في sessionStorage وبتتمسح لما التاب يتقفل
+const REMEMBER = 'fanous:remember'
+export const setRemember = (on: boolean) => localStorage.setItem(REMEMBER, on ? '1' : '0')
+const other = (s: Storage) => (s === localStorage ? sessionStorage : localStorage)
+const sessionStore = {
+  getItem: (k: string) => sessionStorage.getItem(k) ?? localStorage.getItem(k),
+  setItem: (k: string, v: string) => {
+    const s = localStorage.getItem(REMEMBER) === '0' ? sessionStorage : localStorage
+    s.setItem(k, v)
+    other(s).removeItem(k)
+  },
+  removeItem: (k: string) => {
+    localStorage.removeItem(k)
+    sessionStorage.removeItem(k)
+  },
+}
+
 export const supabase = createClient<Database>(url ?? 'http://localhost', key ?? 'missing-key', {
-  auth: { persistSession: true, autoRefreshToken: true },
+  auth: { persistSession: true, autoRefreshToken: true, storage: sessionStore },
   // إعادة المحاولة بتتعمل في react-query بس (علشان رسالة الخطأ متتأخرش)
   db: { retry: false },
 })
@@ -22,6 +39,7 @@ export function ensureSession() {
   sessionPromise ??= (async () => {
     const { data } = await supabase.auth.getSession()
     if (data.session) return data.session.user.id
+    setRemember(true) // حساب الضيف دايمًا بيفضل محفوظ
     const { data: anon, error } = await supabase.auth.signInAnonymously()
     if (error) {
       console.warn('تعذّر إنشاء حساب ضيف:', error.message)
@@ -31,4 +49,9 @@ export function ensureSession() {
     return anon.user?.id ?? null
   })()
   return sessionPromise
+}
+
+// بعد تسجيل الخروج بنبدأ حساب ضيف جديد
+export const resetSession = () => {
+  sessionPromise = null
 }

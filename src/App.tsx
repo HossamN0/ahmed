@@ -12,6 +12,10 @@ import ChoosePage from './pages/activities/ChoosePage'
 import GamePage from './pages/activities/GamePage'
 import StoriesPage from './pages/StoriesPage'
 import StoryPage from './pages/StoryPage'
+import LoginPage from './pages/auth/LoginPage'
+import RegisterPage from './pages/auth/RegisterPage'
+import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
+import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import { useTopic } from './api/queries'
 import { LoadError, PageLoading } from './components/QueryState'
 
@@ -39,6 +43,10 @@ export default function App() {
         <Route path="learn/:category/:topic/:item/trace" element={<TracePage />} />
         <Route path="learn/:category/:topic/:item/choose" element={<ChoosePage />} />
         <Route path="learn/:category/:topic/:item/game" element={<GamePage />} />
+        <Route path="login" element={<LoginPage />} />
+        <Route path="register" element={<RegisterPage />} />
+        <Route path="forgot-password" element={<ForgotPasswordPage />} />
+        <Route path="reset-password" element={<ResetPasswordPage />} />
         <Route path="stories" element={<Navigate to="/learn/islamic-stories/prophets" replace />} />
         <Route path="*" element={<ComingSoon />} />
       </Route>

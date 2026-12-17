@@ -21,6 +21,8 @@ npx supabase db reset       # بيعمل الجداول ويملا البيان�
 npm run dev
 ```
 
+رسايل الإيميل (تأكيد الحساب ونسيت كلمة المرور) بتوصل محليًا على Mailpit: http://127.0.0.1:54324
+
 ## الرفع على مشروع Supabase حقيقي
 
 ```bash
@@ -31,6 +33,13 @@ npx supabase seed buckets --remote  # الصور
 ```
 
 من لوحة Supabase: Authentication ← Sign In / Providers ← فعّل **Anonymous sign-ins** (كل زائر بياخد حساب ضيف علشان تقدّمه يتحفظ).
+
+وفي نفس المكان:
+- **Email**: سيبه متفعّل مع **Confirm email**.
+- **URL Configuration**: حط دومين الموقع في Site URL، وزوّد `https://<الدومين>/**` في Redirect URLs.
+- **Emails ← Templates**: انسخ `supabase/templates/confirmation.html` و `recovery.html` (القوالب العربي) — دي مش بتترفع لوحدها.
+- **Google / Apple** (اختياري): فعّلهم وحط الـ Client ID والـ Secret. الزراير بتشتغل لوحدها أول ما يتفعّلوا.
+- الإيميل الافتراضي بتاع Supabase محدود (رسايل قليلة في الساعة) — للتشغيل الفعلي اربط SMTP خاص بيك من **Emails ← SMTP Settings**.
 
 وفي الاستضافة حط `VITE_SUPABASE_URL` و `VITE_SUPABASE_PUBLISHABLE_KEY`.
 
@@ -44,6 +53,8 @@ npx supabase seed buckets --remote  # الصور
 | `src/api/queries.ts` | كل قراءة البيانات (react-query) |
 | `src/lib/progress.ts` | حفظ تقدّم الطفل |
 | `src/lib/access.ts` | الاشتراك |
+| `src/lib/auth.ts` | الدخول والتسجيل ونقل تقدّم الضيف للحساب |
+| `supabase/templates/` | قوالب رسايل الإيميل |
 
 ## تعديل المحتوى
 

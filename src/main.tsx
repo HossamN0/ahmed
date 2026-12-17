@@ -5,12 +5,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import './index.css'
 import App from './App'
 import { ensureSession, supabaseConfigured } from './lib/supabase'
+import { startAuth } from './lib/auth'
 
 // المحتوى مش بيتغيّر كل ثانية: بنحتفظ بيه ٥ دقايق قبل ما نجيبه تاني
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 5 * 60_000, retry: 2, refetchOnWindowFocus: false } },
 })
 
+startAuth(queryClient)
 if (supabaseConfigured) ensureSession()
 else console.error('Supabase مش متظبط: حط VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY في .env.local')
 

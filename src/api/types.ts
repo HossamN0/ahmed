@@ -102,4 +102,7 @@ export type SiteBlocks = {
     quick_links: { to: string; label: string; icon: string }[]
   }
   learn: { title: string; tagline: string; subtitle: string; featured_title: string }
+  auth: Record<'login' | 'register' | 'forgot' | 'reset', { title: string; subtitle: string }> & {
+    badges: { icon: string; label: string; color: string }[]
+  }
 }

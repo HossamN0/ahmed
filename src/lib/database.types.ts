@@ -85,6 +85,20 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"profiles": {
+                  Row: {
+                    "created_at": string,"id": string,"parent_name": string,"phone": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id": string,"parent_name"?: string,"phone"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"parent_name"?: string,"phone"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"progress": {
                   Row: {
                     "activity": string,"lesson_key": string,"stars": number,"updated_at": string,"user_id": string
@@ -213,7 +227,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "is_subscriber":
+            "claim_guest_progress":
+{ Args: { "p_guest": string }; Returns: number
+                           },
+"is_subscriber":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "save_progress":
