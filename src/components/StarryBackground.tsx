@@ -3,8 +3,23 @@ import { motion, useScroll, useTransform } from 'motion/react'
 
 type Star = { x: number; y: number; z: number; gold: boolean; tw: number }
 
-const COUNT = 420
 const DEPTH = 1600
+
+// نجمة مرسومة مرة واحدة كصورة صغيرة، وبعدين بننسخها (أسرع بكتير من رسم دواير كل فريم)
+function sprite(color: string, glow: boolean) {
+  const size = 64
+  const c = document.createElement('canvas')
+  c.width = c.height = size
+  const g = c.getContext('2d')!
+  const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2)
+  grad.addColorStop(0, color)
+  grad.addColorStop(glow ? 0.18 : 0.35, color)
+  grad.addColorStop(glow ? 0.3 : 0.5, color.replace('1)', glow ? '0.25)' : '0)'))
+  grad.addColorStop(1, color.replace('1)', '0)'))
+  g.fillStyle = grad
+  g.fillRect(0, 0, size, size)
+  return c
+}
 
 // سما ثلاثية الأبعاد: نجوم على أعماق مختلفة، بتتحرك مع الماوس وبتطير لقدام مع الـ scroll
 export default function StarryBackground() {
@@ -17,7 +32,12 @@ export default function StarryBackground() {
     const canvas = canvasRef.current!
     const ctx = canvas.getContext('2d')!
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const dpr = Math.min(window.devicePixelRatio || 1, 2)
+    // الخلفية مش محتاجة دقة عالية: بنوفّر شغل كتير على الموبايل
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+    const COUNT = window.innerWidth < 768 ? 170 : 300
+    const white = sprite('rgba(255,255,255,1)', false)
+    const gold = sprite('rgba(255,215,90,1)', false)
+    const goldGlow = sprite('rgba(255,215,90,1)', true)
     let w = 0, h = 0, raf = 0
     let mx = 0, my = 0, cx = 0, cy = 0
     let lastScroll = window.scrollY, speed = 0
@@ -50,6 +70,7 @@ export default function StarryBackground() {
       cx += (mx - cx) * 0.05
       cy += (my - cy) * 0.05
 
+      ctx.globalAlpha = 1
       ctx.clearRect(0, 0, w, h)
       const f = Math.min(w, h) * 0.9
       for (const s of stars) {
@@ -61,18 +82,13 @@ export default function StarryBackground() {
         const py = (s.y - cy * 160) * k + h / 2
         if (px < -10 || px > w + 10 || py < -10 || py > h + 10) continue
         const near = 1 - s.z / DEPTH
-        const r = Math.max(0.4, near * 2.8)
         const alpha = near * (0.55 + 0.45 * Math.sin(t / 600 + s.tw))
-        ctx.fillStyle = s.gold ? `rgba(255,215,90,${alpha})` : `rgba(255,255,255,${alpha})`
-        ctx.beginPath()
-        ctx.arc(px, py, r, 0, Math.PI * 2)
-        ctx.fill()
-        if (s.gold && near > 0.75) {
-          ctx.fillStyle = `rgba(255,201,40,${alpha * 0.18})`
-          ctx.beginPath()
-          ctx.arc(px, py, r * 4, 0, Math.PI * 2)
-          ctx.fill()
-        }
+        if (alpha < 0.04) continue
+        const glow = s.gold && near > 0.75
+        // الصورة فيها النجمة في النص، فبنكبّرها علشان نصف القطر يطلع زي الأول
+        const r = Math.max(0.4, near * 2.8) * (glow ? 5.5 : 2.9)
+        ctx.globalAlpha = alpha
+        ctx.drawImage(glow ? goldGlow : s.gold ? gold : white, px - r, py - r, r * 2, r * 2)
       }
       raf = requestAnimationFrame(frame)
     }
@@ -92,14 +108,15 @@ export default function StarryBackground() {
     <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,#1b2577_0%,#0b1242_45%,#070b2e_100%)]" />
       <canvas ref={canvasRef} className="absolute inset-0 h-full w-full" />
-      {/* سحاب بطبقتين، كل طبقة بسرعة مختلفة مع الـ scroll (parallax) */}
-      <motion.div style={{ y: cloudsBackY }} className="absolute inset-x-0 bottom-0 h-full">
-        <div className="absolute bottom-[18%] -left-40 h-80 w-[28rem] rounded-full bg-night-700/80 blur-2xl" />
-        <div className="absolute bottom-[18%] -right-40 h-80 w-[28rem] rounded-full bg-night-700/80 blur-2xl" />
+      {/* سحاب بطبقتين، كل طبقة بسرعة مختلفة مع الـ scroll (parallax)
+          متعمول بتدرّج ناعم بدل blur: الـ blur كان بيتعاد رسمه مع كل فريم وكان سبب اللاج */}
+      <motion.div style={{ y: cloudsBackY }} className="absolute inset-x-0 bottom-0 h-full will-change-transform">
+        <div className="absolute bottom-[calc(18%-2.5rem)] -left-[12.5rem] h-[25rem] w-[33rem] bg-[radial-gradient(closest-side,rgb(27_37_119/.8)_55%,transparent)]" />
+        <div className="absolute bottom-[calc(18%-2.5rem)] -right-[12.5rem] h-[25rem] w-[33rem] bg-[radial-gradient(closest-side,rgb(27_37_119/.8)_55%,transparent)]" />
       </motion.div>
-      <motion.div style={{ y: cloudsFrontY }} className="absolute inset-x-0 bottom-0 h-full">
-        <div className="absolute -bottom-28 -left-24 h-96 w-[30rem] rounded-full bg-gold-300/30 blur-3xl" />
-        <div className="absolute -bottom-28 -right-24 h-96 w-[30rem] rounded-full bg-gold-300/30 blur-3xl" />
+      <motion.div style={{ y: cloudsFrontY }} className="absolute inset-x-0 bottom-0 h-full will-change-transform">
+        <div className="absolute -bottom-[11rem] -left-[10rem] h-[34rem] w-[41rem] bg-[radial-gradient(closest-side,rgb(255_217_92/.3)_45%,transparent)]" />
+        <div className="absolute -bottom-[11rem] -right-[10rem] h-[34rem] w-[41rem] bg-[radial-gradient(closest-side,rgb(255_217_92/.3)_45%,transparent)]" />
       </motion.div>
     </div>
   )

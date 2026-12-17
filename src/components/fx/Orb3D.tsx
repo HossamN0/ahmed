@@ -77,7 +77,7 @@ export default function Orb3D({ to, label, delay = 0 }: { to: string; label: str
         aria-hidden
         animate={{ scaleX: [1, 0.8, 1], opacity: [0.5, 0.3, 0.5] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay }}
-        className="mx-auto mt-4 h-4 w-2/3 rounded-[50%] bg-black/50 blur-md"
+        className="mx-auto mt-3 h-6 w-3/4 bg-[radial-gradient(closest-side,rgb(0_0_0/.5)_50%,transparent)]"
       />
     </motion.div>
   )

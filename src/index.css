@@ -33,10 +33,10 @@ body {
 }
 /* إطار شفاف بحافة ذهبية */
 .glass-gold {
-  background: rgb(11 18 66 / .55);
+  background: rgb(11 18 66 / .78);
   border: 1.5px solid rgb(255 201 40 / .55);
   box-shadow: 0 0 14px rgb(255 201 40 / .15);
-  backdrop-filter: blur(6px);
+  /* من غير backdrop-filter: كان بيعيد تغبيش كل كارت مع كل فريم لأن النجوم ورا بتتحرك */
 }
 /* نص ذهبي متوهج */
 .text-glow {

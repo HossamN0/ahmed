@@ -1,29 +1,33 @@
 import type { ReactNode } from 'react'
+import { page } from './lib/prefetch'
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
 import Layout from './components/Layout'
 import HomePage from './pages/HomePage'
-import LearnPage from './pages/LearnPage'
-import CategoryPage from './pages/CategoryPage'
-import TopicListPage from './pages/TopicListPage'
-import ComingSoon from './pages/ComingSoon'
-import LessonPage from './pages/LessonPage'
-import TracePage from './pages/activities/TracePage'
-import ChoosePage from './pages/activities/ChoosePage'
-import GamePage from './pages/activities/GamePage'
-import StoriesPage from './pages/StoriesPage'
-import StoryPage from './pages/StoryPage'
-import LoginPage from './pages/auth/LoginPage'
-import RegisterPage from './pages/auth/RegisterPage'
-import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
-import ResetPasswordPage from './pages/auth/ResetPasswordPage'
-import PlansPage from './pages/billing/PlansPage'
-import CheckoutPage from './pages/billing/CheckoutPage'
-import FunHubPage from './pages/fun/FunHubPage'
-import SongsPage from './pages/fun/SongsPage'
-import CartoonsPage from './pages/fun/CartoonsPage'
-import CartoonPage from './pages/fun/CartoonPage'
 import { useTopic } from './api/queries'
 import { LoadError, PageLoading } from './components/QueryState'
+
+// كل صفحة بتتحمّل لوحدها أول ما الطفل يفتحها (الرئيسية بس جاهزة على طول)
+// كده أول فتحة للموقع أخف وأسرع بكتير
+const LearnPage = page(() => import('./pages/LearnPage'))
+const CategoryPage = page(() => import('./pages/CategoryPage'))
+const TopicListPage = page(() => import('./pages/TopicListPage'))
+const ComingSoon = page(() => import('./pages/ComingSoon'))
+const LessonPage = page(() => import('./pages/LessonPage'))
+const TracePage = page(() => import('./pages/activities/TracePage'))
+const ChoosePage = page(() => import('./pages/activities/ChoosePage'))
+const GamePage = page(() => import('./pages/activities/GamePage'))
+const StoriesPage = page(() => import('./pages/StoriesPage'))
+const StoryPage = page(() => import('./pages/StoryPage'))
+const LoginPage = page(() => import('./pages/auth/LoginPage'))
+const RegisterPage = page(() => import('./pages/auth/RegisterPage'))
+const ForgotPasswordPage = page(() => import('./pages/auth/ForgotPasswordPage'))
+const ResetPasswordPage = page(() => import('./pages/auth/ResetPasswordPage'))
+const PlansPage = page(() => import('./pages/billing/PlansPage'))
+const CheckoutPage = page(() => import('./pages/billing/CheckoutPage'))
+const FunHubPage = page(() => import('./pages/fun/FunHubPage'))
+const SongsPage = page(() => import('./pages/fun/SongsPage'))
+const CartoonsPage = page(() => import('./pages/fun/CartoonsPage'))
+const CartoonPage = page(() => import('./pages/fun/CartoonPage'))
 
 // أقسام القصص ليها شكل صفحات مختلف عن الأرقام والحروف
 // شكل الصفحة بيتحدد من الموضوع في قاعدة البيانات (layout)

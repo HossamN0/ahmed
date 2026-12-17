@@ -16,7 +16,7 @@ export default function ContinueBanner({ entry }: { entry: WatchEntry }) {
       aria-label="أكمل المشاهدة"
       className="glass-gold relative mt-8 flex items-center gap-3 overflow-hidden rounded-[1.8rem] bg-gradient-to-l from-violet-900/80 via-night-800/90 to-violet-900/80 p-3 sm:gap-5 sm:p-4"
     >
-      <img src={entry.image} alt="" className="h-16 w-24 shrink-0 rounded-2xl object-cover ring-2 ring-gold-400/60 sm:h-24 sm:w-44" />
+      <img loading="lazy" decoding="async" src={entry.image} alt="" className="h-16 w-24 shrink-0 rounded-2xl object-cover ring-2 ring-gold-400/60 sm:h-24 sm:w-44" />
       <div className="min-w-0 flex-1 text-center">
         <h2 className="text-glow text-lg font-extrabold whitespace-nowrap sm:text-3xl">
           <span className="hidden sm:inline">✦ </span>أكمل المشاهدة<span className="hidden sm:inline"> ✦</span>

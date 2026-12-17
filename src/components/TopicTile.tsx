@@ -40,7 +40,7 @@ export default function TopicTile({
                 pill ? 'aspect-[2.25/1] rounded-[45%/50%]' : 'aspect-square rounded-full'
               }`}
             >
-              <img
+              <img loading="lazy" decoding="async"
                 src={image}
                 alt=""
                 draggable={false}

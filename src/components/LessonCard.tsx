@@ -19,7 +19,7 @@ export default function LessonCard({ lesson, wide = false }: { lesson: Lesson; w
     <Tilt3D className="h-full" max={wide ? 8 : 12}>
       <article className="glass-gold group h-full cursor-pointer overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_20px_50px_-10px_rgb(255_201_40/.45)]">
         <div className="relative overflow-hidden">
-          <img src={lesson.thumbnail} alt={lesson.title} className="block w-full transition duration-500 group-hover:scale-105" />
+          <img loading="lazy" decoding="async" src={lesson.thumbnail} alt={lesson.title} className="block w-full transition duration-500 group-hover:scale-105" />
           {/* لمعة بتعدّي على الصورة وقت الـ hover */}
           <span className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
           {ui && (

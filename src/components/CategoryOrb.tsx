@@ -23,12 +23,12 @@ export default function CategoryOrb({ to, title, image, index }: { to: string; t
               className="relative aspect-square rounded-full shadow-[0_0_40px_rgb(255_201_40/.45),0_22px_35px_-12px_rgb(0_0_0/.7)] transition-shadow duration-300 group-hover:shadow-[0_0_80px_rgb(255_201_40/.85),0_22px_35px_-12px_rgb(0_0_0/.7)]"
             >
               <div className="absolute inset-0 overflow-hidden rounded-full">
-                <img src={image} alt="" draggable={false} className="h-full w-full scale-[1.06] object-cover" />
+                <img loading="lazy" decoding="async" src={image} alt="" draggable={false} className="h-full w-full scale-[1.06] object-cover" />
               </div>
               {/* لمعة زجاجية */}
               <span className="pointer-events-none absolute top-[6%] left-[18%] h-[26%] w-[42%] -rotate-12 rounded-[50%] bg-gradient-to-b from-white/55 to-white/0" />
               {/* نسخة من الصورة بتطلع لقدام في 3D وقت الـ hover */}
-              <img
+              <img loading="lazy" decoding="async"
                 src={image}
                 alt=""
                 aria-hidden

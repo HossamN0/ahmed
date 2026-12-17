@@ -8,7 +8,7 @@ export default function ContentCard({ item, variant = 'default' }: { item: Conte
   const card = (
       <article className="glass-gold group h-full cursor-pointer overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_20px_50px_-10px_rgb(255_201_40/.45)]">
         <div className={`relative ${lesson ? 'aspect-[1.68/1]' : 'aspect-[2.4/1]'} overflow-hidden`}>
-          <img src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
+          <img loading="lazy" decoding="async" src={item.thumbnail} alt={item.title} className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
           <span
             style={{ transform: 'translateZ(50px)' }}
             className="absolute inset-0 m-auto grid h-14 w-14 place-items-center rounded-full border-2 border-gold-300 bg-night-900/60 text-2xl text-gold-200 transition group-hover:scale-125 group-hover:bg-gold-400 group-hover:text-night-900"

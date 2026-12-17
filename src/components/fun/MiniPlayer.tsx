@@ -21,7 +21,7 @@ export default function MiniPlayer({ p }: { p: SongPlayer }) {
           className="fixed inset-x-0 bottom-[5.6rem] z-30 mx-auto w-[min(100%-1.5rem,44rem)]"
         >
           <div className="glass-gold flex items-center gap-3 rounded-[1.6rem] bg-gradient-to-l from-night-800/95 via-violet-950/95 to-night-800/95 p-2 pe-3 shadow-[0_0_30px_rgb(255_201_40/.3)]">
-            <img src={it.image} alt="" className="h-16 w-24 shrink-0 rounded-2xl object-cover sm:h-20 sm:w-32" />
+            <img loading="lazy" decoding="async" src={it.image} alt="" className="h-16 w-24 shrink-0 rounded-2xl object-cover sm:h-20 sm:w-32" />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-2">
                 <span className="truncate text-lg font-extrabold sm:text-xl">♫ {it.title}</span>

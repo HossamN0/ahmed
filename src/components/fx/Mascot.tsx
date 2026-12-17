@@ -32,7 +32,7 @@ export default function Mascot({ className = '' }: { className?: string }) {
         className="h-full"
       >
         <motion.img
-          src="/img/mascot.png"
+          src="/img/mascot.webp"
           alt="فانوس"
           draggable={false}
           style={{ rotateX: rotX, rotateY: rotY }}

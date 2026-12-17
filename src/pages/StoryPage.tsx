@@ -173,7 +173,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
               </button>
             </div>
             <motion.div whileHover={{ rotate: -3, scale: 1.05 }} className="w-[44%] shrink-0 rotate-2 overflow-hidden rounded-xl border-4 border-white bg-white shadow-[0_10px_25px_rgb(0_0_0/.5)]">
-              <img src={coloring.src} alt="صفحة تلوين" className="h-full w-full object-cover" style={coloring.lineart ? { filter: LINEART } : undefined} />
+              <img loading="lazy" decoding="async" src={coloring.src} alt="صفحة تلوين" className="h-full w-full object-cover" style={coloring.lineart ? { filter: LINEART } : undefined} />
             </motion.div>
           </div>
         </Reveal>
@@ -184,7 +184,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
         {next ? (
           <Link to={`${base}/${next.slug}`} className="glass-gold group mx-auto mt-6 flex max-w-5xl items-center gap-4 overflow-hidden rounded-3xl p-3 transition hover:shadow-[0_0_40px_rgb(255_201_40/.45)]">
             <div className="relative aspect-[2.6/1] w-[45%] shrink-0 overflow-hidden rounded-2xl">
-              <img src={next.image} alt="" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110" />
+              <img loading="lazy" decoding="async" src={next.image} alt="" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110" />
             </div>
             <div className="flex-1">
               <span className="rounded-full bg-violet-600 px-3 py-0.5 text-sm font-extrabold">الحلقة التالية ★</span>

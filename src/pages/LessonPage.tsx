@@ -120,7 +120,7 @@ function LessonView({ lesson }: { lesson: Lesson }) {
                 >
                   <EmojiGroup emoji={e.emoji} count={e.count} size="text-5xl sm:text-7xl" animate={false} />
                 </motion.div>
-                <div className="h-3 w-3/4 rounded-[50%] bg-gold-400/40 blur-sm" />
+                <div className="h-4 w-3/4 bg-[radial-gradient(closest-side,rgb(255_201_40/.4)_55%,transparent)]" />
                 <span className="glass-gold w-full rounded-full py-1 text-base font-extrabold sm:text-xl">{e.label}</span>
               </button>
             </Tilt3D>

@@ -70,7 +70,7 @@ export default function LearningPath({ path }: { path: LearningPathData }) {
             whileHover={{ scale: 1.2, rotate: [0, -8, 8, 0] }}
             className="relative z-10 shrink-0"
           >
-            <img
+            <img loading="lazy" decoding="async"
               src={path.rewardImage}
               alt="الجايزة"
               className="h-20 w-auto [mask-image:radial-gradient(ellipse,#000_55%,transparent_72%)] drop-shadow-[0_0_20px_rgb(255_201_40/.8)] sm:h-24"

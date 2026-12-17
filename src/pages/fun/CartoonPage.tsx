@@ -120,7 +120,7 @@ function CartoonView({ data }: { data: FunItemData }) {
                 className={`flex items-center gap-3 rounded-2xl border-2 p-2 text-start transition ${on ? 'border-gold-300 bg-gold-400/15 shadow-[0_0_24px_rgb(255_201_40/.4)]' : 'border-gold-400/30 bg-night-800/70 hover:border-gold-300/70'}`}
               >
                 <span className="relative shrink-0">
-                  <img src={item.image} alt="" className="h-14 w-24 rounded-xl object-cover" />
+                  <img loading="lazy" decoding="async" src={item.image} alt="" className="h-14 w-24 rounded-xl object-cover" />
                   <span className="absolute inset-0 grid place-items-center text-xl drop-shadow-[0_2px_4px_#000]">{can ? (on ? '▶' : '') : '🔒'}</span>
                 </span>
                 <span className="min-w-0 flex-1">

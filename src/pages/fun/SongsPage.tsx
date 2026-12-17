@@ -72,7 +72,7 @@ function SongsView({ data }: { data: FunSectionData }) {
                   on ? 'border-gold-200 shadow-[0_0_30px_rgb(255_201_40/.9)]' : 'border-gold-400/70 shadow-[0_0_14px_rgb(255_201_40/.3)]'
                 }`}
               >
-                {c.image ? <img src={c.image} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center text-4xl">{c.icon}</span>}
+                {c.image ? <img loading="lazy" decoding="async" src={c.image} alt="" className="h-full w-full object-cover" /> : <span className="grid h-full place-items-center text-4xl">{c.icon}</span>}
               </span>
               <span className={`glass-gold -mt-2 block rounded-2xl px-1 py-1 text-xs leading-tight font-extrabold sm:text-sm ${on ? 'border-gold-200 bg-gold-400/30' : ''}`}>{c.title}</span>
             </motion.button>
@@ -114,7 +114,7 @@ function SongsView({ data }: { data: FunSectionData }) {
                   {n}
                 </motion.span>
               ))}
-              <motion.img src="/img/mascot.png" alt="" className="mascot-img h-20 sm:h-24" animate={{ rotate: [-8, 8, -8] }} transition={{ duration: 2.2, repeat: Infinity }} />
+              <motion.img src="/img/mascot.webp" alt="" className="mascot-img h-20 sm:h-24" animate={{ rotate: [-8, 8, -8] }} transition={{ duration: 2.2, repeat: Infinity }} />
               <p className="text-glow mt-1 text-2xl font-extrabold sm:text-3xl">{section.promo.title}</p>
               <p className="text-sm font-bold text-gold-100 sm:text-base">{section.promo.subtitle}</p>
             </motion.div>
@@ -137,7 +137,7 @@ function SongsView({ data }: { data: FunSectionData }) {
               onClick={(e) => e.stopPropagation()}
               className="glass-gold w-full max-w-sm rounded-[2rem] bg-night-900/95 p-6 text-center"
             >
-              <img src={lockedItem.image} alt="" className="mx-auto aspect-[2/1] w-full rounded-2xl object-cover" />
+              <img loading="lazy" decoding="async" src={lockedItem.image} alt="" className="mx-auto aspect-[2/1] w-full rounded-2xl object-cover" />
               <p className="mt-3 text-4xl">🔒</p>
               <h2 className="text-2xl font-extrabold">«{lockedItem.title}» للمشتركين</h2>
               <p className="mt-1 text-lilac">اشترك وافتح كل الأناشيد والقصص — أول ٧ أيام مجانًا</p>

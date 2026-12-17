@@ -72,7 +72,7 @@ export default function Celebrate({ show, title = 'برافو!', sub, stars = 3 
             className="relative text-center"
           >
             <motion.img
-              src="/img/mascot.png"
+              src="/img/mascot.webp"
               alt=""
               className="mascot-img mx-auto h-32 sm:h-44"
               animate={{ y: [0, -18, 0], rotate: [-8, 8, -8] }}

@@ -72,7 +72,7 @@ export default function LessonStage({ lesson, onDone }: { lesson: Lesson; onDone
         {[...Array(5)].map((_, i) => (
           <motion.div
             key={i}
-            className="absolute h-16 w-40 rounded-full bg-white/50 blur-xl"
+            className="absolute h-28 w-52 bg-[radial-gradient(closest-side,rgb(255_255_255/.5)_40%,transparent)]"
             style={{ top: `${10 + (i % 3) * 18}%`, left: `${i * 22 - 10}%` }}
             animate={{ x: [0, 40, 0] }}
             transition={{ duration: 8 + i, repeat: Infinity, ease: 'easeInOut' }}
@@ -80,7 +80,7 @@ export default function LessonStage({ lesson, onDone }: { lesson: Lesson; onDone
         ))}
         <span className="absolute top-[8%] right-[10%] text-4xl">🌙</span>
         <div className="absolute inset-x-0 bottom-0 h-[22%] bg-gradient-to-t from-green-700 to-green-500/80" />
-        <div className="absolute bottom-[14%] left-1/2 h-6 w-1/2 -translate-x-1/2 rounded-[50%] bg-gold-300/50 blur-md" />
+        <div className="absolute bottom-[13%] left-1/2 h-9 w-[55%] -translate-x-1/2 bg-[radial-gradient(closest-side,rgb(255_217_92/.5)_50%,transparent)]" />
 
         <div className="absolute inset-0 grid place-items-center" style={{ perspective: 900 }}>
           <AnimatePresence mode="wait">
@@ -128,7 +128,7 @@ export default function LessonStage({ lesson, onDone }: { lesson: Lesson; onDone
                   </motion.span>
                 ))}
                 <motion.img
-                  src="/img/mascot.png"
+                  src="/img/mascot.webp"
                   alt=""
                   className="mascot-img h-24 sm:h-36"
                   animate={{ rotate: [-10, 10, -10] }}

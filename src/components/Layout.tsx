@@ -1,10 +1,11 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { MotionConfig, motion } from 'motion/react'
 import StarryBackground from './StarryBackground'
 import Header from './Header'
 import BottomNav from './BottomNav'
 import MagicTrail from './fx/MagicTrail'
+import { PageLoading } from './QueryState'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -29,7 +30,7 @@ export default function Layout() {
           transition={{ duration: 0.45, ease: 'easeOut' }}
           className="mx-auto w-[min(100%-1.5rem,72rem)]"
         >
-          {outlet}
+          <Suspense fallback={<PageLoading />}>{outlet}</Suspense>
         </motion.main>
         <BottomNav />
         <MagicTrail />

@@ -8,7 +8,7 @@ export function PageLoading({ label = 'بنجهّز الصفحة…' }: { label?
     <div role="status" className="grid min-h-[55vh] place-items-center text-center">
       <div>
         <motion.img
-          src="/img/mascot.png"
+          src="/img/mascot.webp"
           alt=""
           className="mascot-img mx-auto h-28"
           animate={{ rotate: [-12, 12, -12], y: [0, -10, 0] }}
@@ -34,7 +34,7 @@ export function LoadError({ onRetry }: { onRetry: () => void }) {
   return (
     <div role="alert" className="grid min-h-[55vh] place-items-center text-center">
       <div>
-        <img src="/img/mascot.png" alt="" className="mascot-img mx-auto h-28 opacity-70 grayscale-[40%]" />
+        <img src="/img/mascot.webp" alt="" className="mascot-img mx-auto h-28 opacity-70 grayscale-[40%]" />
         <p className="mt-3 text-2xl font-extrabold">النور قطع شوية! 🕯️</p>
         <p className="mt-1 text-lilac">مقدرناش نجيب البيانات، اتأكد من النت وجرّب تاني</p>
         <button onClick={onRetry} className="btn-gold mt-4 rounded-full px-8 py-2.5 text-lg font-extrabold">

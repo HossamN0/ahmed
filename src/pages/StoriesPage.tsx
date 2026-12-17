@@ -110,7 +110,7 @@ function StoriesView({ data }: { data: StoryTopic }) {
 
       {list.length === 0 && (
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="mt-8 text-center">
-          <img src="/img/mascot.png" alt="" className="mascot-img animate-float mx-auto h-28" />
+          <img src="/img/mascot.webp" alt="" className="mascot-img animate-float mx-auto h-28" />
           <p className="mt-2 text-xl font-extrabold">مالقيناش قصة بالاسم ده 🔍</p>
           <button
             onClick={() => {
