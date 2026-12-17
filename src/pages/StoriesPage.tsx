@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import StoryCard from '../components/StoryCard'
 import Journey from '../components/Journey'
+import { CompactCard, Notice, StarsBar } from '../components/StoryExtras'
 import { fadeUp } from '../components/fx/fadeUp'
 import { Async } from '../components/QueryState'
 import { useStoryTopic } from '../api/queries'
@@ -54,11 +55,17 @@ function StoriesView({ data }: { data: StoryTopic }) {
   }, [data, query, age, group, freeOnly])
 
   const base = `/learn/${category}/${topic}`
+  const compact = data.view === 'grid' ? list.filter((st) => st.compact) : []
+  const regular = data.view === 'grid' ? list.filter((st) => !st.compact) : list
 
   return (
     <>
       <PageHero title={data.title} decor={data.decor} subtitle={data.subtitle} />
 
+      {data.labels.notice && <Notice n={data.labels.notice} />}
+
+      {!data.labels.hideSearch && (
+        <>
       {/* البحث */}
       <motion.label
         {...fadeUp(0.8)}
@@ -105,6 +112,8 @@ function StoriesView({ data }: { data: StoryTopic }) {
           {freeOnly ? '🎁 المجاني' : '⚙️'}
         </button>
       </motion.div>
+        </>
+      )}
 
       {data.view === 'journey' ? (
         <Journey
@@ -117,9 +126,17 @@ function StoriesView({ data }: { data: StoryTopic }) {
           base={base}
         />
       ) : (
+        <>
+        {compact.length > 0 && (
+          <section className="mx-auto mt-8 grid max-w-6xl grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
+            {compact.map((st, i) => (
+              <CompactCard key={st.slug} story={st} index={i} to={`${base}/${st.slug}`} locked={!canWatch(st, subscribed)} stars={progress[`${base}/${st.slug}`]?.choose ?? 0} />
+            ))}
+          </section>
+        )}
         <section className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {list.map((st, i) => (
+            {regular.map((st, i) => (
               <StoryCard
                 key={st.slug}
                 story={st}
@@ -131,12 +148,13 @@ function StoriesView({ data }: { data: StoryTopic }) {
             ))}
           </AnimatePresence>
         </section>
+        </>
       )}
 
       {list.length === 0 && (
         <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="mt-8 text-center">
           <img src="/img/mascot.webp" alt="" className="mascot-img animate-float mx-auto h-28" />
-          <p className="mt-2 text-xl font-extrabold">مالقيناش قصة بالاسم ده 🔍</p>
+          <p className="mt-2 text-xl font-extrabold">{data.labels.empty}</p>
           <button
             onClick={() => {
               setQuery('')
@@ -146,9 +164,18 @@ function StoriesView({ data }: { data: StoryTopic }) {
             }}
             className="btn-gold mt-3 rounded-full px-6 py-2 font-extrabold"
           >
-            اعرض كل القصص
+            {data.labels.showAll}
           </button>
         </motion.div>
+      )}
+
+      {data.labels.stars && (
+        <StarsBar
+          title={data.labels.stars.title}
+          subtitle={data.labels.stars.subtitle}
+          earned={data.stories.reduce((n, st) => n + (progress[`${base}/${st.slug}`]?.choose ?? 0), 0)}
+          total={data.stories.length * 3}
+        />
       )}
     </>
   )

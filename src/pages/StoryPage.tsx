@@ -84,7 +84,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
   return (
     <>
       <motion.div initial={{ opacity: 0, y: 40, rotateX: 20 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }} style={{ transformPerspective: 1200 }} className="mt-6">
-        <StoryPlayer key={`${story.slug}-${scenes.data?.length ?? 0}`} story={story} scenes={scenes.data ?? [story.summary]} locked={locked || (scenes.isFetched && !scenes.data)} loading={!locked && scenes.isLoading} onDone={() => complete('watch')} />
+        <StoryPlayer key={`${story.slug}-${scenes.data?.length ?? 0}`} story={story} scenes={scenes.data ?? [story.summary]} locked={locked || (scenes.isFetched && !scenes.data)} loading={!locked && scenes.isLoading} onDone={() => complete('watch')} endText={`انتهت الحكاية ✨ جاوب ${data.labels.question} تحت`} />
       </motion.div>
 
       {/* العنوان والمعلومات */}
@@ -109,7 +109,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
           <motion.span animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 1.2, repeat: Infinity }} className="grid h-11 w-11 place-items-center rounded-full bg-gradient-to-b from-rose-400 to-violet-600 text-2xl">
             💜
           </motion.span>
-          <span className="text-lilac">قيمة الحلقة:</span>
+          <span className="text-lilac">{data.labels.value}:</span>
           <span className="text-2xl font-extrabold sm:text-3xl">{story.value}</span>
         </motion.div>
       </section>
@@ -119,7 +119,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
         <Reveal>
           <div className="glass-gold relative h-full rounded-3xl p-5 pt-9">
             <span className="absolute -top-5 right-5 flex items-center gap-2 rounded-full bg-gradient-to-b from-violet-500 to-violet-800 px-5 py-1.5 text-xl font-extrabold shadow-[0_0_20px_rgb(139_92_246/.7)]">
-              سؤال الحلقة <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-white/70 text-base">?</span>
+              {data.labels.question} <span className="grid h-7 w-7 place-items-center rounded-full border-2 border-white/70 text-base">?</span>
             </span>
             <p className="text-lg font-bold">{story.question.q}</p>
             <div className="mt-3 flex flex-col gap-2.5">
@@ -160,7 +160,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
         <Reveal delay={0.1}>
           <div className="glass-gold relative flex h-full gap-4 rounded-3xl p-5 pt-9">
             <span className="absolute -top-5 right-5 flex items-center gap-2 rounded-full bg-gradient-to-b from-green-500 to-green-700 px-5 py-1.5 text-xl font-extrabold shadow-[0_0_20px_rgb(34_197_94/.6)]">
-              نشاط ورقي ✏️
+              {data.labels.activity} ✏️
             </span>
             <div className="flex flex-1 flex-col">
               <p className="font-bold text-gold-200">{story.activity.title}:</p>
@@ -188,7 +188,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
               <img loading="lazy" decoding="async" src={next.image} alt="" className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-110" />
             </div>
             <div className="flex-1">
-              <span className="rounded-full bg-violet-600 px-3 py-0.5 text-sm font-extrabold">الحلقة التالية ★</span>
+              <span className="rounded-full bg-violet-600 px-3 py-0.5 text-sm font-extrabold">{data.labels.next} ★</span>
               <h3 className="mt-1 text-xl font-extrabold sm:text-3xl">{next.title}</h3>
               <div className="mt-1 flex flex-wrap gap-2">
                 <MetaPill icon="🧸">{agesLabel(next)}</MetaPill>
@@ -202,13 +202,13 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
         ) : (
           <div className="mt-6 text-center">
             <Link to={base} className="btn-gold inline-block rounded-full px-8 py-3 text-xl font-extrabold">
-              خلّصت كل القصص! ارجع للقايمة ★
+              {data.labels.done}
             </Link>
           </div>
         )}
       </Reveal>
 
-      <Celebrate show={party} sub="جاوبت سؤال الحلقة صح" stars={wrong.length === 0 ? 3 : wrong.length === 1 ? 2 : 1} />
+      <Celebrate show={party} sub={data.labels.solved} stars={wrong.length === 0 ? 3 : wrong.length === 1 ? 2 : 1} />
     </>
   )
 }

@@ -90,6 +90,7 @@ export type Story = {
   value: string
   question: { q: string; options: string[]; answer: number }
   activity: { title: string; lines: string[] }
+  compact: boolean // كارت طولي صغير من غير سن ودقائق (الفصول الأربعة)
 }
 
 export type StoryFilter = { id: string; label: string; icon: string }
@@ -102,6 +103,7 @@ export type StoryTopic = {
   searchPlaceholder: string
   view: 'grid' | 'journey' // journey = كروت على طريق مرقّم (السيرة والصحابة)
   filters: StoryFilter[] | null // null = فلتر السن
+  labels: StoryLabels
   stories: Story[]
 }
 
@@ -208,3 +210,18 @@ export type QuizQuestion =
 export type QuizConfig =
   | { questions: QuizQuestion[] }
   | { gen: { kind: 'add' | 'sub' | 'mixed'; max: number; count: number; seconds?: number } }
+
+// كلام صفحات القصص — بيختلف من قسم للتاني (قصص / دروس علوم / تجارب)
+export type StoryLabels = {
+  value: string
+  question: string
+  activity: string
+  next: string
+  done: string
+  empty: string
+  showAll: string
+  solved: string
+  hideSearch?: boolean
+  stars?: { title: string; subtitle: string } // شريط "نجومي" تحت الكروت
+  notice?: { title: string; body: string; image?: string } // تنبيه فوق الكروت (التجارب)
+}

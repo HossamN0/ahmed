@@ -24,6 +24,7 @@ import type {
   Lyric,
   SiteBlocks,
   Story,
+  StoryLabels,
   StoryTopic,
   Topic,
   TopicList,
@@ -90,6 +91,7 @@ const toStory = (r: Row<'stories'>): Story => ({
   value: r.value,
   question: r.question as Story['question'],
   activity: r.activity as Story['activity'],
+  compact: r.compact,
 })
 
 // ───────────── الاستعلامات ─────────────
@@ -185,6 +187,7 @@ async function fetchStoryTopic(category: string, topic: string): Promise<StoryTo
     searchPlaceholder: t.search_placeholder ?? 'ابحث عن قصة...',
     view: t.story_view === 'journey' ? 'journey' : 'grid',
     filters: (t.story_filters as StoryTopic['filters']) ?? null,
+    labels: toLabels(t.story_labels as Partial<StoryLabels> | null),
     stories: stories.map(toStory),
   }
 }
@@ -197,6 +200,23 @@ async function fetchScenes(category: string, topic: string, slug: string) {
   if (!st) return null
   const sc = must(await supabase.from('story_scenes').select('scenes').eq('story_id', st.id).maybeSingle())
   return sc?.scenes ?? null
+}
+
+// الكلام الافتراضي = كلام قصص الموسوعة
+const toLabels = (l: Partial<StoryLabels> | null): StoryLabels => {
+  const labels: StoryLabels = {
+    value: 'قيمة الحلقة',
+    question: 'سؤال الحلقة',
+    activity: 'نشاط ورقي',
+    next: 'الحلقة التالية',
+    done: 'خلّصت كل القصص! ارجع للقايمة ★',
+    empty: 'مالقيناش قصة بالاسم ده 🔍',
+    showAll: 'اعرض كل القصص',
+    solved: 'جاوبت سؤال الحلقة صح',
+    ...l,
+  }
+  if (labels.notice?.image) labels.notice = { ...labels.notice, image: mediaUrl(labels.notice.image)! }
+  return labels
 }
 
 // صفحة قسم الشرح: الكروت والدروس (من غير الأسئلة نفسها)

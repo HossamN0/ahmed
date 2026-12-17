@@ -323,14 +323,14 @@ isOneToOne: false
                   ]
                 },"stories": {
                   Row: {
-                    "activity": NonNullable<Json>,"age_max": number,"age_min": number,"coloring_image": string | null,"free": boolean,"grp": string | null,"id": number,"image": string,"image_wide": string,"minutes": number,"prophet": string | null,"question": NonNullable<Json>,"slug": string,"sort": number,"subtitle": string | null,"summary": string,"title": string,"topic_id": number,"value": string
+                    "activity": NonNullable<Json>,"age_max": number,"age_min": number,"coloring_image": string | null,"compact": boolean,"free": boolean,"grp": string | null,"id": number,"image": string,"image_wide": string,"minutes": number,"prophet": string | null,"question": NonNullable<Json>,"slug": string,"sort": number,"subtitle": string | null,"summary": string,"title": string,"topic_id": number,"value": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity": NonNullable<Json>,"age_max": number,"age_min": number,"coloring_image"?: string | null,"free"?: boolean,"grp"?: string | null,"id"?: never,"image": string,"image_wide": string,"minutes": number,"prophet"?: string | null,"question": NonNullable<Json>,"slug": string,"sort"?: number,"subtitle"?: string | null,"summary": string,"title": string,"topic_id": number,"value": string
+                    "activity": NonNullable<Json>,"age_max": number,"age_min": number,"coloring_image"?: string | null,"compact"?: boolean,"free"?: boolean,"grp"?: string | null,"id"?: never,"image": string,"image_wide": string,"minutes": number,"prophet"?: string | null,"question": NonNullable<Json>,"slug": string,"sort"?: number,"subtitle"?: string | null,"summary": string,"title": string,"topic_id": number,"value": string
                   }
                   Update: {
-                    "activity"?: NonNullable<Json>,"age_max"?: number,"age_min"?: number,"coloring_image"?: string | null,"free"?: boolean,"grp"?: string | null,"id"?: never,"image"?: string,"image_wide"?: string,"minutes"?: number,"prophet"?: string | null,"question"?: NonNullable<Json>,"slug"?: string,"sort"?: number,"subtitle"?: string | null,"summary"?: string,"title"?: string,"topic_id"?: number,"value"?: string
+                    "activity"?: NonNullable<Json>,"age_max"?: number,"age_min"?: number,"coloring_image"?: string | null,"compact"?: boolean,"free"?: boolean,"grp"?: string | null,"id"?: never,"image"?: string,"image_wide"?: string,"minutes"?: number,"prophet"?: string | null,"question"?: NonNullable<Json>,"slug"?: string,"sort"?: number,"subtitle"?: string | null,"summary"?: string,"title"?: string,"topic_id"?: number,"value"?: string
                   }
                   Relationships: [
                     {
@@ -463,14 +463,14 @@ isOneToOne: false
                   ]
                 },"topics": {
                   Row: {
-                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"reward_image": string | null,"search_placeholder": string | null,"slug": string,"sort": number,"story_filters": Json | null,"story_view": string,"tagline": Json | null,"title": string
+                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"reward_image": string | null,"search_placeholder": string | null,"slug": string,"sort": number,"story_filters": Json | null,"story_labels": Json | null,"story_view": string,"tagline": Json | null,"title": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"story_filters"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title": string
+                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"story_filters"?: Json | null,"story_labels"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title": string
                   }
                   Update: {
-                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"story_filters"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title"?: string
+                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"story_filters"?: Json | null,"story_labels"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title"?: string
                   }
                   Relationships: [
                     {
