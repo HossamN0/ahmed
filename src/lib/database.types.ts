@@ -381,6 +381,66 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"topic_activities": {
+                  Row: {
+                    "free": boolean,"id": number,"image": string,"slug": string,"sort": number,"title": string,"topic_id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "free"?: boolean,"id"?: never,"image": string,"slug": string,"sort"?: number,"title": string,"topic_id": number
+                  }
+                  Update: {
+                    "free"?: boolean,"id"?: never,"image"?: string,"slug"?: string,"sort"?: number,"title"?: string,"topic_id"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topic_activities_topic_id_fkey"
+      columns: ["topic_id"]
+isOneToOne: false
+      referencedRelation: "topics"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"topic_activity_content": {
+                  Row: {
+                    "activity_id": number,"config": NonNullable<Json>
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "activity_id": number,"config": NonNullable<Json>
+                  }
+                  Update: {
+                    "activity_id"?: number,"config"?: NonNullable<Json>
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topic_activity_content_activity_id_fkey"
+      columns: ["activity_id"]
+isOneToOne: true
+      referencedRelation: "topic_activities"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"topic_concepts": {
+                  Row: {
+                    "caption": string | null,"id": number,"image": string,"say": string,"size": string,"sort": number,"title": string,"topic_id": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "caption"?: string | null,"id"?: never,"image": string,"say": string,"size"?: string,"sort"?: number,"title": string,"topic_id": number
+                  }
+                  Update: {
+                    "caption"?: string | null,"id"?: never,"image"?: string,"say"?: string,"size"?: string,"sort"?: number,"title"?: string,"topic_id"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "topic_concepts_topic_id_fkey"
+      columns: ["topic_id"]
+isOneToOne: false
+      referencedRelation: "topics"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"topic_items": {
                   Row: {
                     "char": string,"examples": NonNullable<Json>,"featured_desc": string,"featured_title": string,"id": number,"image": string | null,"lesson_subtitle": string,"lesson_title": string,"name": string,"say": string,"slug": string,"sort": number,"topic_id": number
@@ -403,14 +463,14 @@ isOneToOne: false
                   ]
                 },"topics": {
                   Row: {
-                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"search_placeholder": string | null,"slug": string,"sort": number,"story_filters": Json | null,"story_view": string,"tagline": Json | null,"title": string
+                    "category_slug": string,"choose_title": string | null,"decor": (string)[],"dir": string,"id": number,"image": string,"item_kind": string | null,"lang": string,"layout": string | null,"meta": string | null,"page_subtitle": string | null,"page_title": string | null,"reward_image": string | null,"search_placeholder": string | null,"slug": string,"sort": number,"story_filters": Json | null,"story_view": string,"tagline": Json | null,"title": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"story_filters"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title": string
+                    "category_slug": string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image": string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"story_filters"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title": string
                   }
                   Update: {
-                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"story_filters"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title"?: string
+                    "category_slug"?: string,"choose_title"?: string | null,"decor"?: (string)[],"dir"?: string,"id"?: never,"image"?: string,"item_kind"?: string | null,"lang"?: string,"layout"?: string | null,"meta"?: string | null,"page_subtitle"?: string | null,"page_title"?: string | null,"reward_image"?: string | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"story_filters"?: Json | null,"story_view"?: string,"tagline"?: Json | null,"title"?: string
                   }
                   Relationships: [
                     {

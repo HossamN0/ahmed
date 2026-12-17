@@ -15,6 +15,9 @@ async function fetchProgress(): Promise<Store> {
   return store
 }
 
+// مفتاح التقدّم بتاع كل درس تفاعلي في أقسام الشرح
+export const activityKey = (category: string, topic: string, slug: string) => `/learn/${category}/${topic}/${slug}`
+
 export const useAllProgress = () => useQuery({ queryKey: ['progress'], queryFn: fetchProgress, staleTime: 60_000 }).data ?? {}
 
 export function useLessonProgress(lessonKey: string) {

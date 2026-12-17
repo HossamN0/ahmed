@@ -9,7 +9,7 @@ export type ContentItem = {
   to?: string
 }
 
-export type Topic = { slug: string; title: string; image: string; layout: 'items' | 'stories' | null }
+export type Topic = { slug: string; title: string; image: string; layout: 'items' | 'stories' | 'concepts' | null }
 
 export type Lesson = {
   id: string
@@ -178,3 +178,33 @@ export type FunSectionData = { section: FunSection; categories: FunCategory[]; i
 export type Lyric = { t: number; line: string }
 export type FunEpisode = { number: number; title: string }
 export type FunItemData = { item: FunItem; section: FunSection; episodes: FunEpisode[]; related: FunItem[] }
+
+// ───────── أقسام الشرح (الرياضيات): كروت بصوت + دروس تفاعلية ─────────
+export type Concept = { title: string; caption: string; image: string; say: string; size: 'tile' | 'panel' }
+export type TopicActivity = { id: number; slug: string; title: string; image: string; free: boolean }
+export type ConceptTopic = {
+  category: string
+  topic: string
+  title: string
+  subtitle: string
+  decor: string[]
+  rewardImage: string
+  concepts: Concept[]
+  activities: TopicActivity[]
+}
+
+// شكل السؤال جوّه الدرس (جاي من قاعدة البيانات)
+export type QuizVisual =
+  | { kind: 'emoji'; text: string }
+  | { kind: 'shape'; shape: string }
+  | { kind: 'big'; text: string }
+  | { kind: 'clock'; h: number; m: number }
+  | { kind: 'ruler'; cm: number; item: string }
+  | { kind: 'money'; amounts: number[] }
+export type QuizQuestion =
+  | { type: 'choice'; prompt: string; say?: string; visual: QuizVisual; options: string[]; answer: number }
+  | { type: 'order'; prompt: string; desc?: boolean; items: { label: string; value: number; size?: number }[] }
+  | { type: 'pay'; prompt: string; item: string; price: number; coins: number[] }
+export type QuizConfig =
+  | { questions: QuizQuestion[] }
+  | { gen: { kind: 'add' | 'sub' | 'mixed'; max: number; count: number; seconds?: number } }

@@ -6,6 +6,8 @@ import type { Database } from '../lib/database.types'
 import type {
   Category,
   CategorySummary,
+  ConceptTopic,
+  QuizConfig,
   ContentItem,
   CountNoun,
   Example,
@@ -197,6 +199,32 @@ async function fetchScenes(category: string, topic: string, slug: string) {
   return sc?.scenes ?? null
 }
 
+// صفحة قسم الشرح: الكروت والدروس (من غير الأسئلة نفسها)
+async function fetchConceptTopic(category: string, topic: string): Promise<ConceptTopic | null> {
+  const t = must(await topicQuery(category, topic))
+  if (!t || t.layout !== 'concepts') return null
+  const [concepts, acts] = await Promise.all([
+    supabase.from('topic_concepts').select('*').eq('topic_id', t.id).order('sort'),
+    supabase.from('topic_activities').select('*').eq('topic_id', t.id).order('sort'),
+  ])
+  return {
+    category,
+    topic,
+    title: t.page_title ?? t.title,
+    subtitle: t.page_subtitle ?? '',
+    decor: t.decor,
+    rewardImage: mediaUrl(t.reward_image ?? 'learn/reward-chest.webp')!,
+    concepts: must(concepts).map((c) => ({ title: c.title, caption: c.caption ?? '', image: mediaUrl(c.image)!, say: c.say, size: c.size as 'tile' | 'panel' })),
+    activities: must(acts).map((a) => ({ id: a.id, slug: a.slug, title: a.title, image: mediaUrl(a.image)!, free: a.free })),
+  }
+}
+
+// أسئلة الدرس: بترجع null لو مقفول والمستخدم مش مشترك (الحماية في قاعدة البيانات)
+async function fetchActivityConfig(id: number): Promise<QuizConfig | null> {
+  const r = must(await supabase.from('topic_activity_content').select('config').eq('activity_id', id).maybeSingle())
+  return (r?.config as QuizConfig) ?? null
+}
+
 const fetchNouns = async (): Promise<CountNoun[]> => must(await supabase.from('count_nouns').select('one, two, many, emoji').order('id'))
 
 // ───────────── الـ hooks ─────────────
@@ -217,6 +245,12 @@ export const useTopicList = (category = '', topic = '') =>
 
 export const useStoryTopic = (category = '', topic = '') =>
   useQuery({ queryKey: ['storyTopic', category, topic], queryFn: () => fetchStoryTopic(category, topic), enabled: !!category && !!topic })
+
+export const useConceptTopic = (category = '', topic = '') =>
+  useQuery({ queryKey: ['conceptTopic', category, topic], queryFn: () => fetchConceptTopic(category, topic), enabled: !!category && !!topic })
+
+export const useActivityConfig = (id: number | undefined, enabled: boolean) =>
+  useQuery({ queryKey: ['scenes', 'activity', id], queryFn: () => fetchActivityConfig(id!), enabled: enabled && id !== undefined })
 
 export const useStoryScenes = (category: string, topic: string, slug: string, enabled: boolean) =>
   useQuery({ queryKey: ['scenes', category, topic, slug], queryFn: () => fetchScenes(category, topic, slug), enabled })
