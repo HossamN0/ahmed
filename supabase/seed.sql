@@ -263,3 +263,64 @@ from (
   group by e.item_id
 ) sub
 where sub.item_id = i.id;
+
+-- إعدادات الألعاب (كل حاجة في اللعبة جاية من هنا: الكروت والصور والمراحل والوقت)
+insert into public.fun_games (item_id, kind, config)
+select i.id, v.kind, v.config::jsonb from (values
+  ('memory', 'memory', '{"levels": [
+      {"cards": ["🦊", "⭐", "🌙", "🎈"], "cols": 4},
+      {"cards": ["🦊", "⭐", "🌙", "❤️", "🎈", "🐰"], "cols": 4},
+      {"cards": ["🦊", "⭐", "🌙", "❤️", "🎈", "🐰", "🍎", "🐢"], "cols": 4}
+    ]}'),
+  ('puzzle', 'puzzle', '{"cols": 3, "rows": 2, "images": ["fun/cartoon-adventures.webp", "fun/cartoon-garden.webp", "fun/cartoon-treasure.webp", "stories/nuh-wide.webp"]}'),
+  ('stars', 'stars', '{"seconds": 30, "goal": 12, "stars": ["⭐", "🌟", "✨"], "traps": ["🌧️", "🫧"]}'),
+  ('race', 'race', '{"count": 10, "seconds": 25}'),
+  ('coloring', 'coloring', '{
+    "palette": ["#ffd23a", "#ff6fb5", "#ff4d4d", "#ff9b3d", "#5be37a", "#4cc3ff", "#3b5bff", "#c48bff", "#8b5a2b", "#ffffff"],
+    "pictures": [
+      {"name": "فانوس", "regions": [
+        "M100 10a12 12 0 1 1 0 24a12 12 0 1 1 0-24zm0 6a6 6 0 1 0 0 12a6 6 0 1 0 0-12z",
+        "M68 36h64l-10 22H78z",
+        "M78 58h44l20 42-20 50H78l-20-50z",
+        "M90 74h20l10 26-10 32H90l-10-32z",
+        "M100 88c9 10 9 22 0 28c-9-6-9-18 0-28z",
+        "M72 150h56l8 18H64z",
+        "M30 60l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z",
+        "M168 110l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z"
+      ]},
+      {"name": "بيت", "regions": [
+        "M0 172h200v28H0z",
+        "M152 22a20 20 0 1 1 0 40a20 20 0 1 1 0-40z",
+        "M24 100l76-58 76 58z",
+        "M42 100h116v72H42z",
+        "M88 128h26v44H88z",
+        "M54 114h24v24H54z",
+        "M124 114h24v24h-24z",
+        "M128 54h16v-22h-16z"
+      ]},
+      {"name": "سمكة", "regions": [
+        "M84 74c8-24 40-26 50-2z",
+        "M156 100l34-30v60z",
+        "M34 100c22-44 96-48 124 0c-28 46-102 42-124 0z",
+        "M98 62c12 22 12 54 0 76h14c12-22 12-54 0-76z",
+        "M58 92a8 8 0 1 0 16 0a8 8 0 1 0-16 0z",
+        "M24 52a8 8 0 1 0 16 0a8 8 0 1 0-16 0z",
+        "M12 28a5 5 0 1 0 10 0a5 5 0 1 0-10 0z",
+        "M0 168c30-12 60 12 100 0s70-12 100 0v32H0z"
+      ]}
+    ]}'),
+  ('maze', 'maze', '{"levels": [
+      ["#######", "#S..#*#", "#.#.#.#", "#.#...#", "#.###.#", "#*...E#", "#######"],
+      ["#########", "#S....#*#", "#.###.#.#", "#...#...#", "###.###.#", "#*#...#.#", "#.###.#.#", "#.....#E#", "#########"],
+      ["###########", "#S..#.....#", "#.#.#.###.#", "#.#...#*#.#", "#.#####.#.#", "#...*.#...#", "###.#.###.#", "#.....#..E#", "###########"]
+    ]}')
+) as v(slug, kind, config) join public.fun_items i on i.section = 'games' and i.slug = v.slug;
+
+-- تحدي اليوم (واحد لكل يوم في الأسبوع + واحد افتراضي)
+insert into public.game_challenges (weekday, item_id, title, body, goal, reward)
+select v.wd, i.id, 'تحدي اليوم', v.body, v.goal, v.reward from (values
+  (null::int, 'memory', 'العب لعبة الذاكرة واجمع ٥ نجوم لتحصل على هدية!', 5, '🎁'),
+  (1, 'coloring', 'لوّن صورتين واجمع ٦ نجوم لتحصل على هدية!', 6, '🎨'),
+  (3, 'memory', 'العب لعبة الذاكرة واجمع ٥ نجوم لتحصل على هدية!', 5, '🎁'),
+  (5, 'coloring', 'لوّن صورة جميلة واجمع ٣ نجوم لتحصل على هدية!', 3, '🖍️')
+) as v(wd, slug, body, goal, reward) join public.fun_items i on i.section = 'games' and i.slug = v.slug;

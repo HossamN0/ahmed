@@ -20,7 +20,7 @@ export const durationLabel = (s: number) => (s < 120 ? clock(s) : minutesLabel(M
 
 // لينك أي حاجة في Fun (الأناشيد بتشتغل على طول)
 export const funItemLink = (it: { section: string; slug: string }) =>
-  it.section === 'songs' ? `/fun/songs?play=${it.slug}` : it.section === 'cartoons' ? `/fun/cartoons/${it.slug}` : `/fun/${it.section}?item=${it.slug}`
+  it.section === 'songs' ? `/fun/songs?play=${it.slug}` : `/fun/${it.section}/${it.slug}`
 
 // بحث عربي: من غير فرق بين أ إ آ ا، ولا ة ه، ولا ى ي
 export const norm = (s: string) => s.trim().replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')

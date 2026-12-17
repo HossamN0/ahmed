@@ -28,6 +28,8 @@ const FunHubPage = page(() => import('./pages/fun/FunHubPage'))
 const SongsPage = page(() => import('./pages/fun/SongsPage'))
 const CartoonsPage = page(() => import('./pages/fun/CartoonsPage'))
 const CartoonPage = page(() => import('./pages/fun/CartoonPage'))
+const GamesPage = page(() => import('./pages/fun/GamesPage'))
+const FunGamePage = page(() => import('./pages/fun/GamePage'))
 
 // أقسام القصص ليها شكل صفحات مختلف عن الأرقام والحروف
 // شكل الصفحة بيتحدد من الموضوع في قاعدة البيانات (layout)
@@ -63,6 +65,8 @@ export default function App() {
         <Route path="fun/songs" element={<SongsPage />} />
         <Route path="fun/cartoons" element={<CartoonsPage />} />
         <Route path="fun/cartoons/:slug" element={<CartoonPage />} />
+        <Route path="fun/games" element={<GamesPage />} />
+        <Route path="fun/games/:slug" element={<FunGamePage />} />
         <Route path="games" element={<Navigate to="/fun/games" replace />} />
         <Route path="videos" element={<Navigate to="/fun/cartoons" replace />} />
         <Route path="stories" element={<Navigate to="/learn/islamic-stories/prophets" replace />} />

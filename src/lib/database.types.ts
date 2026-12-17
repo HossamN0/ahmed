@@ -125,6 +125,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"fun_games": {
+                  Row: {
+                    "config": NonNullable<Json>,"item_id": string,"kind": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "config"?: NonNullable<Json>,"item_id": string,"kind": string
+                  }
+                  Update: {
+                    "config"?: NonNullable<Json>,"item_id"?: string,"kind"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fun_games_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: true
+      referencedRelation: "fun_items"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"fun_items": {
                   Row: {
                     "age_max": number,"age_min": number,"artist": string | null,"badge": string | null,"category": string,"featured": boolean,"free": boolean,"id": string,"image": string,"rating": number | null,"seconds": number,"section": string,"slug": string,"sort": number,"subtitle": string | null,"title": string
@@ -184,6 +204,46 @@ isOneToOne: true
                   }
                   Relationships: [
                     
+                  ]
+                },"game_challenges": {
+                  Row: {
+                    "body": string,"goal": number,"id": string,"item_id": string,"reward": string,"title": string,"weekday": number | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "body": string,"goal": number,"id"?: string,"item_id": string,"reward"?: string,"title": string,"weekday"?: number | null
+                  }
+                  Update: {
+                    "body"?: string,"goal"?: number,"id"?: string,"item_id"?: string,"reward"?: string,"title"?: string,"weekday"?: number | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_challenges_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "fun_items"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"game_plays": {
+                  Row: {
+                    "id": number,"item_id": string,"played_at": string,"stars": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: never,"item_id": string,"played_at"?: string,"stars": number,"user_id"?: string
+                  }
+                  Update: {
+                    "id"?: never,"item_id"?: string,"played_at"?: string,"stars"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "game_plays_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: false
+      referencedRelation: "fun_items"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"lessons": {
                   Row: {
@@ -413,6 +473,12 @@ isOneToOne: false
 "is_subscriber":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"local_today":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
+"record_game_play":
+{ Args: { "p_item": string,"p_stars": number }; Returns: undefined
+                           },
 "save_progress":
 { Args: { "p_activity": string,"p_lesson_key": string,"p_stars": number }; Returns: undefined
                            },
@@ -421,6 +487,11 @@ isOneToOne: false
                            },
 "start_trial":
 { Args: { "p_plan": string }; Returns: string
+                           },
+"today_challenge":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "body": string,"goal": number,"item_id": string,"reward": string,"slug": string,"stars": number,"title": string
+            }[]
                            }
           }
           Enums: {

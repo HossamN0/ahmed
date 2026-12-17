@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import type { Activity } from './lessonLogic'
 import { ensureSession, supabase } from './supabase'
 
-type Store = Record<string, Partial<Record<Activity, number>>> // درس → نشاط → نجوم (١-٣)
+type Store = Record<string, Partial<Record<Activity | 'play', number>>> // play = الألعاب // درس → نشاط → نجوم (١-٣)
 
 async function fetchProgress(): Promise<Store> {
   if (!(await ensureSession())) return {}
