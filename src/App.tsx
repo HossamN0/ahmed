@@ -18,6 +18,8 @@ import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import ResetPasswordPage from './pages/auth/ResetPasswordPage'
 import PlansPage from './pages/billing/PlansPage'
 import CheckoutPage from './pages/billing/CheckoutPage'
+import FunHubPage from './pages/fun/FunHubPage'
+import SongsPage from './pages/fun/SongsPage'
 import { useTopic } from './api/queries'
 import { LoadError, PageLoading } from './components/QueryState'
 
@@ -51,6 +53,10 @@ export default function App() {
         <Route path="reset-password" element={<ResetPasswordPage />} />
         <Route path="subscribe" element={<PlansPage />} />
         <Route path="checkout" element={<CheckoutPage />} />
+        <Route path="fun" element={<FunHubPage />} />
+        <Route path="fun/songs" element={<SongsPage />} />
+        <Route path="games" element={<Navigate to="/fun/games" replace />} />
+        <Route path="videos" element={<Navigate to="/fun/cartoons" replace />} />
         <Route path="stories" element={<Navigate to="/learn/islamic-stories/prophets" replace />} />
         <Route path="*" element={<ComingSoon />} />
       </Route>

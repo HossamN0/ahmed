@@ -50,6 +50,7 @@ npx supabase seed buckets --remote  # الصور
 | `supabase/migrations/` | الجداول والصلاحيات (RLS) |
 | `supabase/seed.sql` | البيانات الأولية |
 | `supabase/media/` | الصور اللي بتترفع على باكت `media` |
+| `supabase/songs/` | ملفات الأناشيد (باكت `songs` الخاص) |
 | `src/api/queries.ts` | كل قراءة البيانات (react-query) |
 | `src/lib/progress.ts` | حفظ تقدّم الطفل |
 | `src/lib/access.ts` | الاشتراك |
@@ -73,3 +74,9 @@ npx supabase gen types typescript --local > src/lib/database.types.ts
 - الخطط والأسعار في جدول `plans`، والمميزات وطرق الدفع في `site_blocks` (المفتاح `subscribe`).
 - التجربة المجانية بتبدأ من الدالة `start_trial` (مرة واحدة لكل حساب، ولازم حساب حقيقي).
 - الدفع الفعلي لسه مش متوصل ببوابة دفع: الاشتراك المدفوع هيتكتب في جدول `subscriptions` من السيرفر بعد ما البوابة تأكد الدفع. الموقع نفسه عمره ما بيستقبل بيانات الكارت.
+
+## Fun (الأناشيد والكرتون والألعاب)
+
+- الأقسام والتصنيفات والعناصر في جداول `fun_sections` و `fun_categories` و `fun_items`.
+- ملف كل أنشودة وكلماتها (بتوقيت كل سطر) في `fun_media`. المجاني بيشتغل للكل، والباقي للمشتركين بس، والقاعدة دي متطبقة على الجدول وعلى باكت `songs` الخاص نفسه.
+- الألحان الحالية متولّدة بالكود كبداية. علشان تحط تسجيل حقيقي: ارفع الـ mp3 على باكت `songs` بنفس الاسم وعدّل توقيت الكلمات في `fun_media.lyrics` ومدة الأنشودة في `fun_items.seconds`.

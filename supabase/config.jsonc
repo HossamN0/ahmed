@@ -142,6 +142,13 @@
         "file_size_limit": "10MiB",
         "allowed_mime_types": ["image/png", "image/jpeg", "image/webp"],
         "objects_path": "./media"
+      },
+      // الأناشيد: خاص، والصلاحيات من جدول fun_media
+      "songs": {
+        "public": false,
+        "file_size_limit": "20MiB",
+        "allowed_mime_types": ["audio/mpeg"],
+        "objects_path": "./songs"
       }
     },
 

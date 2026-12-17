@@ -88,3 +88,7 @@ body {
   }
   input, textarea { cursor: text; }
 }
+
+/* شريط أفقي من غير scrollbar ظاهر */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

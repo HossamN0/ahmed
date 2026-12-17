@@ -102,6 +102,7 @@ export type SiteBlocks = {
     quick_links: { to: string; label: string; icon: string }[]
   }
   learn: { title: string; tagline: string; subtitle: string; featured_title: string }
+  fun: { title: string; tagline: string; subtitle: string; featured_title: string; see_all: string }
   subscribe: {
     plans: { title: string; subtitle: string }
     checkout: { title: string; subtitle: string }
@@ -133,3 +134,32 @@ export type Plan = {
   highlighted: boolean
   trialDays: number
 }
+
+export type FunSection = {
+  slug: string
+  title: string
+  subtitle: string
+  image: string
+  searchPlaceholder: string | null
+  promo: { title: string; subtitle: string } | null
+}
+export type FunCategory = { slug: string; title: string; image?: string; icon: string | null }
+export type FunItem = {
+  id: string
+  section: string
+  slug: string
+  category: string
+  title: string
+  subtitle: string | null
+  artist: string | null
+  image: string
+  seconds: number
+  ageMin: number
+  ageMax: number
+  free: boolean
+  rating: number | null
+  badge: string | null
+}
+export type FunHub = { sections: FunSection[]; featured: FunItem[] }
+export type FunSectionData = { section: FunSection; categories: FunCategory[]; items: FunItem[] }
+export type Lyric = { t: number; line: string }

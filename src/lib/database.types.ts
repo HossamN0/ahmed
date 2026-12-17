@@ -65,6 +65,86 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"fun_categories": {
+                  Row: {
+                    "icon": string | null,"image": string | null,"section": string,"slug": string,"sort": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "icon"?: string | null,"image"?: string | null,"section": string,"slug": string,"sort"?: number,"title": string
+                  }
+                  Update: {
+                    "icon"?: string | null,"image"?: string | null,"section"?: string,"slug"?: string,"sort"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fun_categories_section_fkey"
+      columns: ["section"]
+isOneToOne: false
+      referencedRelation: "fun_sections"
+      referencedColumns: ["slug"]
+    }
+                  ]
+                },"fun_items": {
+                  Row: {
+                    "age_max": number,"age_min": number,"artist": string | null,"badge": string | null,"category": string,"featured": boolean,"free": boolean,"id": string,"image": string,"rating": number | null,"seconds": number,"section": string,"slug": string,"sort": number,"subtitle": string | null,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "age_max": number,"age_min": number,"artist"?: string | null,"badge"?: string | null,"category": string,"featured"?: boolean,"free"?: boolean,"id"?: string,"image": string,"rating"?: number | null,"seconds": number,"section": string,"slug": string,"sort"?: number,"subtitle"?: string | null,"title": string
+                  }
+                  Update: {
+                    "age_max"?: number,"age_min"?: number,"artist"?: string | null,"badge"?: string | null,"category"?: string,"featured"?: boolean,"free"?: boolean,"id"?: string,"image"?: string,"rating"?: number | null,"seconds"?: number,"section"?: string,"slug"?: string,"sort"?: number,"subtitle"?: string | null,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fun_items_section_category_fkey"
+      columns: ["section","category"]
+isOneToOne: false
+      referencedRelation: "fun_categories"
+      referencedColumns: ["section","slug"]
+    },{
+      foreignKeyName: "fun_items_section_fkey"
+      columns: ["section"]
+isOneToOne: false
+      referencedRelation: "fun_sections"
+      referencedColumns: ["slug"]
+    }
+                  ]
+                },"fun_media": {
+                  Row: {
+                    "item_id": string,"lyrics": NonNullable<Json>,"path": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "item_id": string,"lyrics"?: NonNullable<Json>,"path": string
+                  }
+                  Update: {
+                    "item_id"?: string,"lyrics"?: NonNullable<Json>,"path"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fun_media_item_id_fkey"
+      columns: ["item_id"]
+isOneToOne: true
+      referencedRelation: "fun_items"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fun_sections": {
+                  Row: {
+                    "image": string,"promo": Json | null,"search_placeholder": string | null,"slug": string,"sort": number,"subtitle": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "image": string,"promo"?: Json | null,"search_placeholder"?: string | null,"slug": string,"sort"?: number,"subtitle": string,"title": string
+                  }
+                  Update: {
+                    "image"?: string,"promo"?: Json | null,"search_placeholder"?: string | null,"slug"?: string,"sort"?: number,"subtitle"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"lessons": {
                   Row: {
                     "access": string | null,"category_slug": string,"duration": string | null,"id": string,"link": string | null,"meta": (string)[],"sort": number,"thumb_has_ui": boolean,"thumbnail": string,"title": string

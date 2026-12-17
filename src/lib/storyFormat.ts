@@ -12,3 +12,11 @@ export const matchesAge = (st: Story, age: StoryAge) => {
 export const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d])
 export const minutesLabel = (m: number) => `${ar(m)} ${m >= 3 && m <= 10 ? 'دقائق' : 'دقيقة'}`
 export const agesLabel = (st: Story) => `${ar(st.ages[0])} - ${ar(st.ages[1])} سنوات`
+
+// ٠:٣٦ للأناشيد القصيرة، و"٧ دقائق" للحاجات الطويلة
+// ‎الرقم معزول باتجاه شمال→يمين علشان ميتقلبش جوه الكلام العربي
+export const clock = (s: number) => `\u2066${ar(Math.floor(s / 60))}:${ar(Math.floor(s % 60)).padStart(2, '٠')}\u2069`
+export const durationLabel = (s: number) => (s < 120 ? clock(s) : minutesLabel(Math.round(s / 60)))
+
+// لينك أي حاجة في Fun (الأناشيد بتشتغل على طول)
+export const funItemLink = (it: { section: string; slug: string }) => `/fun/${it.section}?${it.section === 'songs' ? 'play' : 'item'}=${it.slug}`

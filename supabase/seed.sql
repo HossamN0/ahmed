@@ -179,3 +179,51 @@ insert into public.plans (slug, title, full_title, price, period, period_label, 
 
 insert into public.site_blocks (key, value) values
   ('subscribe', '{"plans":{"title":"اختر خطتك","subtitle":"٧ أيام تجربة مجانية"},"checkout":{"title":"إتمام الدفع","subtitle":"خطوة واحدة وتبدأ الرحلة"},"features":[{"label":"كل القصص والدروس","icon":"📖"},{"label":"ألعاب وكرتون وأناشيد","icon":"🧸"},{"label":"بدون إعلانات","icon":"🔇"},{"label":"يعمل على كل الأجهزة","icon":"📱"},{"label":"تقارير تقدم لولي الأمر","icon":"📊"}],"methods":[{"key":"card","label":"بطاقة بنكية","desc":"فيزا، ماستركارد، ميزة","icon":"💳"},{"key":"wallet","label":"محافظ إلكترونية","desc":"فودافون كاش، أورانج، وغيرها","icon":"👛"},{"key":"instapay","label":"إنستاباي","desc":"الدفع الفوري عبر تطبيق إنستاباي","icon":"⚡"}],"cta":"ابدأ التجربة المجانية","cancel_note":"الإلغاء في أي وقت","secure_note":"دفع آمن ومشفر","charge_note":"لن يتم الخصم قبل انتهاء التجربة المجانية"}'::jsonb);
+
+-- قسم Fun
+insert into public.site_blocks (key, value) values
+  ('fun', '{"title":"Fun","tagline":"العب مع *فانوس*","subtitle":"اختر مغامرتك واستمتع باللعب والغناء","featured_title":"مختار لك اليوم","see_all":"عرض الكل"}'::jsonb);
+insert into public.fun_sections (slug, title, subtitle, image, search_placeholder, promo, sort) values
+  ('songs', 'الأناشيد والأغاني', 'غنِّ مع فانوس', 'fun/hub-songs.webp', null, '{"title": "استمع وغنِّ", "subtitle": "أغاني جديدة كل أسبوع!"}'::jsonb, 1),
+  ('cartoons', 'الكرتون', 'شاهد واستمتع مع فانوس', 'fun/hub-cartoons.webp', 'ابحث عن كرتون...', null, 2),
+  ('games', 'الألعاب', 'العب واجمع النجوم', 'fun/hub-games.webp', 'ابحث عن لعبة...', null, 3);
+insert into public.fun_categories (section, slug, title, image, icon, sort) values
+  ('songs', 'islamic', 'أناشيد إسلامية', 'fun/cat-islamic.webp', null, 1),
+  ('songs', 'letters', 'أغاني الحروف والأرقام', 'fun/cat-letters.webp', null, 2),
+  ('songs', 'english', 'أغاني إنجليزية', 'fun/cat-english.webp', null, 3),
+  ('songs', 'habits', 'أناشيد العادات الحلوة', 'fun/cat-habits.webp', null, 4),
+  ('songs', 'sleep', 'تهويدات قبل النوم', 'fun/cat-sleep.webp', null, 5),
+  ('cartoons', 'adventures', 'مغامرات', null, '🚀', 6),
+  ('cartoons', 'funny', 'ضحك', null, '😆', 7),
+  ('cartoons', 'daily', 'يوميات', null, '🏠', 8),
+  ('cartoons', 'bedtime', 'قبل النوم', null, '🌙', 9),
+  ('games', 'memory', 'ذاكرة', null, '🧠', 10),
+  ('games', 'puzzles', 'ألغاز', null, '🧩', 11),
+  ('games', 'coloring', 'تلوين', null, '🎨', 12),
+  ('games', 'races', 'سباقات', null, '🏁', 13);
+insert into public.fun_items (section, slug, category, title, subtitle, artist, image, seconds, age_min, age_max, free, rating, badge, featured, sort) values
+  ('songs', 'letters', 'letters', 'أنشودة الحروف', 'الحروف الأبجدية', 'فانوس يغني', 'fun/song-letters.jpg', 36, 3, 6, true, null, null, true, 1),
+  ('songs', 'numbers', 'letters', 'أغنية الأرقام', 'نعدّ من ١ لـ ٥', 'فانوس يغني', 'fun/song-numbers.jpg', 34, 3, 7, false, null, null, false, 2),
+  ('songs', 'morning', 'habits', 'صباح الخير يا ماما', 'أغنية الصباح', 'فانوس يغني', 'fun/song-morning.jpg', 38, 3, 6, false, null, null, false, 3),
+  ('songs', 'handwash', 'habits', 'أغسل إيدي', 'عادات النظافة', 'فانوس يغني', 'fun/song-handwash.jpg', 32, 3, 7, true, null, null, false, 4),
+  ('songs', 'sleep', 'sleep', 'تهويدة النوم', 'قبل النوم', 'فانوس يغني', 'fun/song-sleep.jpg', 55, 2, 5, false, null, null, false, 5),
+  ('cartoons', 'adventures', 'adventures', 'مغامرات فانوس', 'الحلقة ١', null, 'fun/cartoon-adventures.jpg', 420, 4, 8, true, null, 'حلقة جديدة', true, 6),
+  ('cartoons', 'school', 'daily', 'يوم في المدرسة', null, null, 'fun/cartoon-school.jpg', 360, 4, 7, false, null, null, false, 7),
+  ('cartoons', 'garden', 'funny', 'أصدقاء الحديقة', null, null, 'fun/cartoon-garden.jpg', 300, 3, 7, false, null, null, false, 8),
+  ('cartoons', 'treasure', 'adventures', 'سرّ الصندوق الذهبي', null, null, 'fun/cartoon-treasure.jpg', 480, 6, 10, false, null, null, false, 9),
+  ('cartoons', 'kitchen', 'daily', 'مطبخ ماما', null, null, 'fun/cartoon-kitchen.jpg', 360, 4, 8, false, null, null, false, 10),
+  ('cartoons', 'bedtime', 'bedtime', 'حكاية قبل النوم', null, null, 'fun/cartoon-bedtime.jpg', 300, 3, 6, false, null, null, false, 11),
+  ('games', 'memory', 'memory', 'لعبة الذاكرة', null, null, 'fun/game-memory.jpg', 300, 4, 8, true, 3, null, true, 12),
+  ('games', 'puzzle', 'puzzles', 'بازل الصور', null, null, 'fun/game-puzzle.jpg', 300, 4, 8, false, 2, null, false, 13),
+  ('games', 'stars', 'puzzles', 'صيد النجوم', null, null, 'fun/game-stars.jpg', 300, 3, 5, false, 3, null, false, 14),
+  ('games', 'race', 'races', 'سباق الأرقام', null, null, 'fun/game-race.jpg', 300, 4, 7, false, 2, null, false, 15),
+  ('games', 'coloring', 'coloring', 'تلوين الصور', null, null, 'fun/game-coloring.jpg', 300, 3, 6, true, 3, null, false, 16),
+  ('games', 'maze', 'puzzles', 'متاهة فانوس', null, null, 'fun/game-maze.jpg', 300, 5, 8, false, 3, null, false, 17);
+insert into public.fun_media (item_id, path, lyrics)
+select i.id, v.path, v.lyrics::jsonb from (values
+  ('letters', 'letters.mp3', '[{"t": 4.29, "line": "ألف أرنب بيجري بسرعة"}, {"t": 8.57, "line": "باء بطة بتعوم في الميّة"}, {"t": 12.86, "line": "تاء تفاحة حمرا وحلوة"}, {"t": 17.14, "line": "ثاء ثعلب نايم تحت الشجرة"}, {"t": 21.43, "line": "يلا نغني الحروف سوا"}, {"t": 25.71, "line": "مع فانوس نتعلم ونلعب"}]'),
+  ('numbers', 'numbers.mp3', '[{"t": 4.0, "line": "واحد شمس بتنوّر الدنيا"}, {"t": 8.0, "line": "اتنين عينين بيشوفوا الألوان"}, {"t": 12.0, "line": "تلاتة بالونات طايرين"}, {"t": 16.0, "line": "أربعة رجلين للكرسي"}, {"t": 20.0, "line": "خمسة صوابع في إيدي"}, {"t": 24.0, "line": "يلا نعدّ تاني من الأول"}]'),
+  ('morning', 'morning.mp3', '[{"t": 4.62, "line": "صباح الخير يا ماما"}, {"t": 9.23, "line": "صباح الخير يا بابا"}, {"t": 13.85, "line": "الشمس طلعت والعصافير بتغني"}, {"t": 18.46, "line": "أغسل وشي وأفطر وأضحك"}, {"t": 23.08, "line": "وأقول بسم الله وأبدأ يومي"}, {"t": 27.69, "line": "صباح الخير يا دنيا"}]'),
+  ('handwash', 'handwash.mp3', '[{"t": 3.81, "line": "مية وصابون فقاقيع كتير"}, {"t": 7.62, "line": "أفرك إيدي فوق وتحت"}, {"t": 11.43, "line": "بين الصوابع وحوالين الضوافر"}, {"t": 15.24, "line": "أعدّ لحد عشرين وأغسل"}, {"t": 19.05, "line": "أنشّف إيدي بالفوطة النضيفة"}, {"t": 22.86, "line": "إيدي نضيفة وأنا مبسوط"}]'),
+  ('sleep', 'sleep.mp3', '[{"t": 6.67, "line": "نام يا حبيبي نام"}, {"t": 13.33, "line": "القمر سهران جنبك"}, {"t": 20.0, "line": "والنجوم بتلمع فوق"}, {"t": 26.67, "line": "فانوس منوّر أوضتك"}, {"t": 33.33, "line": "بكرة يوم جديد وحلو"}, {"t": 40.0, "line": "نام يا حبيبي نام"}]')
+) as v(slug, path, lyrics) join public.fun_items i on i.section = 'songs' and i.slug = v.slug;

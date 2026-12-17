@@ -12,6 +12,12 @@ import type {
   LearningPathData,
   ListItem,
   Plan,
+  FunCategory,
+  FunHub,
+  FunItem,
+  FunSection,
+  FunSectionData,
+  Lyric,
   SiteBlocks,
   Story,
   StoryTopic,
@@ -245,3 +251,66 @@ const fetchPlans = async (): Promise<Plan[]> =>
   }))
 
 export const usePlans = () => useQuery({ queryKey: ['plans'], queryFn: fetchPlans })
+
+// ---------- Fun ----------
+const toFunSection = (r: Row<'fun_sections'>): FunSection => ({
+  slug: r.slug,
+  title: r.title,
+  subtitle: r.subtitle,
+  image: mediaUrl(r.image)!,
+  searchPlaceholder: r.search_placeholder,
+  promo: r.promo as FunSection['promo'],
+})
+const toFunItem = (r: Row<'fun_items'>): FunItem => ({
+  id: r.id,
+  section: r.section,
+  slug: r.slug,
+  category: r.category,
+  title: r.title,
+  subtitle: r.subtitle,
+  artist: r.artist,
+  image: mediaUrl(r.image)!,
+  seconds: r.seconds,
+  ageMin: r.age_min,
+  ageMax: r.age_max,
+  free: r.free,
+  rating: r.rating,
+  badge: r.badge,
+})
+
+const fetchFunHub = async (): Promise<FunHub> => {
+  const [sections, featured] = await Promise.all([
+    supabase.from('fun_sections').select('*').order('sort'),
+    supabase.from('fun_items').select('*').eq('featured', true).order('sort'),
+  ])
+  return { sections: must(sections).map(toFunSection), featured: must(featured).map(toFunItem) }
+}
+
+const fetchFunSection = async (slug: string): Promise<FunSectionData | null> => {
+  const [section, categories, items] = await Promise.all([
+    supabase.from('fun_sections').select('*').eq('slug', slug).maybeSingle(),
+    supabase.from('fun_categories').select('*').eq('section', slug).order('sort'),
+    supabase.from('fun_items').select('*').eq('section', slug).order('sort'),
+  ])
+  const s = must(section)
+  if (!s) return null
+  return {
+    section: toFunSection(s),
+    categories: must(categories).map((c): FunCategory => ({ slug: c.slug, title: c.title, image: mediaUrl(c.image), icon: c.icon })),
+    items: must(items).map(toFunItem),
+  }
+}
+
+// ملف الأنشودة (رابط مؤقت من الباكت الخاص) + الكلمات — بيرجع null لو مقفول
+const fetchFunMedia = async (itemId: string) => {
+  const row = must(await supabase.from('fun_media').select('path, lyrics').eq('item_id', itemId).maybeSingle())
+  if (!row) return null
+  const { data, error } = await supabase.storage.from('songs').createSignedUrl(row.path, 60 * 60)
+  if (error) throw new Error(error.message)
+  return { url: data.signedUrl, lyrics: row.lyrics as Lyric[] }
+}
+
+export const useFunHub = () => useQuery({ queryKey: ['funHub'], queryFn: fetchFunHub })
+export const useFunSection = (slug = '') => useQuery({ queryKey: ['funSection', slug], queryFn: () => fetchFunSection(slug), enabled: !!slug })
+export const useFunMedia = (itemId: string | undefined, enabled: boolean) =>
+  useQuery({ queryKey: ['scenes', 'fun', itemId], queryFn: () => fetchFunMedia(itemId!), enabled: !!itemId && enabled, staleTime: 50 * 60_000 })
