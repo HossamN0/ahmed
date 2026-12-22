@@ -152,3 +152,9 @@ npx supabase gen types typescript --local > src/lib/database.types.ts
 - `/search?q=...` (من خانة البحث في الرئيسية): بيدوّر في المواضيع، والقصص، والدروس التفاعلية، والحروف والأرقام، والكلمات، والأناشيد والكرتون والألعاب.
 - البحث بيتعمل في Supabase بالدالة `search_content(q)` مع تطبيع عربي (`ar_norm`: من غير تشكيل، أ/إ/آ = ا، ة = ه، ى = ي).
 - النصوص والاقتراحات في `site_blocks.search`.
+
+## لوحة التحكم
+
+- اللوحة في ريبو لوحده: [ahmed-admin](https://github.com/HossamN0/ahmed-admin)، وبتستخدم نفس قاعدة البيانات.
+- الأدمن بيتحدد من جدول `admins`، والدالة `is_admin()`. أرقام اللوحة الرئيسية من `admin_stats()` (للأدمن بس).
+- إضافة أدمن: `insert into public.admins (user_id) select id from auth.users where email = '...';`

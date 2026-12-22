@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "badges": {
+            "admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"badges": {
                   Row: {
                     "category_slug": string | null,"description": string,"goal": number,"icon": string,"kind": string,"slug": string,"sort": number,"title": string
                   }
@@ -595,7 +609,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "ar_norm":
+            "admin_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"ar_norm":
 { Args: { "t": string }; Returns: string
                            },
 "claim_guest_progress":
@@ -603,6 +620,9 @@ isOneToOne: false
                            },
 "delete_my_account":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"is_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "is_subscriber":
 { Args: Record<PropertyKey, never>; Returns: boolean
