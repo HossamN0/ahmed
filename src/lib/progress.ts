@@ -44,6 +44,7 @@ export function useLessonProgress(lessonKey: string) {
       console.warn('تعذّر حفظ التقدّم:', err)
       if (ctx?.prev) qc.setQueryData(['progress'], ctx.prev)
     },
+    onSettled: () => qc.invalidateQueries({ queryKey: ['progress', 'stars'] }),
   })
   const { mutate } = save
   const complete = useCallback(

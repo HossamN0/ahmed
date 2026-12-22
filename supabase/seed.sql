@@ -799,3 +799,29 @@ join public.stories s on s.topic_id = t.id and s.slug = v.slug;
 update public.lessons set link = '/learn/arabic/letters' where id = 'arabic-alef';
 update public.lessons set link = '/learn/arabic/words' where id = 'arabic-first-words';
 update public.lessons set link = '/learn/arabic/short-stories' where id = 'arabic-read-story';
+
+-- ───────────── صفحة "نجومي" ─────────────
+insert into public.site_blocks (key, value) values
+  ('stars', '{"title":"نجومي","tagline":"كل نجمة *بتنوّر* طريقك","subtitle":"اجمع النجوم وافتح الأوسمة وطلّع مستواك","total_label":"نجمة جمعتها","stats":{"lessons":"درس خلّصته","games":"مرة لعبت","cartoons":"حلقة كرتون"},"categories_title":"نجومي في كل قسم","badges_title":"أوسمتي","recent_title":"كمّل من حيث وقفت","next_level":"باقي {n} نجمة وتبقى","max_level":"وصلت لأعلى مستوى! 🎉","empty":"لسه مفيش نجوم.. يلا نبدأ أول درس!","start_cta":"ابدأ التعلّم","guest_note":"سجّل حساب عشان نجومك تفضل محفوظة","guest_cta":"سجّل الآن"}'::jsonb);
+
+insert into public.levels (rank, title, icon, min_stars) values
+  (1, 'نجم صغير', '🌱', 0),
+  (2, 'مستكشف', '🔭', 15),
+  (3, 'بطل الحروف', '🦸', 40),
+  (4, 'فارس المعرفة', '🛡️', 80),
+  (5, 'نجم ساطع', '🌟', 150),
+  (6, 'فانوس منوّر', '🏮', 250);
+
+insert into public.badges (slug, title, description, icon, kind, category_slug, goal, sort) values
+  ('first-star', 'أول نجمة', 'اجمع أول نجمة ليك', '⭐', 'stars', null, 1, 1),
+  ('ten-lessons', 'شاطر', 'خلّص ١٠ دروس', '📚', 'lessons', null, 10, 2),
+  ('star-collector', 'جامع النجوم', 'اجمع ٥٠ نجمة', '🌟', 'stars', null, 50, 3),
+  ('gamer', 'بطل الألعاب', 'العب ٥ ألعاب', '🎮', 'games', null, 5, 4),
+  ('cartoon-fan', 'صديق الكرتون', 'اتفرج على ٣ حلقات', '📺', 'cartoons', null, 3, 5),
+  ('arabic-friend', 'صديق الحروف', 'خلّص ٥ دروس في العربي', 'أ', 'category', 'arabic', 5, 6),
+  ('math-whiz', 'عبقري الأرقام', 'خلّص ٥ دروس في الرياضيات', '🔢', 'category', 'math', 5, 7),
+  ('english-star', 'English Star', 'خلّص ٥ دروس في الإنجليزي', '🔤', 'category', 'english', 5, 8),
+  ('scientist', 'العالِم الصغير', 'خلّص ٥ دروس في العلوم', '🔬', 'category', 'science', 5, 9),
+  ('story-lover', 'حكّاء', 'اسمع ٥ قصص من الموسوعة', '📖', 'category', 'islamic-stories', 5, 10),
+  ('hundred', 'المية', 'اجمع ١٠٠ نجمة', '💯', 'stars', null, 100, 11),
+  ('lantern', 'الفانوس الذهبي', 'اجمع ٢٥٠ نجمة', '🏮', 'stars', null, 250, 12);

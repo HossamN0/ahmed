@@ -12,6 +12,7 @@ const LearnPage = page(() => import('./pages/LearnPage'))
 const CategoryPage = page(() => import('./pages/CategoryPage'))
 const TopicListPage = page(() => import('./pages/TopicListPage'))
 const ComingSoon = page(() => import('./pages/ComingSoon'))
+const StarsPage = page(() => import('./pages/StarsPage'))
 const LessonPage = page(() => import('./pages/LessonPage'))
 const TracePage = page(() => import('./pages/activities/TracePage'))
 const ChoosePage = page(() => import('./pages/activities/ChoosePage'))
@@ -76,6 +77,7 @@ export default function App() {
         <Route path="fun/cartoons/:slug" element={<CartoonPage />} />
         <Route path="fun/games" element={<GamesPage />} />
         <Route path="fun/games/:slug" element={<FunGamePage />} />
+        <Route path="stars" element={<StarsPage />} />
         <Route path="games" element={<Navigate to="/fun/games" replace />} />
         <Route path="videos" element={<Navigate to="/fun/cartoons" replace />} />
         <Route path="stories" element={<Navigate to="/learn/islamic-stories/prophets" replace />} />

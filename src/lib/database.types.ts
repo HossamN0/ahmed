@@ -23,7 +23,27 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "categories": {
+            "badges": {
+                  Row: {
+                    "category_slug": string | null,"description": string,"goal": number,"icon": string,"kind": string,"slug": string,"sort": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category_slug"?: string | null,"description": string,"goal": number,"icon": string,"kind": string,"slug": string,"sort"?: number,"title": string
+                  }
+                  Update: {
+                    "category_slug"?: string | null,"description"?: string,"goal"?: number,"icon"?: string,"kind"?: string,"slug"?: string,"sort"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "badges_category_slug_fkey"
+      columns: ["category_slug"]
+isOneToOne: false
+      referencedRelation: "categories"
+      referencedColumns: ["slug"]
+    }
+                  ]
+                },"categories": {
                   Row: {
                     "decor": (string)[],"headline": string | null,"lessons_layout": string,"orb_image": string,"path": Json | null,"short_title": string,"slug": string,"sort": number,"subtitle": string,"tagline_en": string | null,"title": string,"topic_shape": string
                   }
@@ -264,6 +284,20 @@ isOneToOne: false
       referencedRelation: "categories"
       referencedColumns: ["slug"]
     }
+                  ]
+                },"levels": {
+                  Row: {
+                    "icon": string,"min_stars": number,"rank": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "icon": string,"min_stars": number,"rank": number,"title": string
+                  }
+                  Update: {
+                    "icon"?: string,"min_stars"?: number,"rank"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"plans": {
                   Row: {
@@ -555,6 +589,9 @@ isOneToOne: false
                            },
 "local_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_stars":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "record_game_play":
 { Args: { "p_item": string,"p_stars": number }; Returns: undefined

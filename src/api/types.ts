@@ -128,6 +128,22 @@ export type SiteBlocks = {
     secure_note: string
     charge_note: string
   }
+  stars: {
+    title: string
+    tagline: string
+    subtitle: string
+    total_label: string
+    stats: Record<'lessons' | 'games' | 'cartoons', string>
+    categories_title: string
+    badges_title: string
+    recent_title: string
+    next_level: string
+    max_level: string
+    empty: string
+    start_cta: string
+    guest_note: string
+    guest_cta: string
+  }
   auth: Record<'login' | 'register' | 'forgot' | 'reset', { title: string; subtitle: string }> & {
     badges: { icon: string; label: string; color: string }[]
   }
