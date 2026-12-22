@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "admins": {
+            "admin_log": {
+                  Row: {
+                    "action": string,"admin_email": string | null,"admin_id": string | null,"at": string,"id": number,"row_key": string | null,"table_name": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "action": string,"admin_email"?: string | null,"admin_id"?: string | null,"at"?: string,"id"?: never,"row_key"?: string | null,"table_name": string
+                  }
+                  Update: {
+                    "action"?: string,"admin_email"?: string | null,"admin_id"?: string | null,"at"?: string,"id"?: never,"row_key"?: string | null,"table_name"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"admins": {
                   Row: {
                     "created_at": string,"user_id": string
                   }
