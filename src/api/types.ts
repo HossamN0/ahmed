@@ -144,6 +144,18 @@ export type SiteBlocks = {
     guest_note: string
     guest_cta: string
   }
+  activities: {
+    title: string
+    tagline: string
+    subtitle: string
+    search_placeholder: string
+    quick_title: string
+    list_title: string
+    done_label: string
+    empty: string
+    quick: { to: string; label: string; icon: string }[]
+  }
+  legal: { updated_label: string; back: string; contact_title: string; contact_email: string | null }
   auth: Record<'login' | 'register' | 'forgot' | 'reset', { title: string; subtitle: string }> & {
     badges: { icon: string; label: string; color: string }[]
   }
@@ -262,3 +274,7 @@ export type VocabTopic = {
   people?: { a: VocabPerson; b: VocabPerson }
   words: VocabWord[]
 }
+
+// كل الدروس التفاعلية (صفحة الأنشطة)
+export type ActivityEntry = TopicActivity & { category: string; categoryTitle: string; topic: string; topicTitle: string }
+export type LegalPage = { slug: 'terms' | 'privacy'; title: string; intro: string; updatedOn: string; sections: { title: string; body: string }[] }

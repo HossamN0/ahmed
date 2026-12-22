@@ -134,3 +134,9 @@ npx supabase gen types typescript --local > src/lib/database.types.ts
 - `/stars`: مجموع نجوم الطفل، مستواه، النجوم في كل قسم، الأوسمة، و"كمّل من حيث وقفت".
 - كله بيتحسب في Supabase بالدالة `my_stars()` (بتقرا تقدّم الطفل نفسه بس).
 - المستويات في جدول `levels` والأوسمة في جدول `badges` (نوع الهدف: stars / lessons / games / cartoons / category) — تقدر تضيف أو تعدّل من غير كود.
+
+## صفحة الأنشطة والشروط والخصوصية
+
+- `/activities`: كل الدروس التفاعلية من كل الأقسام (من `topic_activities`) مع بحث وفلتر بالقسم ونجوم كل درس، وفوقها "أنشطة سريعة" (من `site_blocks.activities.quick`).
+- `/terms` و `/privacy`: المحتوى من جدول `legal_pages` (عنوان، مقدمة، تاريخ آخر تحديث، أقسام). إيميل التواصل يتحط في `site_blocks.legal.contact_email` وبيظهر لوحده لما يتحط.
+- النصوص دي مسودة لازم تتراجع قانونيًا قبل الإطلاق.

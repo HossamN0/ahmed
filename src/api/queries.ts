@@ -4,6 +4,8 @@ import { buildLesson } from '../lib/lessonLogic'
 import { mediaUrl, supabase } from '../lib/supabase'
 import type { Database } from '../lib/database.types'
 import type {
+  ActivityEntry,
+  LegalPage,
   Category,
   CategorySummary,
   ConceptTopic,
@@ -441,3 +443,35 @@ const fetchEpisodeScenes = async (itemId: string, n: number) =>
 export const useFunItem = (section: string, slug = '') => useQuery({ queryKey: ['funItem', section, slug], queryFn: () => fetchFunItem(section, slug), enabled: !!slug })
 export const useEpisodeScenes = (itemId: string | undefined, n: number, enabled: boolean) =>
   useQuery({ queryKey: ['scenes', 'episode', itemId, n], queryFn: () => fetchEpisodeScenes(itemId!, n), enabled: !!itemId && enabled })
+
+// صفحة الأنشطة: كل الدروس التفاعلية بترتيب الأقسام
+async function fetchAllActivities(): Promise<ActivityEntry[]> {
+  const rows = must(
+    await supabase
+      .from('topic_activities')
+      .select('id, slug, title, image, art, free, sort, topics!inner(slug, title, sort, category_slug, categories!inner(short_title, sort))'),
+  )
+  return rows
+    .map((a) => ({
+      id: a.id,
+      slug: a.slug,
+      title: a.title,
+      image: mediaUrl(a.image),
+      art: a.art ?? undefined,
+      free: a.free,
+      category: a.topics.category_slug,
+      categoryTitle: a.topics.categories.short_title,
+      topic: a.topics.slug,
+      topicTitle: a.topics.title,
+      order: [a.topics.categories.sort, a.topics.sort, a.sort] as const,
+    }))
+    .sort((x, y) => x.order[0] - y.order[0] || x.order[1] - y.order[1] || x.order[2] - y.order[2])
+    .map(({ order: _o, ...e }) => e)
+}
+export const useAllActivities = () => useQuery({ queryKey: ['activities'], queryFn: fetchAllActivities })
+
+async function fetchLegal(slug: LegalPage['slug']): Promise<LegalPage | null> {
+  const p = must(await supabase.from('legal_pages').select('*').eq('slug', slug).maybeSingle())
+  return p && { slug, title: p.title, intro: p.intro, updatedOn: p.updated_on, sections: p.sections as LegalPage['sections'] }
+}
+export const useLegal = (slug: LegalPage['slug']) => useQuery({ queryKey: ['legal', slug], queryFn: () => fetchLegal(slug) })

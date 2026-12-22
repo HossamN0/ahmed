@@ -265,6 +265,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"legal_pages": {
+                  Row: {
+                    "intro": string,"sections": NonNullable<Json>,"slug": string,"title": string,"updated_on": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "intro": string,"sections"?: NonNullable<Json>,"slug": string,"title": string,"updated_on": string
+                  }
+                  Update: {
+                    "intro"?: string,"sections"?: NonNullable<Json>,"slug"?: string,"title"?: string,"updated_on"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"lessons": {
                   Row: {
                     "access": string | null,"category_slug": string,"duration": string | null,"id": string,"link": string | null,"meta": (string)[],"sort": number,"thumb_has_ui": boolean,"thumbnail": string,"title": string
