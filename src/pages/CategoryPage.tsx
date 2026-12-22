@@ -68,7 +68,7 @@ function CategoryView({ cat }: { cat: Category }) {
       {/* دروس مختارة */}
       {cat.lessons.length > 0 && (
         <section className="mx-auto mt-14 max-w-5xl">
-          <SectionHeader title="دروس مختارة لك" moreTo={`/learn/${cat.slug}/lessons`} />
+          <SectionHeader title="دروس مختارة لك" moreTo={cat.lessonsMore} />
           <div className={`grid gap-5 sm:grid-cols-2 ${cat.lessonsLayout === 'two' ? '' : 'lg:grid-cols-3'}`}>
             {cat.lessons.map((l, i) => (
               <Reveal key={l.id} delay={i * 0.1} className="h-full">

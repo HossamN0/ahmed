@@ -47,7 +47,7 @@ export default function LearnPage() {
 
       {/* دروس مختارة */}
       <section className="mx-auto mt-16 max-w-5xl">
-        <SectionHeader title={learn.featured_title} moreTo="/learn/lessons" />
+        <SectionHeader title={learn.featured_title} moreTo={learn.featured_more} />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {(featured.data ?? []).map((item, i) => (
             <Reveal key={item.id} delay={i * 0.12} className="h-full">

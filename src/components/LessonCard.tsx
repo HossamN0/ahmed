@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Lesson } from '../api/types'
 import Tilt3D from './fx/Tilt3D'
 
@@ -17,7 +18,7 @@ export default function LessonCard({ lesson, wide = false }: { lesson: Lesson; w
   const ui = !lesson.thumbHasUi
   return (
     <Tilt3D className="h-full" max={wide ? 8 : 12}>
-      <article className="glass-gold group h-full cursor-pointer overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_20px_50px_-10px_rgb(255_201_40/.45)]">
+      <article className="glass-gold group relative h-full overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_20px_50px_-10px_rgb(255_201_40/.45)]">
         <div className="relative overflow-hidden">
           <img loading="lazy" decoding="async" src={lesson.thumbnail} alt={lesson.title} className="block w-full transition duration-500 group-hover:scale-105" />
           {/* لمعة بتعدّي على الصورة وقت الـ hover */}
@@ -54,6 +55,12 @@ export default function LessonCard({ lesson, wide = false }: { lesson: Lesson; w
           )}
           {lesson.stars !== undefined && <Stars n={lesson.stars} />}
         </div>
+        {/* الكارت كله بيفتح الدرس */}
+        {lesson.to && (
+          <Link to={lesson.to} className="absolute inset-0 z-10 rounded-3xl" data-lesson={lesson.id}>
+            <span className="sr-only">{lesson.title}</span>
+          </Link>
+        )}
       </article>
     </Tilt3D>
   )

@@ -161,7 +161,7 @@ function TotalCard({ block, me }: { block: SiteBlocks['stars']; me: MyStars }) {
                   </span>
                   {next && <span className="text-lilac">{next.icon}</span>}
                 </div>
-                <div className="mt-1.5 h-4 overflow-hidden rounded-full bg-night-950/70 ring-1 ring-gold-400/40" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
+                <div className="mt-1.5 h-4 overflow-hidden rounded-full bg-night-950/70 ring-1 ring-gold-400/40" role="progressbar" aria-label="الطريق للمستوى الجاي" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
                   <motion.div
                     className="btn-gold h-full rounded-full"
                     initial={{ width: 0 }}

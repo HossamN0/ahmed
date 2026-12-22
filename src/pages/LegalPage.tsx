@@ -36,25 +36,25 @@ function LegalView({ page, block }: { page: Legal; block: SiteBlocks['legal'] })
 
       <ol className="mt-10 space-y-4">
         {page.sections.map((s, i) => (
-          <Reveal key={s.title} delay={0.03 * i}>
-            <li className="glass-gold rounded-3xl p-5 sm:p-6">
+          <li key={s.title}>
+            <Reveal delay={0.03 * i} className="glass-gold rounded-3xl p-5 sm:p-6">
               <h2 className="flex items-center gap-3 text-xl font-extrabold sm:text-2xl">
                 <span className="btn-gold grid h-9 w-9 shrink-0 place-items-center rounded-full text-base">{(i + 1).toLocaleString('ar-EG')}</span>
                 {s.title}
               </h2>
               <p className="mt-2 text-lg leading-loose text-white/90">{s.body}</p>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         ))}
         {block.contact_email && (
-          <Reveal>
-            <li className="glass-gold rounded-3xl p-5 text-center sm:p-6">
+          <li>
+            <Reveal className="glass-gold rounded-3xl p-5 text-center sm:p-6">
               <h2 className="text-xl font-extrabold sm:text-2xl">{block.contact_title}</h2>
               <a href={`mailto:${block.contact_email}`} dir="ltr" className="mt-2 inline-block text-lg font-bold text-gold-300 underline">
                 {block.contact_email}
               </a>
-            </li>
-          </Reveal>
+            </Reveal>
+          </li>
         )}
       </ol>
 

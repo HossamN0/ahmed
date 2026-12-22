@@ -39,6 +39,7 @@ export type Category = {
   topics: Topic[]
   lessons: Lesson[]
   lessonsLayout: 'three' | 'two'
+  lessonsMore?: string // لينك "عرض الكل"
   path?: LearningPathData
 }
 
@@ -116,7 +117,7 @@ export type SiteBlocks = {
     latest_title: string
     quick_links: { to: string; label: string; icon: string }[]
   }
-  learn: { title: string; tagline: string; subtitle: string; featured_title: string }
+  learn: { title: string; tagline: string; subtitle: string; featured_title: string; featured_more?: string }
   fun: { title: string; tagline: string; subtitle: string; featured_title: string; see_all: string }
   subscribe: {
     plans: { title: string; subtitle: string }

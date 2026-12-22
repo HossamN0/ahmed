@@ -33,7 +33,7 @@ export default function ChallengeBanner({ c, compact }: { c: Challenge; compact?
           <span className="shrink-0 text-sm font-extrabold text-gold-200 sm:text-base" dir="ltr">
             ★ {ar(c.stars)} / {ar(c.goal)}
           </span>
-          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={c.stars} aria-valuemin={0} aria-valuemax={c.goal}>
+          <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/15" role="progressbar" aria-label="تقدّم تحدي اليوم" aria-valuenow={c.stars} aria-valuemin={0} aria-valuemax={c.goal}>
             <motion.div className="h-full rounded-full bg-gradient-to-l from-gold-200 to-gold-500" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay: 0.6, duration: 1 }} />
           </div>
         </div>

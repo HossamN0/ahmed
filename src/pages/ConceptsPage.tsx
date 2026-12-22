@@ -98,9 +98,10 @@ function ConceptCard({ c, index }: { c: Concept; index: number }) {
       transition={{ type: 'spring', stiffness: 110, damping: 14, delay: (index % 4) * 0.08 }}
     >
       <Tilt3D className="h-full">
-        <button
+        {/* الكارت كله بيتكلم بالماوس، وزرار السماعة هو اللي للكيبورد وقارئ الشاشة */}
+        <div
           onClick={() => speak(c.say, 'ar-SA')}
-          className="glass-gold block w-full overflow-hidden rounded-3xl text-right transition-shadow hover:shadow-[0_0_30px_rgb(255_201_40/.45)]"
+          className="glass-gold block w-full cursor-pointer overflow-hidden rounded-3xl text-right transition-shadow hover:shadow-[0_0_30px_rgb(255_201_40/.45)]"
         >
           <Art image={c.image} art={c.art} alt={c.title} ratio="aspect-[16/10]" index={index} />
           <div className="flex items-center gap-2 bg-night-900/80 p-2 sm:p-3">
@@ -110,7 +111,7 @@ function ConceptCard({ c, index }: { c: Concept; index: number }) {
               <p className="truncate text-sm text-lilac">{c.caption}</p>
             </div>
           </div>
-        </button>
+        </div>
       </Tilt3D>
     </motion.div>
   )

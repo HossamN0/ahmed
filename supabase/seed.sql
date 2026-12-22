@@ -861,3 +861,24 @@ insert into public.site_blocks (key, value) values
 -- ───────────── صفحة البحث ─────────────
 insert into public.site_blocks (key, value) values
   ('search', '{"title":"البحث","subtitle":"دوّر على أي درس أو قصة أو لعبة","placeholder":"ابحث عن فيديو، قصة، أو لعبة...","button":"ابحث","hint":"اكتب حرفين على الأقل","empty":"مالقيناش حاجة بالاسم ده، جرّب كلمة تانية","results":"{n} نتيجة","kinds":{"topic":"أقسام","story":"قصص ودروس","activity":"دروس تفاعلية","item":"حروف وأرقام","word":"كلمات","song":"أناشيد","cartoon":"كرتون","game":"ألعاب"},"suggestions":["الحروف","قصة","الجمع","الفضاء","Apple","أنشودة"]}'::jsonb);
+
+-- ───────────── مراجعة شاملة: لينكات الدروس المختارة و"عرض الكل" ─────────────
+update public.lessons l set link = v.link from (values
+  ('english-letter-a', '/learn/english/abc/a'),
+  ('english-colors', '/learn/english/colors-shapes'),
+  ('english-animals', '/learn/english/animals'),
+  ('math-count-1-10', '/learn/math/numbers'),
+  ('math-add-apples', '/learn/math/add-subtract'),
+  ('math-know-shapes', '/learn/math/shapes'),
+  ('science-plant-growth', '/learn/science/animals-plants/plant-growth'),
+  ('science-moon-trip', '/learn/science/space/moon-trip'),
+  ('science-water-cycle', '/learn/science/water-air/water-cycle'),
+  ('science-five-senses', '/learn/science/human-body/senses')
+) as v(id, link) where l.id = v.id;
+update public.categories set lessons_more = '/activities?cat=' || slug where slug in ('arabic', 'math');
+update public.site_blocks set value = value || '{"featured_more":"/activities"}'::jsonb where key = 'learn';
+update public.content_items c set link = v.link from (values
+  ('حكاية الأرقام الممتعة', '/learn/math/numbers'),
+  ('رحلة إلى الفضاء', '/learn/science/space/moon-trip'),
+  ('حروف وألوان', '/learn/arabic/letters')
+) as v(title, link) where c.section = 'home_latest' and c.title = v.title;

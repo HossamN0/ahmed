@@ -45,14 +45,14 @@ isOneToOne: false
                   ]
                 },"categories": {
                   Row: {
-                    "decor": (string)[],"headline": string | null,"lessons_layout": string,"orb_image": string,"path": Json | null,"short_title": string,"slug": string,"sort": number,"subtitle": string,"tagline_en": string | null,"title": string,"topic_shape": string
+                    "decor": (string)[],"headline": string | null,"lessons_layout": string,"lessons_more": string | null,"orb_image": string,"path": Json | null,"short_title": string,"slug": string,"sort": number,"subtitle": string,"tagline_en": string | null,"title": string,"topic_shape": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"orb_image": string,"path"?: Json | null,"short_title": string,"slug": string,"sort"?: number,"subtitle": string,"tagline_en"?: string | null,"title": string,"topic_shape"?: string
+                    "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"lessons_more"?: string | null,"orb_image": string,"path"?: Json | null,"short_title": string,"slug": string,"sort"?: number,"subtitle": string,"tagline_en"?: string | null,"title": string,"topic_shape"?: string
                   }
                   Update: {
-                    "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"orb_image"?: string,"path"?: Json | null,"short_title"?: string,"slug"?: string,"sort"?: number,"subtitle"?: string,"tagline_en"?: string | null,"title"?: string,"topic_shape"?: string
+                    "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"lessons_more"?: string | null,"orb_image"?: string,"path"?: Json | null,"short_title"?: string,"slug"?: string,"sort"?: number,"subtitle"?: string,"tagline_en"?: string | null,"title"?: string,"topic_shape"?: string
                   }
                   Relationships: [
                     

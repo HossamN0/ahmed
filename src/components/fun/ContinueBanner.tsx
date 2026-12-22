@@ -24,7 +24,7 @@ export default function ContinueBanner({ entry }: { entry: WatchEntry }) {
         <p className="line-clamp-2 text-sm leading-snug font-bold text-gold-100 sm:text-lg">
           {entry.title} - الحلقة{"\u00a0"}{ar(entry.episode)}
         </p>
-        <div className="mx-auto mt-2 h-2 max-w-xs overflow-hidden rounded-full bg-white/15" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+        <div className="mx-auto mt-2 h-2 max-w-xs overflow-hidden rounded-full bg-white/15" role="progressbar" aria-label="وصلت لفين" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
           <motion.div className="h-full rounded-full bg-gradient-to-l from-gold-200 to-gold-500" initial={{ width: 0 }} animate={{ width: `${pct}%` }} transition={{ delay: 0.8, duration: 1 }} />
         </div>
       </div>

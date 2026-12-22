@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
@@ -35,7 +35,9 @@ function ActivitiesView({ block, list }: { block: SiteBlocks['activities']; list
   const { subscribed } = useSubscription()
   const progress = useAllProgress()
   const [query, setQuery] = useState('')
-  const [cat, setCat] = useState<string | null>(null)
+  const [params, setParams] = useSearchParams()
+  const cat = params.get('cat')
+  const setCat = (c: string | null) => setParams(c ? { cat: c } : {}, { replace: true })
   const q = norm(useDeferredValue(query).trim())
 
   const starsOf = (a: ActivityEntry) => progress[activityKey(a.category, a.topic, a.slug)]?.game ?? 0

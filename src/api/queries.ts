@@ -134,6 +134,7 @@ async function fetchCategory(slug: string): Promise<Category | null> {
     decor: c.decor,
     topicShape: c.topic_shape as Category['topicShape'],
     lessonsLayout: c.lessons_layout as Category['lessonsLayout'],
+    lessonsMore: c.lessons_more ?? undefined,
     topics: c.topics.map(toTopic),
     lessons: c.lessons.map((l) => ({
       id: l.id,
