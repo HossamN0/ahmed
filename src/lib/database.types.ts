@@ -598,6 +598,9 @@ isOneToOne: false
             "claim_guest_progress":
 { Args: { "p_guest": string }; Returns: number
                            },
+"delete_my_account":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
 "is_subscriber":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },

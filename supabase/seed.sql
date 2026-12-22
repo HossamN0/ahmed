@@ -853,3 +853,7 @@ insert into public.legal_pages (slug, title, intro, updated_on, sections) values
   {"title":"حقوقك","body":"تقدر تطلب نسخة من بياناتك، أو تعديلها، أو مسح الحساب وكل البيانات المرتبطة بيه في أي وقت."},
   {"title":"تعديل السياسة","body":"لو غيّرنا حاجة في السياسة دي هنحدّث التاريخ اللي فوق، ولو التغيير مهم هنبلّغك على الإيميل."}
 ]'::jsonb);
+
+-- ───────────── صفحة "حسابي" ─────────────
+insert into public.site_blocks (key, value) values
+  ('account', '{"title":"حسابي","subtitle":"بيانات ولي الأمر والاشتراك","guest_title":"لسه مسجّلتش","guest_body":"سجّل حساب عشان تحفظ نجوم طفلك وتدير الاشتراك","profile_title":"بيانات ولي الأمر","subscription_title":"الاشتراك","stars_title":"تقدّم طفلك","password_title":"تغيير كلمة المرور","danger_title":"مسح الحساب","danger_body":"هيتمسح الحساب وكل نجوم طفلك وتقدّمه والاشتراك نهائيًا، ومش هينفع ترجّعهم.","confirm_word":"امسح","status":{"trialing":"تجربة مجانية","active":"مشترك","canceled":"ملغي","expired":"منتهي"},"no_subscription":"مفيش اشتراك دلوقتي","subscribe_cta":"اشترك الآن","logout":"تسجيل الخروج"}'::jsonb);

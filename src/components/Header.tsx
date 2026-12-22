@@ -112,6 +112,11 @@ export default function Header() {
               {l.label}
             </NavLink>
           ))}
+          {account && (
+            <NavLink to="/account" onClick={() => setOpen(false)} className="rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
+              👤 حسابي
+            </NavLink>
+          )}
           {account ? (
             <button onClick={() => { setOpen(false); logout() }} className="mt-1 rounded-full border border-gold-400/60 px-4 py-2 text-lg font-extrabold text-gold-200">
               👋 تسجيل الخروج ({name})
@@ -132,8 +137,10 @@ export default function Header() {
 function AccountPill({ name }: { name?: string }) {
   return (
     <div className="hidden items-center gap-2 rounded-full border border-gold-400/60 bg-night-900/60 py-1 ps-1 pe-2 sm:flex">
-      <span className="btn-gold grid h-8 w-8 place-items-center rounded-full text-lg font-extrabold">{name?.[0] ?? '★'}</span>
-      <span className="max-w-[10ch] truncate font-bold text-gold-100">{name}</span>
+      <Link to="/account" title="حسابي" className="flex items-center gap-2 transition hover:scale-105">
+        <span className="btn-gold grid h-8 w-8 place-items-center rounded-full text-lg font-extrabold">{name?.[0] ?? '★'}</span>
+        <span className="max-w-[10ch] truncate font-bold text-gold-100">{name}</span>
+      </Link>
       <button onClick={() => logout()} title="تسجيل الخروج" aria-label="تسجيل الخروج" className="rounded-full px-1.5 text-lg text-gold-300 transition hover:scale-110 hover:text-gold-200">
         ⏏
       </button>

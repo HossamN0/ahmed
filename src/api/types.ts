@@ -155,6 +155,23 @@ export type SiteBlocks = {
     empty: string
     quick: { to: string; label: string; icon: string }[]
   }
+  account: {
+    title: string
+    subtitle: string
+    guest_title: string
+    guest_body: string
+    profile_title: string
+    subscription_title: string
+    stars_title: string
+    password_title: string
+    danger_title: string
+    danger_body: string
+    confirm_word: string
+    status: Record<'trialing' | 'active' | 'canceled' | 'expired', string>
+    no_subscription: string
+    subscribe_cta: string
+    logout: string
+  }
   legal: { updated_label: string; back: string; contact_title: string; contact_email: string | null }
   auth: Record<'login' | 'register' | 'forgot' | 'reset', { title: string; subtitle: string }> & {
     badges: { icon: string; label: string; color: string }[]

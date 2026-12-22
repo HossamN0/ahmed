@@ -12,7 +12,10 @@ let ready = false
 const listeners = new Set<() => void>()
 const emit = () => listeners.forEach((l) => l())
 
-export function startAuth(qc: QueryClient) {
+let qc: QueryClient | null = null
+
+export function startAuth(client: QueryClient) {
+  qc = client
   if (!supabaseConfigured) return
   supabase.auth.onAuthStateChange((event, session) => {
     const user = session?.user ?? null
@@ -23,13 +26,13 @@ export function startAuth(qc: QueryClient) {
 
     if (user?.is_anonymous) localStorage.setItem(GUEST, user.id)
     // ممنوع نستنى طلبات Supabase جوه الـ callback نفسه، فبنأجلها خطوة
-    else if (user) setTimeout(() => claimGuest(qc, user.id))
+    else if (user) setTimeout(() => claimGuest(client, user.id))
 
     if (event === 'SIGNED_OUT') {
       resetSession()
       setTimeout(() => ensureSession())
     }
-    if (changed) setTimeout(() => qc.invalidateQueries({ predicate: (q) => ['progress', 'subscribed', 'subscription', 'profile'].includes(q.queryKey[0] as string) }))
+    if (changed) setTimeout(() => client.invalidateQueries({ predicate: (q) => ['progress', 'subscribed', 'subscription', 'profile'].includes(q.queryKey[0] as string) }))
   })
 }
 
@@ -99,6 +102,37 @@ export const sendReset = (email: string) => supabase.auth.resetPasswordForEmail(
 export const updatePassword = (password: string) => supabase.auth.updateUser({ password }).then((r) => r.error)
 
 export const logout = () => supabase.auth.signOut()
+
+// ---------- صفحة حسابي ----------
+// الاسم والرقم بس (الباقي مقفول من قاعدة البيانات)
+export async function updateProfile(userId: string, p: { parentName: string; phone: string }) {
+  const { error } = await supabase.from('profiles').update({ parent_name: p.parentName.trim(), phone: p.phone || null }).eq('id', userId)
+  if (!error) qc?.invalidateQueries({ queryKey: ['profile'] })
+  return error
+}
+
+// اللي داخل بإيميل وكلمة مرور (مش جوجل/أبل بس)
+export const hasPassword = (u: { app_metadata?: { providers?: string[]; provider?: string } }) =>
+  (u.app_metadata?.providers ?? [u.app_metadata?.provider]).includes('email')
+
+// بنتأكد من كلمة المرور الحالية قبل أي تغيير حسّاس
+export async function verifyPassword(email: string, password: string) {
+  const { error } = await supabase.auth.signInWithPassword({ email, password })
+  return error
+}
+
+export async function changePassword(email: string, current: string, next: string) {
+  const bad = await verifyPassword(email, current)
+  if (bad) return bad
+  return updatePassword(next)
+}
+
+export async function deleteAccount() {
+  const { error } = await supabase.rpc('delete_my_account')
+  if (error) return new Error(error.message)
+  await supabase.auth.signOut({ scope: 'local' })
+  return null
+}
 
 export type Provider = 'google' | 'apple'
 
