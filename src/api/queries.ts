@@ -4,6 +4,7 @@ import { buildLesson } from '../lib/lessonLogic'
 import { mediaUrl, supabase } from '../lib/supabase'
 import type { Database } from '../lib/database.types'
 import type {
+  SearchHit,
   ActivityEntry,
   LegalPage,
   Category,
@@ -475,3 +476,19 @@ async function fetchLegal(slug: LegalPage['slug']): Promise<LegalPage | null> {
   return p && { slug, title: p.title, intro: p.intro, updatedOn: p.updated_on, sections: p.sections as LegalPage['sections'] }
 }
 export const useLegal = (slug: LegalPage['slug']) => useQuery({ queryKey: ['legal', slug], queryFn: () => fetchLegal(slug) })
+
+// البحث في كل المحتوى (بيتحسب في Supabase)
+async function fetchSearch(q: string): Promise<SearchHit[]> {
+  const rows = must(await supabase.rpc('search_content', { q }))
+  return rows.map((r) => ({
+    kind: r.kind as SearchHit['kind'],
+    title: r.title,
+    subtitle: r.subtitle ?? '',
+    image: mediaUrl(r.image),
+    emoji: r.emoji ?? undefined,
+    link: r.link,
+    free: r.free,
+  }))
+}
+export const useSearch = (q: string) =>
+  useQuery({ queryKey: ['search', q], queryFn: () => fetchSearch(q), enabled: q.trim().length >= 2, staleTime: 60_000, placeholderData: (prev) => prev })

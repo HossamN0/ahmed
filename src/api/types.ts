@@ -172,6 +172,17 @@ export type SiteBlocks = {
     subscribe_cta: string
     logout: string
   }
+  search: {
+    title: string
+    subtitle: string
+    placeholder: string
+    button: string
+    hint: string
+    empty: string
+    results: string
+    kinds: Record<SearchHit['kind'], string>
+    suggestions: string[]
+  }
   legal: { updated_label: string; back: string; contact_title: string; contact_email: string | null }
   auth: Record<'login' | 'register' | 'forgot' | 'reset', { title: string; subtitle: string }> & {
     badges: { icon: string; label: string; color: string }[]
@@ -295,3 +306,12 @@ export type VocabTopic = {
 // كل الدروس التفاعلية (صفحة الأنشطة)
 export type ActivityEntry = TopicActivity & { category: string; categoryTitle: string; topic: string; topicTitle: string }
 export type LegalPage = { slug: 'terms' | 'privacy'; title: string; intro: string; updatedOn: string; sections: { title: string; body: string }[] }
+export type SearchHit = {
+  kind: 'topic' | 'story' | 'activity' | 'item' | 'word' | 'song' | 'cartoon' | 'game'
+  title: string
+  subtitle: string
+  image?: string
+  emoji?: string
+  link: string
+  free: boolean | null
+}

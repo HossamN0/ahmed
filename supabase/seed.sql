@@ -857,3 +857,7 @@ insert into public.legal_pages (slug, title, intro, updated_on, sections) values
 -- ───────────── صفحة "حسابي" ─────────────
 insert into public.site_blocks (key, value) values
   ('account', '{"title":"حسابي","subtitle":"بيانات ولي الأمر والاشتراك","guest_title":"لسه مسجّلتش","guest_body":"سجّل حساب عشان تحفظ نجوم طفلك وتدير الاشتراك","profile_title":"بيانات ولي الأمر","subscription_title":"الاشتراك","stars_title":"تقدّم طفلك","password_title":"تغيير كلمة المرور","danger_title":"مسح الحساب","danger_body":"هيتمسح الحساب وكل نجوم طفلك وتقدّمه والاشتراك نهائيًا، ومش هينفع ترجّعهم.","confirm_word":"امسح","status":{"trialing":"تجربة مجانية","active":"مشترك","canceled":"ملغي","expired":"منتهي"},"no_subscription":"مفيش اشتراك دلوقتي","subscribe_cta":"اشترك الآن","logout":"تسجيل الخروج"}'::jsonb);
+
+-- ───────────── صفحة البحث ─────────────
+insert into public.site_blocks (key, value) values
+  ('search', '{"title":"البحث","subtitle":"دوّر على أي درس أو قصة أو لعبة","placeholder":"ابحث عن فيديو، قصة، أو لعبة...","button":"ابحث","hint":"اكتب حرفين على الأقل","empty":"مالقيناش حاجة بالاسم ده، جرّب كلمة تانية","results":"{n} نتيجة","kinds":{"topic":"أقسام","story":"قصص ودروس","activity":"دروس تفاعلية","item":"حروف وأرقام","word":"كلمات","song":"أناشيد","cartoon":"كرتون","game":"ألعاب"},"suggestions":["الحروف","قصة","الجمع","الفضاء","Apple","أنشودة"]}'::jsonb);

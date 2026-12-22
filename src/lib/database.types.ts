@@ -595,7 +595,10 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "claim_guest_progress":
+            "ar_norm":
+{ Args: { "t": string }; Returns: string
+                           },
+"claim_guest_progress":
 { Args: { "p_guest": string }; Returns: number
                            },
 "delete_my_account":
@@ -615,6 +618,11 @@ isOneToOne: false
                            },
 "save_progress":
 { Args: { "p_activity": string,"p_lesson_key": string,"p_stars": number }; Returns: undefined
+                           },
+"search_content":
+{ Args: { "q": string }; Returns: {
+              "emoji": string,"free": boolean,"image": string,"kind": string,"link": string,"subtitle": string,"title": string
+            }[]
                            },
 "set_cancel_at_period_end":
 { Args: { "p_cancel": boolean }; Returns: undefined
