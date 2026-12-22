@@ -439,9 +439,9 @@ isOneToOne: true
                   ]
                 },"subscriptions": {
                   Row: {
-                    "cancel_at_period_end": boolean,"created_at": string,"current_period_end": string,"plan": string | null,"status": string,"user_id": string
+                    "cancel_at_period_end": boolean,"created_at": string,"current_period_end": string,"plan": string | null,"status": string,"user_id": string,"sub_state": string | null
                   }
-                  ComputedFields: never
+                  ComputedFields: "sub_state"
                   Insert: {
                     "cancel_at_period_end"?: boolean,"created_at"?: string,"current_period_end": string,"plan"?: string | null,"status": string,"user_id": string
                   }
@@ -623,13 +623,50 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_media_usage":
+            "admin_delete_parent":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
+"admin_guard":
+{ Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"admin_log_action":
+{ Args: { "p_action": string,"p_key": string,"p_table": string }; Returns: undefined
+                           },
+"admin_media_usage":
 { Args: { "p_path": string }; Returns: {
               "row_key": string,"table_name": string
             }[]
                            },
+"admin_parent":
+{ Args: { "p_id": string }; Returns: Json
+                           },
+"admin_parents":
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_q"?: string,"p_status"?: string }; Returns: Json
+                           },
+"admin_recent_log":
+{ Args: { "p_limit"?: number }; Returns: {
+              "action": string,
+"admin_email": string | null,
+"admin_id": string | null,
+"at": string,
+"id": number,
+"row_key": string | null,
+"table_name": string
+            }[]
+                          SetofOptions: {
+        from: "*"
+        to: "admin_log"
+        isOneToOne: false
+        isSetofReturn: true
+      } },
+"admin_set_subscription":
+{ Args: { "p_end": string,"p_id": string,"p_plan": string,"p_status": string }; Returns: undefined
+                           },
 "admin_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_update_parent":
+{ Args: { "p_id": string,"p_name": string,"p_phone": string }; Returns: undefined
                            },
 "ar_norm":
 { Args: { "t": string }; Returns: string
@@ -668,6 +705,9 @@ isOneToOne: false
                            },
 "start_trial":
 { Args: { "p_plan": string }; Returns: string
+                           },
+"sub_state":
+{ Args: { "s": Omit<Database["public"]['Tables']["subscriptions"]['Row'], Database["public"]['Tables']["subscriptions"]['ComputedFields']> }; Returns: string
                            },
 "today_challenge":
 { Args: Record<PropertyKey, never>; Returns: {
