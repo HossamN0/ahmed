@@ -623,7 +623,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_stats":
+            "admin_media_usage":
+{ Args: { "p_path": string }; Returns: {
+              "row_key": string,"table_name": string
+            }[]
+                           },
+"admin_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "ar_norm":

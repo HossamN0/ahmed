@@ -159,3 +159,4 @@ npx supabase gen types typescript --local > src/lib/database.types.ts
 - الأدمن بيتحدد من جدول `admins`، والدالة `is_admin()`. أرقام اللوحة الرئيسية من `admin_stats()` (للأدمن بس).
 - إضافة أدمن: `insert into public.admins (user_id) select id from auth.users where email = '...';`
 - الأدمن يقدر يعدّل كل جداول المحتوى (سياسات `admin write/update/delete` بـ `is_admin()`)، وكل تعديل بيتسجّل في `admin_log`.
+- الأدمن يقدر يرفع ويمسح الملفات في باكت `media` و`songs`، والدالة `admin_media_usage(path)` بتقول الملف مستخدم فين قبل المسح.
