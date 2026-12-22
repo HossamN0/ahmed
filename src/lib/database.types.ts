@@ -659,6 +659,9 @@ isOneToOne: false
         isOneToOne: false
         isSetofReturn: true
       } },
+"admin_set_admin":
+{ Args: { "p_id": string,"p_on": boolean }; Returns: undefined
+                           },
 "admin_set_subscription":
 { Args: { "p_end": string,"p_id": string,"p_plan": string,"p_status": string }; Returns: undefined
                            },

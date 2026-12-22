@@ -161,3 +161,4 @@ npx supabase gen types typescript --local > src/lib/database.types.ts
 - الأدمن يقدر يعدّل كل جداول المحتوى (سياسات `admin write/update/delete` بـ `is_admin()`)، وكل تعديل بيتسجّل في `admin_log`.
 - الأدمن يقدر يرفع ويمسح الملفات في باكت `media` و`songs`، والدالة `admin_media_usage(path)` بتقول الملف مستخدم فين قبل المسح.
 - أولياء الأمور والاشتراكات من اللوحة عن طريق دوال `admin_parents` و`admin_parent` و`admin_update_parent` و`admin_set_subscription` و`admin_delete_parent` (للأدمن بس، وكل تعديل بيتسجّل في `admin_log`).
+- القايمة اللي فوق والشريط اللي تحت بقوا من `site_blocks` (المفتاح `nav`)، والأدمن يقدر يضيف أدمن تاني من صفحة ولي الأمر (`admin_set_admin`).

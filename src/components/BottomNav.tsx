@@ -1,14 +1,9 @@
 import { NavLink } from 'react-router-dom'
 import { motion } from 'motion/react'
-
-const items = [
-  { to: '/', label: 'الرئيسية', icon: '🏠' },
-  { to: '/learn', label: 'Learn', icon: '🎓' },
-  { to: '/fun', label: 'Fun', icon: '🤩' },
-  { to: '/stars', label: 'نجومي', icon: '⭐' },
-]
+import { useSiteBlock } from '../api/queries'
 
 export default function BottomNav() {
+  const items = useSiteBlock('nav').data?.bottom ?? []
   return (
     <motion.nav
       initial={{ y: 120 }}
@@ -16,7 +11,7 @@ export default function BottomNav() {
       transition={{ type: 'spring', stiffness: 90, damping: 14, delay: 0.3 }}
       className="fixed inset-x-0 bottom-3 z-30 mx-auto w-[min(100%-1.5rem,40rem)]"
     >
-      <div className="glass-gold grid grid-cols-4 gap-1 rounded-[2rem] bg-night-900/80 p-1.5">
+      <div className="glass-gold grid min-h-16 gap-1 rounded-[2rem] bg-night-900/80 p-1.5" style={{ gridTemplateColumns: `repeat(${Math.max(items.length, 1)}, minmax(0, 1fr))` }}>
         {items.map((it) => (
           <NavLink
             key={it.to}

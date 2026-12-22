@@ -3,14 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import Logo from './Logo'
 import { logout, useAccount } from '../lib/auth'
-
-const links = [
-  { to: '/', label: 'الرئيسية' },
-  { to: '/videos', label: 'الفيديوهات' },
-  { to: '/stories', label: 'القصص' },
-  { to: '/games', label: 'الألعاب' },
-  { to: '/activities', label: 'الأنشطة' },
-]
+import { useSiteBlock } from '../api/queries'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -18,6 +11,8 @@ export default function Header() {
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 40))
   const { account, name } = useAccount()
+  const nav = useSiteBlock('nav').data
+  const links = nav?.header ?? []
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const isHome = pathname === '/'
@@ -67,7 +62,7 @@ export default function Header() {
             <AccountPill name={name} />
           ) : (
             <Link to="/register" className="btn-gold hidden rounded-full px-5 py-1.5 text-lg font-extrabold transition hover:scale-105 hover:shadow-[0_0_30px_rgb(255_201_40/.8)] active:scale-95 sm:block">
-              ★ سجّل الآن
+              {nav?.register}
             </Link>
           )}
           <button
@@ -88,7 +83,7 @@ export default function Header() {
             whileTap={{ scale: 0.9 }}
             className="flex items-center gap-3 text-xl font-bold text-gold-200"
           >
-            رجوع
+            {nav?.back}
             <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-gold-400/70 text-gold-300">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M5 12h14M13 6l6 6-6 6" />
@@ -114,16 +109,16 @@ export default function Header() {
           ))}
           {account && (
             <NavLink to="/account" onClick={() => setOpen(false)} className="rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
-              👤 حسابي
+              {nav?.account}
             </NavLink>
           )}
           {account ? (
             <button onClick={() => { setOpen(false); logout() }} className="mt-1 rounded-full border border-gold-400/60 px-4 py-2 text-lg font-extrabold text-gold-200">
-              👋 تسجيل الخروج ({name})
+              {nav?.logout} ({name})
             </button>
           ) : (
             <Link to="/register" onClick={() => setOpen(false)} className="btn-gold mt-1 rounded-full px-4 py-2 text-center text-lg font-extrabold">
-              ★ سجّل الآن
+              {nav?.register}
             </Link>
           )}
         </motion.div>

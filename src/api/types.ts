@@ -108,7 +108,10 @@ export type StoryTopic = {
   stories: Story[]
 }
 
+export type NavLinkItem = { to: string; label: string; icon?: string }
+
 export type SiteBlocks = {
+  nav: { header: NavLinkItem[]; bottom: NavLinkItem[]; register: string; back: string; account: string; logout: string }
   home: {
     title: string
     tagline: string
