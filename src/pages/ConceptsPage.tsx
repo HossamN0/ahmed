@@ -12,6 +12,7 @@ import { canWatch, useSubscription } from '../lib/access'
 import { activityKey, useAllProgress } from '../lib/progress'
 import { pop, speak } from '../lib/sound'
 import { ar } from '../lib/storyFormat'
+import Art from '../components/Art'
 
 // صفحة قسم شرح (الأشكال، الجمع والطرح…): كروت بصوت + دروس تفاعلية + مسار التعلّم
 export default function ConceptsPage() {
@@ -100,7 +101,7 @@ function ConceptCard({ c, index }: { c: Concept; index: number }) {
           onClick={() => speak(c.say, 'ar-SA')}
           className="glass-gold block w-full overflow-hidden rounded-3xl text-right transition-shadow hover:shadow-[0_0_30px_rgb(255_201_40/.45)]"
         >
-          <img src={c.image} alt={c.title} loading="lazy" decoding="async" className="aspect-[16/10] w-full object-cover" />
+          <Art image={c.image} art={c.art} alt={c.title} ratio="aspect-[16/10]" index={index} />
           <div className="flex items-center gap-2 bg-night-900/80 p-2 sm:p-3">
             <SpeakButton c={c} />
             <div className="min-w-0 flex-1 text-center">
@@ -130,7 +131,7 @@ function ConceptPanel({ c, index }: { c: Concept; index: number }) {
             <h3 className="text-2xl font-extrabold text-night-900 sm:text-3xl">{c.title}</h3>
             <SpeakButton c={c} dark />
           </div>
-          <img src={c.image} alt={c.title} loading="lazy" decoding="async" className="aspect-[2/1] w-full object-cover" />
+          <Art image={c.image} art={c.art} alt={c.title} ratio="aspect-[2/1]" index={index + 1} />
           <p className="bg-night-900/80 px-4 py-3 text-center text-lg font-bold">{c.caption}</p>
         </div>
       </Tilt3D>
@@ -148,7 +149,7 @@ function ActivityCard({ a, to, stars, locked }: { a: TopicActivity; to: string; 
         className="glass-gold group relative flex h-full flex-col overflow-hidden rounded-3xl transition-shadow hover:shadow-[0_0_30px_rgb(255_201_40/.45)]"
       >
         <div className="relative">
-          <img src={a.image} alt="" loading="lazy" decoding="async" className="aspect-[2/1] w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+          <Art image={a.image} art={a.art} ratio="aspect-[2/1]" index={a.id} className="transition-transform duration-500 group-hover:scale-110" />
           <span className="btn-gold absolute bottom-2 left-1/2 grid h-12 w-12 -translate-x-1/2 place-items-center rounded-full text-xl shadow-[0_0_20px_rgb(255_201_40/.7)] transition-transform group-hover:scale-125">
             {locked ? '🔒' : '▶'}
           </span>

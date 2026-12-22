@@ -182,8 +182,8 @@ export type FunEpisode = { number: number; title: string }
 export type FunItemData = { item: FunItem; section: FunSection; episodes: FunEpisode[]; related: FunItem[] }
 
 // ───────── أقسام الشرح (الرياضيات): كروت بصوت + دروس تفاعلية ─────────
-export type Concept = { title: string; caption: string; image: string; say: string; size: 'tile' | 'panel' }
-export type TopicActivity = { id: number; slug: string; title: string; image: string; free: boolean }
+export type Concept = { title: string; caption: string; image?: string; art?: string; say: string; size: 'tile' | 'panel' }
+export type TopicActivity = { id: number; slug: string; title: string; image?: string; art?: string; free: boolean }
 export type ConceptTopic = {
   category: string
   topic: string
@@ -236,7 +236,8 @@ export type VocabTopic = {
   title: string
   subtitle: string
   decor: string[]
-  en: string // العنوان بالإنجليزي تحت العنوان
+  en?: string // العنوان بالإنجليزي تحت العنوان
+  lang: 'ar-SA' | 'en-US' // لغة النطق
   mode: 'sections' | 'chips' | 'dialog'
   counter: string // كلمات / حيوانات / جمل
   search?: string

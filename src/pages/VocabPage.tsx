@@ -14,6 +14,7 @@ import { canListen, closeEnough, hush, listenOnce, pop, speak, speakThen } from 
 import { ar, norm } from '../lib/storyFormat'
 
 const WORD_COLORS = ['#ffd23a', '#4cc3ff', '#ff6fb5', '#5be37a', '#ff9b3d', '#c48bff']
+const isAr = (lang: string) => lang.startsWith('ar')
 const BUBBLE_COLORS = ['#2563eb', '#db2777', '#16a34a', '#7c3aed', '#ea580c', '#0891b2'] // غامقة علشان الفقاعة بيضا
 
 // صفحة كلمات إنجليزي: كروت (بأقسام أو فلاتر) أو حوار بفقاعات
@@ -31,13 +32,13 @@ function VocabView({ data }: { data: VocabTopic }) {
   return (
     <>
       <PageHero title={data.title} decor={data.decor} subtitle={data.subtitle}>
-        <motion.p
+        {data.en && <motion.p
           {...fadeUp(0.6)}
           dir="ltr"
           className="mt-2 bg-gradient-to-r from-sky-400 via-pink-400 to-gold-300 bg-clip-text text-3xl font-extrabold text-transparent sm:text-5xl"
         >
           {data.en}
-        </motion.p>
+        </motion.p>}
       </PageHero>
 
       {data.mode === 'dialog' ? <Dialog data={data} base={base} /> : <Words data={data} base={base} />}
@@ -56,7 +57,7 @@ function Words({ data, base }: { data: VocabTopic; base: string }) {
     return data.words.filter((w) => (!group || w.group === group) && (!q || norm(`${w.word.toLowerCase()} ${w.meaning}`).includes(q)))
   }, [data, query, group])
 
-  const card = (w: VocabWord, i: number) => <WordCard key={w.slug} w={w} i={i} base={base} />
+  const card = (w: VocabWord, i: number) => <WordCard key={w.slug} w={w} i={i} base={base} lang={data.lang} />
 
   if (data.mode === 'sections')
     return (
@@ -113,12 +114,12 @@ function Words({ data, base }: { data: VocabTopic; base: string }) {
   )
 }
 
-function WordCard({ w, i, base }: { w: VocabWord; i: number; base: string }) {
+function WordCard({ w, i, base, lang }: { w: VocabWord; i: number; base: string; lang: VocabTopic['lang'] }) {
   const { done, complete } = useLessonProgress(`${base}/${w.slug}`)
   const [bounce, setBounce] = useState(0)
   const play = () => {
     pop(1.2)
-    speak(w.say, 'en-US')
+    speak(w.say, lang)
     setBounce((b) => b + 1)
     complete('listen')
   }
@@ -140,10 +141,10 @@ function WordCard({ w, i, base }: { w: VocabWord; i: number; base: string }) {
               <div className="grid aspect-[16/10] w-full place-items-center bg-[radial-gradient(circle,#3a4aa8,#0b1242)] text-6xl sm:text-7xl">{w.emoji}</div>
             )}
           </motion.div>
-          <p dir="ltr" className="text-3d mt-1 text-3xl font-extrabold sm:text-4xl" style={{ color: w.color ?? WORD_COLORS[i % WORD_COLORS.length] }}>
+          <p dir={isAr(lang) ? 'rtl' : 'ltr'} className="text-3d mt-1 text-3xl font-extrabold sm:text-4xl" style={{ color: w.color ?? WORD_COLORS[i % WORD_COLORS.length] }}>
             {w.word}
           </p>
-          <p className="text-lg font-bold">{w.meaning}</p>
+          <p className="pr-2 pl-11 text-base leading-snug font-bold sm:pl-12 sm:text-lg">{w.meaning}</p>
           <span className="btn-gold absolute bottom-2 left-2 grid h-9 w-9 place-items-center rounded-full text-base shadow-[0_0_12px_rgb(255_201_40/.6)] sm:h-10 sm:w-10">🔊</span>
           {done.listen ? <span className="absolute top-2 right-2 rounded-full bg-green-500 px-2 text-xs font-bold">✓</span> : null}
         </button>
@@ -197,7 +198,7 @@ function Dialog({ data, base }: { data: VocabTopic; base: string }) {
     const kidTurn = (m === 'role' && l.speaker === 'b') || m === 'repeat'
     if (m === 'role' && l.speaker === 'b') return setWaiting(true)
     const after = () => (kidTurn ? setWaiting(true) : run(m, i + 1))
-    if (!speakThen(l.word, 'en-US', () => setTimeout(after, 350))) setTimeout(after, 1500)
+    if (!speakThen(l.word, data.lang, () => setTimeout(after, 350))) setTimeout(after, 1500)
   }
   const start = (m: Exclude<Mode, null>) => {
     stop()
@@ -217,6 +218,7 @@ function Dialog({ data, base }: { data: VocabTopic; base: string }) {
             person={l.speaker === 'b' ? people.b : people.a}
             right={l.speaker === 'b'}
             base={base}
+            lang={data.lang}
             active={at === i}
             waiting={waiting && at === i}
             heard={!!(progress[`${base}/${l.slug}`]?.listen || progress[`${base}/${l.slug}`]?.say)}
@@ -252,7 +254,7 @@ function Dialog({ data, base }: { data: VocabTopic; base: string }) {
           </motion.button>
         ))}
       </div>
-      {mode === 'role' && <p className="mt-3 text-center text-lilac">إنت {people.b.name}! لما ييجي دورك قول جملتك بالإنجليزي.</p>}
+      {mode === 'role' && <p className="mt-3 text-center text-lilac">إنت {people.b.name}! لما ييجي دورك قول جملتك{isAr(data.lang) ? '' : ' بالإنجليزي'}.</p>}
       <Celebrate show={party} title="برافو!" sub="خلّصت الحوار كله ✨" stars={3} />
     </section>
   )
@@ -264,6 +266,7 @@ function Bubble(props: {
   person: { name: string; image: string }
   right: boolean
   base: string
+  lang: VocabTopic['lang']
   active: boolean
   waiting: boolean
   heard: boolean
@@ -271,25 +274,25 @@ function Bubble(props: {
   onSaid: (text: string | null) => void
   setStop: (f: () => void) => void
 }) {
-  const { line, index, person, right, base, active, waiting, heard, heardText, onSaid, setStop } = props
+  const { line, index, person, right, base, lang, active, waiting, heard, heardText, onSaid, setStop } = props
   const { complete } = useLessonProgress(`${base}/${line.slug}`)
   const [listening, setListening] = useState(false)
   const play = () => {
     pop(1.2)
-    speak(line.word, 'en-US')
+    speak(line.word, lang)
     complete('listen')
   }
   const mic = () => {
     setListening(true)
     setStop(
-      listenOnce('en-US', (text) => {
+      listenOnce(lang, (text) => {
         setListening(false)
         if (text && closeEnough(text, line.word)) {
           pop(1.6)
           complete('say')
           onSaid(text)
         } else if (text) {
-          speak('Try again!', 'en-US')
+          speak(isAr(lang) ? 'حاول تاني' : 'Try again!', lang)
         } else onSaid(null) // مفيش ميكروفون: نكمّل عادي
       }),
     )
@@ -321,7 +324,7 @@ function Bubble(props: {
           active ? 'scale-105 ring-4 ring-gold-300 shadow-[0_0_40px_rgb(255_201_40/.7)]' : ''
         }`}
       >
-        <p dir="ltr" className="text-2xl font-extrabold sm:text-3xl" style={{ color: BUBBLE_COLORS[index % BUBBLE_COLORS.length] }}>
+        <p dir={isAr(lang) ? 'rtl' : 'ltr'} className="text-2xl font-extrabold sm:text-3xl" style={{ color: BUBBLE_COLORS[index % BUBBLE_COLORS.length] }}>
           {line.word}
         </p>
         <div className="mt-1 flex items-center justify-between gap-3">

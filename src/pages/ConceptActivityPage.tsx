@@ -12,6 +12,7 @@ import { canWatch, useSubscription } from '../lib/access'
 import { activityKey, useLessonProgress } from '../lib/progress'
 import { withNext } from '../lib/auth'
 import { pop } from '../lib/sound'
+import Art from '../components/Art'
 
 // درس تفاعلي جوّه قسم شرح (الأسئلة جاية من قاعدة البيانات)
 export default function ConceptActivityPage() {
@@ -77,7 +78,7 @@ function ActivityView({ data }: { data: ConceptTopic }) {
       >
         {locked ? (
           <div className="relative overflow-hidden rounded-3xl">
-            <img src={a.image} alt="" className="aspect-[2/1] w-full object-cover opacity-50" />
+            <Art image={a.image} art={a.art} ratio="aspect-[2/1]" index={a.id} className="opacity-50" />
             <div className="absolute inset-0 grid place-items-center bg-night-950/50 p-4 text-center">
               <div>
                 <p className="text-5xl">🔒</p>

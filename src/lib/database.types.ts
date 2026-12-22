@@ -383,14 +383,14 @@ isOneToOne: false
                   ]
                 },"topic_activities": {
                   Row: {
-                    "free": boolean,"id": number,"image": string,"slug": string,"sort": number,"title": string,"topic_id": number
+                    "art": string | null,"free": boolean,"id": number,"image": string | null,"slug": string,"sort": number,"title": string,"topic_id": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "free"?: boolean,"id"?: never,"image": string,"slug": string,"sort"?: number,"title": string,"topic_id": number
+                    "art"?: string | null,"free"?: boolean,"id"?: never,"image"?: string | null,"slug": string,"sort"?: number,"title": string,"topic_id": number
                   }
                   Update: {
-                    "free"?: boolean,"id"?: never,"image"?: string,"slug"?: string,"sort"?: number,"title"?: string,"topic_id"?: number
+                    "art"?: string | null,"free"?: boolean,"id"?: never,"image"?: string | null,"slug"?: string,"sort"?: number,"title"?: string,"topic_id"?: number
                   }
                   Relationships: [
                     {
@@ -423,14 +423,14 @@ isOneToOne: true
                   ]
                 },"topic_concepts": {
                   Row: {
-                    "caption": string | null,"id": number,"image": string,"say": string,"size": string,"sort": number,"title": string,"topic_id": number
+                    "art": string | null,"caption": string | null,"id": number,"image": string | null,"say": string,"size": string,"sort": number,"title": string,"topic_id": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "caption"?: string | null,"id"?: never,"image": string,"say": string,"size"?: string,"sort"?: number,"title": string,"topic_id": number
+                    "art"?: string | null,"caption"?: string | null,"id"?: never,"image"?: string | null,"say": string,"size"?: string,"sort"?: number,"title": string,"topic_id": number
                   }
                   Update: {
-                    "caption"?: string | null,"id"?: never,"image"?: string,"say"?: string,"size"?: string,"sort"?: number,"title"?: string,"topic_id"?: number
+                    "art"?: string | null,"caption"?: string | null,"id"?: never,"image"?: string | null,"say"?: string,"size"?: string,"sort"?: number,"title"?: string,"topic_id"?: number
                   }
                   Relationships: [
                     {

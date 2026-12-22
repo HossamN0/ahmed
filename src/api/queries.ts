@@ -235,13 +235,13 @@ async function fetchConceptTopic(category: string, topic: string): Promise<Conce
     subtitle: t.page_subtitle ?? '',
     decor: t.decor,
     rewardImage: mediaUrl(t.reward_image ?? 'learn/reward-chest.webp')!,
-    concepts: must(concepts).map((c) => ({ title: c.title, caption: c.caption ?? '', image: mediaUrl(c.image)!, say: c.say, size: c.size as 'tile' | 'panel' })),
-    activities: must(acts).map((a) => ({ id: a.id, slug: a.slug, title: a.title, image: mediaUrl(a.image)!, free: a.free })),
+    concepts: must(concepts).map((c) => ({ title: c.title, caption: c.caption ?? '', image: mediaUrl(c.image), art: c.art ?? undefined, say: c.say, size: c.size as 'tile' | 'panel' })),
+    activities: must(acts).map((a) => ({ id: a.id, slug: a.slug, title: a.title, image: mediaUrl(a.image), art: a.art ?? undefined, free: a.free })),
   }
 }
 
 // صفحة الكلمات: كروت أو حوار
-type VocabJson = Omit<VocabTopic, 'category' | 'topic' | 'title' | 'subtitle' | 'decor' | 'words' | 'people' | 'groups'> & {
+type VocabJson = Omit<VocabTopic, 'category' | 'topic' | 'title' | 'subtitle' | 'decor' | 'words' | 'people' | 'groups' | 'lang'> & {
   groups?: VocabTopic['groups']
   a?: { name: string; image: string | null }
   b?: { name: string; image: string | null }
@@ -258,7 +258,8 @@ async function fetchVocabTopic(category: string, topic: string): Promise<VocabTo
     title: t.page_title ?? t.title,
     subtitle: t.page_subtitle ?? '',
     decor: t.decor,
-    en: v.en,
+    en: v.en ?? undefined,
+    lang: t.lang as VocabTopic['lang'],
     mode: v.mode,
     counter: v.counter,
     search: v.search,
