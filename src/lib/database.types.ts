@@ -815,8 +815,14 @@ isOneToOne: true
         isOneToOne: true
         isSetofReturn: false
       } },
+"admin_delete_child":
+{ Args: { "p_id": string }; Returns: undefined
+                           },
 "admin_delete_parent":
 { Args: { "p_id": string }; Returns: undefined
+                           },
+"admin_family_stats":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "admin_guard":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -833,7 +839,7 @@ isOneToOne: true
 { Args: { "p_id": string }; Returns: Json
                            },
 "admin_parents":
-{ Args: { "p_limit"?: number,"p_offset"?: number,"p_q"?: string,"p_status"?: string }; Returns: Json
+{ Args: { "p_limit"?: number,"p_offset"?: number,"p_q"?: string,"p_status"?: string,"p_type"?: string }; Returns: Json
                            },
 "admin_recent_log":
 { Args: { "p_limit"?: number }; Returns: {
@@ -851,6 +857,9 @@ isOneToOne: true
         isOneToOne: false
         isSetofReturn: true
       } },
+"admin_set_account":
+{ Args: { "p_id": string,"p_limit": number,"p_org"?: string,"p_type": string }; Returns: undefined
+                           },
 "admin_set_admin":
 { Args: { "p_id": string,"p_on": boolean }; Returns: undefined
                            },
@@ -859,6 +868,9 @@ isOneToOne: true
                            },
 "admin_stats":
 { Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"admin_update_child":
+{ Args: { "p_id": string,"p_name": string }; Returns: undefined
                            },
 "admin_update_parent":
 { Args: { "p_id": string,"p_name": string,"p_phone": string }; Returns: undefined

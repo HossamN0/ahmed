@@ -111,7 +111,13 @@ function Body({ w, data }: { w: Worksheet; data: WorksheetData }) {
     case "match":
       return <Match pairs={data.pairs ?? []} />;
     case "sequence":
-      return <Sequence rows={(data.rows ?? []) as (number | null)[][]} />;
+      return (
+        <Sequence
+          rows={((data.rows ?? []) as (string | (number | null)[])[]).map(
+            parseRow,
+          )}
+        />
+      );
     case "first_letter":
       return (
         <FirstLetter
@@ -277,9 +283,11 @@ function MathRows({
           <Box />
           {/* المعادلة من اليمين للشمال زي ما بتتكتب بالعربي، وكل جزء لوحده علشان الترتيب مايتلخبطش */}
           <span className="ms-4 flex items-center gap-2 text-3xl font-bold">
-            {[toAr(r.a), r.op === "+" ? "+" : "−", toAr(r.b), "=", "⬚"].map((x, j) => (
-              <span key={j}>{x}</span>
-            ))}
+            {[toAr(r.a), r.op === "+" ? "+" : "−", toAr(r.b), "=", "⬚"].map(
+              (x, j) => (
+                <span key={j}>{x}</span>
+              ),
+            )}
           </span>
         </div>
       ))}
@@ -321,7 +329,16 @@ function Match({ pairs }: { pairs: { word: string; emoji: string }[] }) {
   );
 }
 
-function Sequence({ rows }: { rows: (number | null)[][] }) {
+// الصف بيتكتب نص "١ ٢ _ ٤" (أو قايمة أرقام في البيانات القديمة) و _ يعني مربع فاضي
+const parseRow = (r: string | (number | null)[]): (string | null)[] =>
+  Array.isArray(r)
+    ? r.map((n) => (n == null ? null : String(n)))
+    : r
+        .split(/[\s,،]+/)
+        .filter(Boolean)
+        .map((t) => (t === "_" ? null : t));
+
+function Sequence({ rows }: { rows: (string | null)[][] }) {
   return (
     <div className="flex h-full flex-col justify-around">
       {rows.slice(0, 6).map((r, i) => (
