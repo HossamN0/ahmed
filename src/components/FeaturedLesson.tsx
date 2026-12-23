@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import type { ListItem, TopicList } from '../api/types'
 import { COIN_COLORS } from './fx/Coin3D'
 import Tilt3D from './fx/Tilt3D'

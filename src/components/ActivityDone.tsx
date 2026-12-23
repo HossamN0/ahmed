@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 
 // الأزرار اللي بتظهر بعد ما النشاط يخلص
 export default function ActivityDone({ base, onAgain }: { base: string; onAgain: () => void }) {

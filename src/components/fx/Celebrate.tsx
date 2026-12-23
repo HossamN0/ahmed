@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 
 const COLORS = ['#ffd23a', '#ff6fb5', '#4cc3ff', '#5be37a', '#c48bff', '#ff9b3d', '#ffffff']
 

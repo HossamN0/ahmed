@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { Story } from '../api/types'
 import StoryCard from './StoryCard'
 import { ar } from '../lib/storyFormat'

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { Plan } from '../../api/types'
 import { useAccount } from '../../lib/auth'
 import { formatDate, useMySubscription, useSetCancel } from '../../lib/access'

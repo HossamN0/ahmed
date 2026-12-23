@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import type { SongPlayer } from '../../lib/useSongPlayer'
 import { clock } from '../../lib/storyFormat'
 import { Bars } from './FunCard'

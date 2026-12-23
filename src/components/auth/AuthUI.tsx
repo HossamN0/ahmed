@@ -1,7 +1,7 @@
 // قطع صفحات الحساب: الإطار، الخانة بأيقونتها الملوّنة، الزرار الذهبي، جوجل/أبل، والشارات اللي تحت
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import PageHero from '../PageHero'
 import { fadeUp } from '../fx/fadeUp'
 import { oauth, useProviders, type Provider } from '../../lib/auth'

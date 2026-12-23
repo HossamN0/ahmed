@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import EmojiGroup from '../components/EmojiGroup'
 import LessonStage from '../components/LessonStage'
 import PageHero from '../components/PageHero'

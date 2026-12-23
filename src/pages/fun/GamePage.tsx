@@ -1,6 +1,6 @@
 import { lazy, Suspense, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import HeroTitle from '../../components/fx/HeroTitle'
 import Celebrate from '../../components/fx/Celebrate'
 import { MetaPill } from '../../components/StoryCard'

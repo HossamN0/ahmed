@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 
 // عنوان كبير مجسّم بيدخل وهو بيتقلب 3D
 export default function HeroTitle({ text, className = '' }: { text: string; className?: string }) {

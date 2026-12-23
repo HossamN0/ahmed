@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 
 // إيموجي متكرر بعدد معيّن (للعدّ)، بيترتب بشكل مريح
 export default function EmojiGroup({ emoji, count, size = 'text-5xl', animate = true }: { emoji: string; count: number; size?: string; animate?: boolean }) {

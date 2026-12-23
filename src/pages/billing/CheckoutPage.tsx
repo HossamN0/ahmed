@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import PageHero from '../../components/PageHero'
 import Celebrate from '../../components/fx/Celebrate'
 import { fadeUp } from '../../components/fx/fadeUp'

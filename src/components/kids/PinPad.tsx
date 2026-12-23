@@ -1,6 +1,6 @@
 // لوحة الرقم السري (٤ أرقام) + "نسيت الرقم السري؟" بكلمة مرور الحساب
 import { useState } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { SiteBlocks } from '../../api/types'
 import { checkPin, resetPinWithPassword, type PinResult } from '../../lib/settings'
 import { useAccount, verifyPassword } from '../../lib/auth'

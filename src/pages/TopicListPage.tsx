@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import FeaturedLesson from '../components/FeaturedLesson'
 import PageHero from '../components/PageHero'
 import Coin3D, { COIN_COLORS } from '../components/fx/Coin3D'

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import ComingSoon from '../pages/ComingSoon'
 
 // فانوس بيتمرجح لحد ما البيانات توصل

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { MazeConfig } from '../../lib/games'
 import { pop } from '../../lib/sound'
 import { ar } from '../../lib/storyFormat'

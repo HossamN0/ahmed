@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { Story } from '../api/types'
 import { agesLabel, minutesLabel } from '../lib/storyFormat'
 import Tilt3D from './fx/Tilt3D'

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import ContentCard from '../components/ContentCard'
 import Orb3D from '../components/fx/Orb3D'
 import HeroTitle from '../components/fx/HeroTitle'

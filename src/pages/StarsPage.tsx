@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { animate, motion, useMotionValue, useTransform } from 'motion/react'
+import { animate, m as motion, useMotionValue, useTransform } from 'motion/react'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
 import Marked from '../components/Marked'

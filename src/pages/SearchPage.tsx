@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import Art from '../components/Art'
 import Tilt3D from '../components/fx/Tilt3D'

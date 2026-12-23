@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import StoryCard from '../components/StoryCard'
 import Journey from '../components/Journey'

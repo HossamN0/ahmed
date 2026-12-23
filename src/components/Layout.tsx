@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
-import { MotionConfig, motion } from 'motion/react'
+import { MotionConfig, m as motion } from 'motion/react'
 import StarryBackground from './StarryBackground'
 import Header from './Header'
 import BottomNav from './BottomNav'

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import Tilt3D from '../components/fx/Tilt3D'
 import Reveal from '../components/fx/Reveal'

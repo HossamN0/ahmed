@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { m as motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 
 // زرار كورة ذهبية 3D: بتطفو، بتلف ناحية الماوس، اللمعة بتتحرك، ونجوم بتدور حواليها
 export default function Orb3D({ to, label, delay = 0 }: { to: string; label: string; delay?: number }) {

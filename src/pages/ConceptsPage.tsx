@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
 import LearningPath from '../components/LearningPath'

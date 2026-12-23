@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 
 // بيظهر العنصر وهو داخل الشاشة مع الـ scroll: بيطلع لفوق ويتعدل من ميلة 3D
 export default function Reveal({

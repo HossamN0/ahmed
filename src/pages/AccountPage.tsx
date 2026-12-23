@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import type { User } from '@supabase/supabase-js'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/fx/Reveal'

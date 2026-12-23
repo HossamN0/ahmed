@@ -2,7 +2,7 @@
 // ولي الأمر يقدر يزوّد ١٥ دقيقة بالرقم السري (أو كلمة مرور الحساب لو مفيش رقم)
 import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import { useQueryClient } from '@tanstack/react-query'
 import { useSiteBlock } from '../../api/queries'
 import { useAccount } from '../../lib/auth'

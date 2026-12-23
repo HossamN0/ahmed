@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { MemoryConfig } from '../../lib/games'
 import { shuffle } from '../../lib/games'
 import { pop } from '../../lib/sound'

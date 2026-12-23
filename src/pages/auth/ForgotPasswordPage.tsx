@@ -1,7 +1,7 @@
 // نسيت كلمة السر: الخطوات على جنب، الفورم في النص، وملاحظة الأمان وحالة الإرسال على الجنب التاني
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import { useSiteBlock } from '../../api/queries'
 import { Async } from '../../components/QueryState'
 import Mascot from '../../components/fx/Mascot'

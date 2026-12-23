@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
+import { AnimatePresence, m as motion, useMotionValueEvent, useScroll } from 'motion/react'
 import Logo from './Logo'
 import { logout, useAccount } from '../lib/auth'
 import { useSiteBlock } from '../api/queries'

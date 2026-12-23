@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { motion, useMotionValue, useSpring } from 'motion/react'
+import { m as motion, useMotionValue, useSpring } from 'motion/react'
 
 // الفانوس: بيتأرجح، وبيبص ناحية الماوس بلفة 3D، وبينط لما تدوس عليه
 export default function Mascot({ className = '' }: { className?: string }) {

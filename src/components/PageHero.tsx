@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import HeroTitle from './fx/HeroTitle'
 import Mascot from './fx/Mascot'
 import { fadeUp } from './fx/fadeUp'

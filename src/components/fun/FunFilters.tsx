@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { FunCategory } from '../../api/types'
 import { pop } from '../../lib/sound'
 

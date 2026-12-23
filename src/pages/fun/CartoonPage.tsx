@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import HeroTitle from '../../components/fx/HeroTitle'
 import StoryPlayer from '../../components/StoryPlayer'
 import { MetaPill } from '../../components/StoryCard'

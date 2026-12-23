@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import ActivityDone from '../../components/ActivityDone'
 import EmojiGroup from '../../components/EmojiGroup'
 import PageHero from '../../components/PageHero'

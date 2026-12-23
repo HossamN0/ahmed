@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import Tilt3D from './fx/Tilt3D'
 
 // دايرة قسم ذهبية 3D: بتطلع وهي بتلف، بتطفو، والصورة بتطلع لبرا لما الماوس يقف عليها

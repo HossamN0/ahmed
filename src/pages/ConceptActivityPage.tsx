@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import HeroTitle from '../components/fx/HeroTitle'
 import Celebrate from '../components/fx/Celebrate'
 import { MetaPill } from '../components/StoryCard'

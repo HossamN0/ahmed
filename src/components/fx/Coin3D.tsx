@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { m as motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 
 // ألوان الحروف (لون + لون أغمق للعمق)
 export const COIN_COLORS: [string, string][] = [

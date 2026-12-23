@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, m as motion } from 'motion/react'
 import { hush, narrate } from '../lib/sound'
 
 // مدة تقديرية لكل مشهد (لو الراوي مش شغال بنمشي بيها)

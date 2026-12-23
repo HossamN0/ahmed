@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import Tilt3D from './fx/Tilt3D'
 
 // مربع موضوع جوه القسم: شكل كبسولة ذهبية (pill) أو دايرة (circle)

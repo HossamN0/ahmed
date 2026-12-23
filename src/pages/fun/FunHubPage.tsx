@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import PageHero from '../../components/PageHero'
 import CategoryOrb from '../../components/CategoryOrb'
 import SectionHeader from '../../components/SectionHeader'

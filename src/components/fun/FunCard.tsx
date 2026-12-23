@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { FunItem } from '../../api/types'
 import Tilt3D from '../fx/Tilt3D'
 import { MetaPill } from '../StoryCard'

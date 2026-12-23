@@ -1,6 +1,6 @@
 import { useDeferredValue, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import PageHero from '../components/PageHero'
 import SectionHeader from '../components/SectionHeader'
 import Marked from '../components/Marked'

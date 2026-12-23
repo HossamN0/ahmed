@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import type { WatchEntry } from '../../lib/watchHistory'
 import { ar } from '../../lib/storyFormat'
 

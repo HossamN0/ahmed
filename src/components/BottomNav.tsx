@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { motion } from 'motion/react'
+import { m as motion } from 'motion/react'
 import { useSiteBlock } from '../api/queries'
 
 export default function BottomNav() {
