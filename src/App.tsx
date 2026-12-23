@@ -17,6 +17,9 @@ const ActivitiesPage = page(() => import('./pages/ActivitiesPage'))
 const LegalPage = page(() => import('./pages/LegalPage'))
 const AccountPage = page(() => import('./pages/AccountPage'))
 const KidsPage = page(() => import('./pages/KidsPage'))
+const ParentHome = page(() => import('./pages/parent/ParentHome'))
+const ParentKids = page(() => import('./pages/parent/ParentKids'))
+const ParentReports = page(() => import('./pages/parent/ParentReports'))
 const SearchPage = page(() => import('./pages/SearchPage'))
 const LessonPage = page(() => import('./pages/LessonPage'))
 const TracePage = page(() => import('./pages/activities/TracePage'))
@@ -86,6 +89,10 @@ export default function App() {
         <Route path="search" element={<SearchPage />} />
         <Route path="account" element={<AccountPage />} />
         <Route path="kids" element={<KidsPage />} />
+        <Route path="parent" element={<ParentHome />} />
+        <Route path="parent/kids" element={<ParentKids />} />
+        <Route path="parent/reports" element={<ParentReports />} />
+        <Route path="parent/reports/:id" element={<ParentReports />} />
         <Route path="activities" element={<ActivitiesPage />} />
         <Route path="terms" element={<LegalPage />} />
         <Route path="privacy" element={<LegalPage />} />

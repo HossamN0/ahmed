@@ -111,6 +111,50 @@ export type StoryTopic = {
 export type NavLinkItem = { to: string; label: string; icon?: string }
 
 export type SiteBlocks = {
+  parent: {
+    nav: NavLinkItem[]
+    note_title: string
+    note_body: string
+    hello: string
+    home_subtitle: string
+    family_week: string
+    kids_title: string
+    kids_subtitle: string
+    reports_title: string
+    reports_subtitle: string
+    today: string
+    week: string
+    minutes: string
+    stars: string
+    last_seen: string
+    never: string
+    report_btn: string
+    play_as: string
+    edit: string
+    delete: string
+    delete_title: string
+    delete_body: string
+    delete_confirm: string
+    age: string
+    daily_limit: string
+    periods: { days: number; label: string }[]
+    tile_time: string
+    tile_days: string
+    tile_stars: string
+    tile_lessons: string
+    daily_title: string
+    kinds_title: string
+    favorites_title: string
+    categories_title: string
+    stars_title: string
+    recent_title: string
+    empty: string
+    insight: string
+    opens: string
+    table_toggle: string
+    kinds: Record<string, string>
+    kind_icons: Record<string, string>
+  }
   kids: {
     title: string
     subtitle: string

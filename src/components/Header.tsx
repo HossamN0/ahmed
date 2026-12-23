@@ -119,7 +119,7 @@ export default function Header() {
             </NavLink>
           )}
           {account && (
-            <NavLink to="/account" onClick={() => setOpen(false)} className="rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
+            <NavLink to="/parent" onClick={() => setOpen(false)} className="rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
               {nav?.account}
             </NavLink>
           )}
@@ -149,7 +149,7 @@ function AccountPill({ name, child, switchLabel }: { name?: string; child?: Chil
           <span className="max-w-[8ch] truncate font-bold text-white">{child.name}</span>
         </Link>
       )}
-      <Link to="/account" title="حسابي" className="flex items-center gap-2 transition hover:scale-105">
+      <Link to="/parent" title="حسابي" className="flex items-center gap-2 transition hover:scale-105">
         <span className="btn-gold grid h-8 w-8 place-items-center rounded-full text-lg font-extrabold">{name?.[0] ?? '★'}</span>
         <span className="max-w-[10ch] truncate font-bold text-gold-100">{name}</span>
       </Link>

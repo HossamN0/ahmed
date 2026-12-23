@@ -107,3 +107,53 @@ export async function deleteChild(id: string) {
   await refresh()
   return null
 }
+
+// ───────────── تقرير طفل (منطقة ولي الأمر) ─────────────
+export type ReportItem = { ref: string; kind: string; title: string; image: string | null; opens: number; seconds: number }
+export type ChildReport = {
+  child: { id: string; name: string; avatar: string; color: string; age: number; daily_minutes: number | null; created_at: string }
+  days: number
+  totals: { stars: number; lessons: number; games: number; songs: number; cartoons: number; seconds: number; today_seconds: number; active_days: number; last_seen: string | null }
+  kinds: { kind: string; seconds: number; opens: number; items: number }[]
+  categories: { slug: string; title: string; seconds: number; opens: number }[]
+  favorites: ReportItem[]
+  daily: { day: string; seconds: number }[]
+  stars_by_category: { slug: string; title: string; image: string; stars: number; lessons: number }[]
+  recent: { ref: string; kind: string; title: string; image: string | null; at: string; seconds: number }[]
+}
+
+export const useChildReport = (childId: string | undefined, days: number) =>
+  useQuery({
+    queryKey: ['children', 'report', childId, days],
+    enabled: !!childId,
+    staleTime: 30_000,
+    queryFn: async () => {
+      const { data, error } = await supabase.rpc('child_report', { p_child: childId!, p_days: days })
+      if (error) throw new Error(error.message)
+      return data as unknown as ChildReport
+    },
+  })
+
+// مدة مقروءة: "٤٥ دقيقة" / "١ س ٢٠ د"
+export function duration(seconds: number) {
+  const m = Math.round(seconds / 60)
+  const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d])
+  if (m < 60) return `${ar(m)} دقيقة`
+  return `${ar(Math.floor(m / 60))} س ${m % 60 ? `${ar(m % 60)} د` : ''}`.trim()
+}
+
+// "من ٣ ساعات" / "امبارح"
+export function ago(iso: string | null) {
+  if (!iso) return null
+  const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d])
+  const mins = Math.floor((Date.now() - new Date(iso).getTime()) / 60000)
+  if (mins < 2) return 'دلوقتي'
+  if (mins < 60) return `من ${ar(mins)} دقيقة`
+  const h = Math.floor(mins / 60)
+  if (h < 24) return `من ${ar(h)} ساعة`
+  const d = Math.floor(h / 24)
+  return d === 1 ? 'امبارح' : `من ${ar(d)} يوم`
+}
+
+// نص فيه {name} أو {n}: بنحط القيم مكانها
+export const fill = (t: string, vars: Record<string, string | number>) => t.replace(/\{(\w+)\}/g, (_, k: string) => String(vars[k] ?? ''))

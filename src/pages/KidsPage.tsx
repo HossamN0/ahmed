@@ -85,7 +85,7 @@ function Picker({ b, k, userId }: { b: SiteBlocks['kids']; k: MyChildren; userId
         )}
       </div>
       <div className="mt-10 text-center">
-        <Link to="/account" className="inline-flex items-center gap-2 rounded-full border-2 border-gold-400/60 px-6 py-2.5 text-lg font-extrabold text-gold-200 transition hover:scale-105">
+        <Link to="/parent" className="inline-flex items-center gap-2 rounded-full border-2 border-gold-400/60 px-6 py-2.5 text-lg font-extrabold text-gold-200 transition hover:scale-105">
           🔐 {b.parent_link}
         </Link>
       </div>
