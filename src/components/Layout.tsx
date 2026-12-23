@@ -4,6 +4,7 @@ import { MotionConfig, m as motion } from 'motion/react'
 import StarryBackground from './StarryBackground'
 import Header from './Header'
 import BottomNav from './BottomNav'
+import RefToast from './share/RefToast'
 import MagicTrail from './fx/MagicTrail'
 import { PageLoading } from './QueryState'
 import ChildGate from './kids/ChildGate'
@@ -39,6 +40,7 @@ export default function Layout() {
           </Suspense>
         </motion.main>
         <BottomNav />
+        <RefToast />
         <MagicTrail />
       </div>
     </MotionConfig>

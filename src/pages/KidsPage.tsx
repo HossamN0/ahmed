@@ -1,7 +1,7 @@
 // "مين هيتعلم دلوقتي؟": الطفل يختار ملفه، أو ولي الأمر يضيف طفل جديد
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import PageHero from "../components/PageHero";
 import ChildForm from "../components/kids/ChildForm";
 import Tilt3D from "../components/fx/Tilt3D";

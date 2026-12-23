@@ -1,6 +1,6 @@
 // قطع صغيرة مشتركة بين صفحات الحضانة
 import { useEffect, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import type { SiteBlocks } from "../../api/types";
 import type { SchoolClass } from "../../lib/children";
 import { studentStatus } from "../../lib/school";

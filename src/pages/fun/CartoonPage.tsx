@@ -1,3 +1,5 @@
+import ShareButtons from '../../components/share/ShareButtons'
+import { fill } from '../../lib/children'
 import { useState } from 'react'
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, m as motion } from 'motion/react'
@@ -7,7 +9,7 @@ import { MetaPill } from '../../components/StoryCard'
 import FunCard from '../../components/fun/FunCard'
 import SectionHeader from '../../components/SectionHeader'
 import { Async } from '../../components/QueryState'
-import { useEpisodeScenes, useFunItem } from '../../api/queries'
+import { useEpisodeScenes, useFunItem, useSiteBlock } from '../../api/queries'
 import type { FunItemData } from '../../api/types'
 import { canWatch, useSubscription } from '../../lib/access'
 import { useAllProgress, useLessonProgress } from '../../lib/progress'
@@ -25,6 +27,7 @@ export default function CartoonPage() {
 function CartoonView({ data }: { data: FunItemData }) {
   const { item, episodes, related } = data
   const { subscribed } = useSubscription()
+  const share = useSiteBlock('share').data
   const can = canWatch(item, subscribed)
   useTrack({ kind: 'cartoon', ref: `fun:cartoons:${item.slug}`, title: item.title, category: 'cartoons', image: item.image })
   const [params] = useSearchParams()
@@ -101,6 +104,7 @@ function CartoonView({ data }: { data: FunItemData }) {
           <MetaPill icon="🕒">{durationLabel(item.seconds)}</MetaPill>
           <MetaPill icon="📺">{ar(episodes.length)} حلقات</MetaPill>
         </div>
+        {share && <ShareButtons className="mt-4" text={fill(share.cartoon, { title: item.title })} path={`/fun/cartoons/${item.slug}`} />}
       </section>
 
       {/* الحلقات */}

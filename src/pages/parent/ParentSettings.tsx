@@ -1,6 +1,6 @@
 // إعدادات ولي الأمر ووقت الشاشة
 import { useState, type ReactNode } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { useQueryClient } from "@tanstack/react-query";
 import ParentShell, { type ParentCtx } from "./ParentShell";
 import { useSiteBlock } from "../../api/queries";

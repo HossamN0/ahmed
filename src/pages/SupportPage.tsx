@@ -1,6 +1,6 @@
 // الدعم والمساعدة: أسئلة شائعة بالبحث، طرق التواصل، نموذج رسالة، ورسايلك السابقة
 import { useState, type FormEvent } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import HeroTitle from "../components/fx/HeroTitle";
 import Reveal from "../components/fx/Reveal";
 import PolicyTabs from "../components/PolicyTabs";

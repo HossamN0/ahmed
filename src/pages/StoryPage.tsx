@@ -1,3 +1,5 @@
+import ShareButtons from '../components/share/ShareButtons'
+import { fill } from '../lib/children'
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { AnimatePresence, m as motion } from 'motion/react'
@@ -7,7 +9,7 @@ import Reveal from '../components/fx/Reveal'
 import { MetaPill } from '../components/StoryCard'
 import StoryPlayer from '../components/StoryPlayer'
 import { Async } from '../components/QueryState'
-import { useStoryScenes, useStoryTopic } from '../api/queries'
+import { useSiteBlock, useStoryScenes, useStoryTopic } from '../api/queries'
 import type { Story, StoryTopic } from '../api/types'
 import { agesLabel, minutesLabel } from '../lib/storyFormat'
 import { canWatch, useSubscription } from '../lib/access'
@@ -83,6 +85,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
     }
   }
 
+  const share = useSiteBlock('share').data
   return (
     <>
       <motion.div initial={{ opacity: 0, y: 40, rotateX: 20 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ type: 'spring', stiffness: 80, damping: 14 }} style={{ transformPerspective: 1200 }} className="mt-6">
@@ -114,6 +117,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
           <span className="text-lilac">{data.labels.value}:</span>
           <span className="text-2xl font-extrabold sm:text-3xl">{story.value}</span>
         </motion.div>
+        {share && <ShareButtons className="mt-4" text={fill(share.story, { title: story.title })} path={location.pathname} />}
       </section>
 
       {/* سؤال الحلقة + النشاط الورقي */}

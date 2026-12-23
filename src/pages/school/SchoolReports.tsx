@@ -1,7 +1,7 @@
 // تقارير الاستوديو: إتمام المهام، دقة الإجابات، الطلاب النشطين كل أسبوع، مقارنة الفصول، وتفاصيل كل طالب
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "../parent/ParentShell";
 import { Card, HBars, Thumb, Tile } from "../parent/ParentReports";
 import type { SiteBlocks } from "../../api/types";

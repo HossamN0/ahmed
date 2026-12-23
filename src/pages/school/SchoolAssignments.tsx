@@ -1,7 +1,7 @@
 // المهام: المعلّمة تختار نشاط من المحتوى وتبعته لفصل، وتتابع مين خلّصه ومين لسه
 import { useDeferredValue, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "../parent/ParentShell";
 import type { SiteBlocks } from "../../api/types";
 import { Async } from "../../components/QueryState";

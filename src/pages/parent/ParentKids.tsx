@@ -1,7 +1,7 @@
 // ملفات الأطفال: تعديل، مسح، وإضافة طفل جديد
 import { useState, type ReactNode } from "react";
 import { useSearchParams } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "./ParentShell";
 import ChildForm from "../../components/kids/ChildForm";
 import { useSiteBlock } from "../../api/queries";

@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import HeroTitle from "../components/fx/HeroTitle";
 import Reveal from "../components/fx/Reveal";
 import { fadeUp } from "../components/fx/fadeUp";

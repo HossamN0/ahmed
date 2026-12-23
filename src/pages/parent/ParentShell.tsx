@@ -1,7 +1,7 @@
 // شكل منطقة ولي الأمر: قايمة جانبية + المحتوى (على الموبايل القايمة بتبقى شريط فوق)
 import { useState, type ReactNode } from "react";
 import { Navigate, NavLink, useLocation } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { Async, PageLoading } from "../../components/QueryState";
 import { useSiteBlock } from "../../api/queries";
 import type { SiteBlocks } from "../../api/types";

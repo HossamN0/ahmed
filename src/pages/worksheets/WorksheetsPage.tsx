@@ -1,7 +1,7 @@
 // أوراق العمل: فلتر بالقسم والسن، وكروت 3D لكل ورقة
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import PageHero from "../../components/PageHero";
 import Tilt3D from "../../components/fx/Tilt3D";
 import { Async } from "../../components/QueryState";

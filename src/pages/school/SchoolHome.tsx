@@ -1,6 +1,6 @@
 // لوحة المدرسة: أرقام سريعة، الفصول، أنشط الطلاب، وآخر المهام
 import { Link } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "../parent/ParentShell";
 import { Card, Tile } from "../parent/ParentReports";
 import Tilt3D from "../../components/fx/Tilt3D";

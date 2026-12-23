@@ -5,6 +5,8 @@ import { m as motion } from "motion/react";
 import { Async } from "../components/QueryState";
 import FanousAvatar from "../components/rewards/FanousAvatar";
 import { FitSheet } from "../components/worksheets/Sheet";
+import ShareButtons from "../components/share/ShareButtons";
+import { fill } from "../lib/children";
 import { useSiteBlock } from "../api/queries";
 import type { SiteBlocks } from "../api/types";
 import { useLevels, useMyStars } from "../lib/stars";
@@ -66,6 +68,7 @@ function View({ b, award }: { b: SiteBlocks["rewards"]; award: Award | null }) {
   const { account } = useAccount();
   const kids = useMyChildren(account?.id);
   const kidId = useActiveChildId();
+  const share = useSiteBlock("share").data;
   const kidName = kids.data?.children.find((c) => c.id === kidId)?.name ?? "";
   const [typed, setTyped] = useState<string | null>(() =>
     localStorage.getItem(NAME),
@@ -136,6 +139,12 @@ function View({ b, award }: { b: SiteBlocks["rewards"]; award: Award | null }) {
           🖨️ {b.cert_print}
         </button>
         <p className="text-center text-sm text-lilac">{b.cert_tip}</p>
+        {share && (
+          <ShareButtons
+            text={fill(share.cert, { name: name || "", title: award.title })}
+            path="/parents"
+          />
+        )}
       </div>
     </div>
   );

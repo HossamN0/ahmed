@@ -1,7 +1,7 @@
 // ورقة عمل واحدة: معاينة A4 + زرار طباعة (والطباعة بتتسجّل في نشاط الطفل)
 import { createPortal } from "react-dom";
 import { Link, useParams } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import HeroTitle from "../../components/fx/HeroTitle";
 import Sheet, { FitSheet } from "../../components/worksheets/Sheet";
 import { Async, PageLoading } from "../../components/QueryState";

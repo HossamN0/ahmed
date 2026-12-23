@@ -1,7 +1,7 @@
 // تقارير الطفل: وقته، نجومه، وبيحب إيه أكتر — كل الأرقام من child_report
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "./ParentShell";
 import { Async } from "../../components/QueryState";
 import {

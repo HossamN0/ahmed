@@ -373,6 +373,73 @@ export type SiteBlocks = {
     guard_switch: string;
     warn_5: string;
   };
+  parents: Record<
+    | "kicker"
+    | "title"
+    | "subtitle"
+    | "cta"
+    | "cta_sub"
+    | "cta2"
+    | "why_title"
+    | "learn_title"
+    | "learn_sub"
+    | "steps_title"
+    | "parent_title"
+    | "demo_label"
+    | "demo_name"
+    | "demo_today"
+    | "demo_week"
+    | "demo_fav"
+    | "demo_fav_value"
+    | "plans_title"
+    | "plans_more"
+    | "faq_title"
+    | "final_title"
+    | "final_body"
+    | "share_title"
+    | "share_text",
+    string
+  > & {
+    trust: { icon: string; text: string }[];
+    why: { icon: string; title: string; body: string }[];
+    steps: { icon: string; title: string; body: string }[];
+    parent_points: string[];
+    faq: { q: string; a: string }[];
+  };
+  invite: Record<
+    | "title"
+    | "subtitle"
+    | "how_title"
+    | "your_link"
+    | "your_code"
+    | "copy"
+    | "copied"
+    | "share_wa"
+    | "share_more"
+    | "friends"
+    | "days"
+    | "left"
+    | "max"
+    | "disabled"
+    | "invited_by"
+    | "wa_text"
+    | "landing_title"
+    | "landing_body"
+    | "landing_cta"
+    | "landing_login"
+    | "landing_more"
+    | "landing_invalid"
+    | "banner"
+    | "toast_title"
+    | "toast_body"
+    | "confirm_note"
+    | "nav",
+    string
+  > & { how: { icon: string; text: string }[] };
+  share: Record<
+    "wa" | "more" | "copied" | "cert" | "story" | "cartoon" | "song",
+    string
+  >;
   rewards: Record<RewardsText, string> & {
     kinds: Record<ShopKind, string>;
     kind_icons: Record<ShopKind, string>;

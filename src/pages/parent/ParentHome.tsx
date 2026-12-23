@@ -1,6 +1,6 @@
 // الرئيسية بتاعة ولي الأمر: كارت لكل طفل (النهارده، الأسبوع، النجوم، آخر نشاط)
 import { Link, useNavigate } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "./ParentShell";
 import {
   ago,

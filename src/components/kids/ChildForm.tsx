@@ -1,6 +1,6 @@
 // فورم إضافة/تعديل طفل: الاسم، العمر (+/-)، الشكل، واللون
 import { useState, type FormEvent } from "react";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import type { SiteBlocks } from "../../api/types";
 import type { ChildInput, SchoolClass } from "../../lib/children";
 import { ar } from "../../lib/storyFormat";

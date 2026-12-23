@@ -535,6 +535,48 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"referral_codes": {
+                  Row: {
+                    "code": string,"created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"referral_settings": {
+                  Row: {
+                    "enabled": boolean,"friend_days": number,"id": number,"inviter_days": number,"max_rewards": number,"window_days": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "enabled"?: boolean,"friend_days"?: number,"id"?: number,"inviter_days"?: number,"max_rewards"?: number,"window_days"?: number
+                  }
+                  Update: {
+                    "enabled"?: boolean,"friend_days"?: number,"id"?: number,"inviter_days"?: number,"max_rewards"?: number,"window_days"?: number
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"referrals": {
+                  Row: {
+                    "code": string,"created_at": string,"friend_days": number,"friend_id": string,"id": number,"inviter_days": number,"inviter_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "code": string,"created_at"?: string,"friend_days": number,"friend_id": string,"id"?: never,"inviter_days": number,"inviter_id"?: string | null
+                  }
+                  Update: {
+                    "code"?: string,"created_at"?: string,"friend_days"?: number,"friend_id"?: string,"id"?: never,"inviter_days"?: number,"inviter_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"shop_items": {
                   Row: {
                     "active": boolean,"kind": string,"look": NonNullable<Json>,"price": number,"slug": string,"sort": number,"title": string,"item_slot": string | null
@@ -957,6 +999,9 @@ isOneToOne: true
         isOneToOne: false
         isSetofReturn: true
       } },
+"admin_referrals":
+{ Args: { "p_limit"?: number }; Returns: Json
+                           },
 "admin_set_account":
 { Args: { "p_id": string,"p_limit": number,"p_org"?: string,"p_type": string }; Returns: undefined
                            },
@@ -993,6 +1038,9 @@ isOneToOne: true
 "claim_guest_rewards":
 { Args: { "p_guest": string }; Returns: undefined
                            },
+"claim_referral":
+{ Args: { "p_code": string }; Returns: number
+                           },
 "claim_streak":
 { Args: { "p_days": number }; Returns: number
                            },
@@ -1004,6 +1052,9 @@ isOneToOne: true
                            },
 "equip_item":
 { Args: { "p_on"?: boolean,"p_slug": string }; Returns: undefined
+                           },
+"grant_free_days":
+{ Args: { "p_days": number,"p_user": string }; Returns: undefined
                            },
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -1026,6 +1077,9 @@ isOneToOne: true
 "my_children":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"my_referral":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_rewards":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -1037,6 +1091,9 @@ isOneToOne: true
                            },
 "record_game_play":
 { Args: { "p_item": string,"p_stars": number }; Returns: undefined
+                           },
+"referral_info":
+{ Args: { "p_code": string }; Returns: Json
                            },
 "reset_pin_with_password":
 { Args: Record<PropertyKey, never>; Returns: string

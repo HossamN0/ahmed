@@ -1,6 +1,8 @@
+import { usePendingRef, useReferralInfo } from "../../lib/referral";
+import { fill } from "../../lib/children";
 import { useState, type FormEvent } from "react";
 import { Navigate, useLocation } from "react-router-dom";
-import { motion } from "motion/react";
+import { m as motion } from "motion/react";
 import { useSiteBlock } from "../../api/queries";
 import { Async } from "../../components/QueryState";
 import {
@@ -104,6 +106,7 @@ export default function RegisterPage() {
           subtitle={b.register.subtitle}
           badges={b.badges}
         >
+          <GiftNote />
           {sentTo ? (
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
@@ -262,5 +265,23 @@ export default function RegisterPage() {
         </AuthShell>
       )}
     </Async>
+  );
+}
+
+// لو جاي من لينك دعوة: نفكّره بالهدية
+function GiftNote() {
+  const code = usePendingRef();
+  const info = useReferralInfo(code ?? undefined).data;
+  const inv = useSiteBlock("invite").data;
+  if (!info?.valid || !inv) return null;
+  return (
+    <motion.p
+      initial={{ scale: 0.8, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      data-gift
+      className="mb-4 rounded-2xl bg-gradient-to-l from-gold-300 to-amber-500 px-4 py-2 text-center font-extrabold text-night-950"
+    >
+      {fill(inv.banner, { days: info.friend_days.toLocaleString("ar-EG") })}
+    </motion.p>
   );
 }

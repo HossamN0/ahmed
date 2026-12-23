@@ -1,7 +1,7 @@
 // الفصول: إضافة وتعديل ومسح، وكل فصل بعدد طلابه ونشاطهم
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, m as motion } from "motion/react";
 import ParentShell, { type ParentCtx } from "../parent/ParentShell";
 import type { SiteBlocks } from "../../api/types";
 import Tilt3D from "../../components/fx/Tilt3D";

@@ -1,4 +1,5 @@
 // حسابات أولياء الأمور: الدخول، التسجيل، نسيت كلمة المرور، وربط تقدّم الضيف بالحساب
+import { claimPendingRef } from "./referral";
 import { useSyncExternalStore } from "react";
 import { useQuery, type QueryClient } from "@tanstack/react-query";
 import type { AuthError, User } from "@supabase/supabase-js";
@@ -34,7 +35,11 @@ export function startAuth(client: QueryClient) {
 
     if (user?.is_anonymous) localStorage.setItem(GUEST, user.id);
     // ممنوع نستنى طلبات Supabase جوه الـ callback نفسه، فبنأجلها خطوة
-    else if (user) setTimeout(() => claimGuest(client, user.id));
+    else if (user)
+      setTimeout(() => {
+        claimGuest(client, user.id);
+        claimPendingRef(client);
+      });
 
     if (event === "SIGNED_OUT") {
       resetSession();
