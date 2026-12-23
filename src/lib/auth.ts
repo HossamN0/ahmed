@@ -3,6 +3,7 @@ import { useSyncExternalStore } from 'react'
 import { useQuery, type QueryClient } from '@tanstack/react-query'
 import type { AuthError, User } from '@supabase/supabase-js'
 import { ensureSession, resetSession, setRemember, supabase, supabaseConfigured } from './supabase'
+import { syncChildAccount } from './children'
 
 const GUEST = 'fanous:guest' // آخر حساب ضيف اتلعب عليه في الجهاز ده
 
@@ -22,6 +23,7 @@ export function startAuth(client: QueryClient) {
     const changed = user?.id !== current?.id
     current = user
     ready = true
+    syncChildAccount(client, user?.id ?? null, !!user?.is_anonymous)
     emit()
 
     if (user?.is_anonymous) localStorage.setItem(GUEST, user.id)
@@ -32,7 +34,7 @@ export function startAuth(client: QueryClient) {
       resetSession()
       setTimeout(() => ensureSession())
     }
-    if (changed) setTimeout(() => client.invalidateQueries({ predicate: (q) => ['progress', 'subscribed', 'subscription', 'profile'].includes(q.queryKey[0] as string) }))
+    if (changed) setTimeout(() => client.invalidateQueries({ predicate: (q) => ['progress', 'subscribed', 'subscription', 'profile', 'children'].includes(q.queryKey[0] as string) }))
   })
 }
 

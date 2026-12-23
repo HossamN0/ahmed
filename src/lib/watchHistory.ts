@@ -27,7 +27,7 @@ export function useSaveWatch() {
       if (!(await ensureSession())) return
       const { error } = await supabase
         .from('watch_history')
-        .upsert({ item_id: v.itemId, episode: v.episode, scene: v.scene, total: v.total, updated_at: new Date().toISOString() }, { onConflict: 'user_id,item_id' })
+        .upsert({ item_id: v.itemId, episode: v.episode, scene: v.scene, total: v.total, updated_at: new Date().toISOString() }, { onConflict: 'user_id,child_id,item_id' })
       if (error) throw new Error(error.message)
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['progress', 'watch'] }),

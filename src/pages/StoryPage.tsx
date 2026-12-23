@@ -13,6 +13,7 @@ import { agesLabel, minutesLabel } from '../lib/storyFormat'
 import { canWatch, useSubscription } from '../lib/access'
 import { useLessonProgress } from '../lib/progress'
 import { pop, speak } from '../lib/sound'
+import { useTrack } from '../lib/track'
 
 const LETTERS = [
   { l: 'أ', bg: 'from-gold-300 to-gold-500 text-night-900' },
@@ -54,6 +55,7 @@ function StoryView({ data, index }: { data: StoryTopic; index: number }) {
   const story = data.stories[index]
   const next = data.stories[index + 1]
   const base = `/learn/${data.category}/${data.topic}`
+  useTrack({ kind: 'story', ref: `${base}/${story.slug}`, title: story.title, category: data.category, image: story.image })
   const { subscribed } = useSubscription()
   const locked = !canWatch(story, subscribed)
   // نص القصة بييجي بس لو مسموح (قاعدة البيانات نفسها بتمنعه عن غير المشترك)

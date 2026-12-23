@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/
 import Logo from './Logo'
 import { logout, useAccount } from '../lib/auth'
 import { useSiteBlock } from '../api/queries'
+import { useActiveChildId, useMyChildren, type Child } from '../lib/children'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
@@ -11,6 +12,10 @@ export default function Header() {
   const { scrollY } = useScroll()
   useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 40))
   const { account, name } = useAccount()
+  const kids = useMyChildren(account?.id).data
+  const activeId = useActiveChildId()
+  const child = kids?.children.find((c) => c.id === activeId)
+  const kidsText = useSiteBlock('kids').data
   const nav = useSiteBlock('nav').data
   const links = nav?.header ?? []
   const { pathname } = useLocation()
@@ -59,7 +64,7 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           {account ? (
-            <AccountPill name={name} />
+            <AccountPill name={name} child={child} switchLabel={kidsText?.switch} />
           ) : (
             <Link to="/register" className="btn-gold hidden rounded-full px-5 py-1.5 text-lg font-extrabold transition hover:scale-105 hover:shadow-[0_0_30px_rgb(255_201_40/.8)] active:scale-95 sm:block">
               {nav?.register}
@@ -107,6 +112,12 @@ export default function Header() {
               {l.label}
             </NavLink>
           ))}
+          {account && child && (
+            <NavLink to="/kids" onClick={() => setOpen(false)} className="flex items-center gap-2 rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
+              <span className="grid h-8 w-8 place-items-center rounded-full text-xl" style={{ background: child.color }}>{child.avatar}</span>
+              {child.name} · {kidsText?.switch}
+            </NavLink>
+          )}
           {account && (
             <NavLink to="/account" onClick={() => setOpen(false)} className="rounded-2xl px-4 py-2 text-lg font-bold text-gold-200">
               {nav?.account}
@@ -129,9 +140,15 @@ export default function Header() {
 }
 
 // اسم ولي الأمر + زرار خروج
-function AccountPill({ name }: { name?: string }) {
+function AccountPill({ name, child, switchLabel }: { name?: string; child?: Child; switchLabel?: string }) {
   return (
     <div className="hidden items-center gap-2 rounded-full border border-gold-400/60 bg-night-900/60 py-1 ps-1 pe-2 sm:flex">
+      {child && (
+        <Link to="/kids" title={switchLabel} className="flex items-center gap-2 border-e border-gold-400/40 pe-2 transition hover:scale-105">
+          <span className="grid h-8 w-8 place-items-center rounded-full text-xl" style={{ background: child.color }}>{child.avatar}</span>
+          <span className="max-w-[8ch] truncate font-bold text-white">{child.name}</span>
+        </Link>
+      )}
       <Link to="/account" title="حسابي" className="flex items-center gap-2 transition hover:scale-105">
         <span className="btn-gold grid h-8 w-8 place-items-center rounded-full text-lg font-extrabold">{name?.[0] ?? '★'}</span>
         <span className="max-w-[10ch] truncate font-bold text-gold-100">{name}</span>

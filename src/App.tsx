@@ -16,6 +16,7 @@ const StarsPage = page(() => import('./pages/StarsPage'))
 const ActivitiesPage = page(() => import('./pages/ActivitiesPage'))
 const LegalPage = page(() => import('./pages/LegalPage'))
 const AccountPage = page(() => import('./pages/AccountPage'))
+const KidsPage = page(() => import('./pages/KidsPage'))
 const SearchPage = page(() => import('./pages/SearchPage'))
 const LessonPage = page(() => import('./pages/LessonPage'))
 const TracePage = page(() => import('./pages/activities/TracePage'))
@@ -84,6 +85,7 @@ export default function App() {
         <Route path="stars" element={<StarsPage />} />
         <Route path="search" element={<SearchPage />} />
         <Route path="account" element={<AccountPage />} />
+        <Route path="kids" element={<KidsPage />} />
         <Route path="activities" element={<ActivitiesPage />} />
         <Route path="terms" element={<LegalPage />} />
         <Route path="privacy" element={<LegalPage />} />

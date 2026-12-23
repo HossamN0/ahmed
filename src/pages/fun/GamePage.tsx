@@ -16,6 +16,7 @@ import { type GameDef, useGame, useRecordPlay, useTodayChallenge } from '../../l
 import { withNext } from '../../lib/auth'
 import { ar } from '../../lib/storyFormat'
 import { pop } from '../../lib/sound'
+import { useTrack } from '../../lib/track'
 
 // كل لعبة في ملف لوحدها: بتتحمّل بس لما الطفل يفتحها
 const games = {
@@ -37,6 +38,7 @@ function GameView({ data }: { data: FunItemData }) {
   const { item, related } = data
   const { subscribed } = useSubscription()
   const can = canWatch(item, subscribed)
+  useTrack({ kind: 'game', ref: `fun:games:${item.slug}`, title: item.title, category: 'games', image: item.image })
   const game = useGame(item.id, can)
   const record = useRecordPlay()
   const best = useAllProgress()[`fun:games:${item.slug}`]?.play

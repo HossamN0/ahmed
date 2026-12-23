@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import type { FunItem, Lyric } from '../api/types'
 import { useFunMedia } from '../api/queries'
 import { useLessonProgress } from './progress'
+import { useTrack } from './track'
 
 export function useSongPlayer(items: FunItem[], canPlay: (it: FunItem) => boolean) {
   const audio = useRef<HTMLAudioElement | null>(null)
@@ -14,6 +15,7 @@ export function useSongPlayer(items: FunItem[], canPlay: (it: FunItem) => boolea
   const [muted, setMuted] = useState(false)
   const media = useFunMedia(current?.id, !!current && canPlay(current))
   const { complete } = useLessonProgress(current ? `fun:songs:${current.slug}` : '')
+  useTrack(current && playing ? { kind: 'song', ref: `fun:songs:${current.slug}`, title: current.title, category: 'songs', image: current.image } : null)
 
   // عنصر الصوت بيتعمل مرة واحدة
   useEffect(() => {

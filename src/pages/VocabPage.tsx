@@ -12,6 +12,7 @@ import type { VocabTopic, VocabWord } from '../api/types'
 import { useAllProgress, useLessonProgress } from '../lib/progress'
 import { canListen, closeEnough, hush, listenOnce, pop, speak, speakThen } from '../lib/sound'
 import { ar, norm } from '../lib/storyFormat'
+import { useTrack } from '../lib/track'
 
 const WORD_COLORS = ['#ffd23a', '#4cc3ff', '#ff6fb5', '#5be37a', '#ff9b3d', '#c48bff']
 const isAr = (lang: string) => lang.startsWith('ar')
@@ -27,6 +28,7 @@ export default function VocabPage() {
 function VocabView({ data }: { data: VocabTopic }) {
   const base = `/learn/${data.category}/${data.topic}`
   const progress = useAllProgress()
+  useTrack({ kind: 'vocab', ref: base, title: data.title, category: data.category })
   const heard = data.words.filter((w) => progress[`${base}/${w.slug}`]?.listen || progress[`${base}/${w.slug}`]?.say).length
 
   return (

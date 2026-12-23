@@ -13,6 +13,7 @@ import { activityKey, useLessonProgress } from '../lib/progress'
 import { withNext } from '../lib/auth'
 import { pop } from '../lib/sound'
 import Art from '../components/Art'
+import { useTrack } from '../lib/track'
 
 // درس تفاعلي جوّه قسم شرح (الأسئلة جاية من قاعدة البيانات)
 export default function ConceptActivityPage() {
@@ -25,6 +26,7 @@ function ActivityView({ data }: { data: ConceptTopic }) {
   const { item } = useParams()
   const idx = data.activities.findIndex((a) => a.slug === item)
   const a = data.activities[idx]
+  useTrack(a ? { kind: 'concept', ref: activityKey(data.category, data.topic, a.slug), title: a.title, category: data.category, image: a.image } : null)
   const { subscribed } = useSubscription()
   const can = !!a && canWatch(a, subscribed)
   const config = useActivityConfig(a?.id, can)

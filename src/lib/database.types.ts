@@ -23,7 +23,27 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "admin_log": {
+            "activity_log": {
+                  Row: {
+                    "category": string,"child_id": string | null,"day": string,"id": number,"image": string | null,"kind": string,"opens": number,"ref": string,"seconds": number,"title": string,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "category"?: string,"child_id"?: string | null,"day"?: string,"id"?: never,"image"?: string | null,"kind": string,"opens"?: number,"ref": string,"seconds"?: number,"title"?: string,"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "category"?: string,"child_id"?: string | null,"day"?: string,"id"?: never,"image"?: string | null,"kind"?: string,"opens"?: number,"ref"?: string,"seconds"?: number,"title"?: string,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "activity_log_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"admin_log": {
                   Row: {
                     "action": string,"admin_email": string | null,"admin_id": string | null,"at": string,"id": number,"row_key": string | null,"table_name": string
                   }
@@ -81,6 +101,20 @@ isOneToOne: false
                   }
                   Update: {
                     "decor"?: (string)[],"headline"?: string | null,"lessons_layout"?: string,"lessons_more"?: string | null,"orb_image"?: string,"path"?: Json | null,"short_title"?: string,"slug"?: string,"sort"?: number,"subtitle"?: string,"tagline_en"?: string | null,"title"?: string,"topic_shape"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"children": {
+                  Row: {
+                    "avatar": string,"birth_year": number,"color": string,"created_at": string,"daily_minutes": number | null,"id": string,"name": string,"parent_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "avatar"?: string,"birth_year": number,"color"?: string,"created_at"?: string,"daily_minutes"?: number | null,"id"?: string,"name": string,"parent_id": string
+                  }
+                  Update: {
+                    "avatar"?: string,"birth_year"?: number,"color"?: string,"created_at"?: string,"daily_minutes"?: number | null,"id"?: string,"name"?: string,"parent_id"?: string
                   }
                   Relationships: [
                     
@@ -275,17 +309,23 @@ isOneToOne: false
                   ]
                 },"game_plays": {
                   Row: {
-                    "id": number,"item_id": string,"played_at": string,"stars": number,"user_id": string
+                    "child_id": string | null,"id": number,"item_id": string,"played_at": string,"stars": number,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: never,"item_id": string,"played_at"?: string,"stars": number,"user_id"?: string
+                    "child_id"?: string | null,"id"?: never,"item_id": string,"played_at"?: string,"stars": number,"user_id"?: string
                   }
                   Update: {
-                    "id"?: never,"item_id"?: string,"played_at"?: string,"stars"?: number,"user_id"?: string
+                    "child_id"?: string | null,"id"?: never,"item_id"?: string,"played_at"?: string,"stars"?: number,"user_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "game_plays_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "game_plays_item_id_fkey"
       columns: ["item_id"]
 isOneToOne: false
@@ -357,31 +397,37 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"id": string,"parent_name": string,"phone": string | null
+                    "account_type": string,"child_limit": number,"created_at": string,"id": string,"parent_name": string,"phone": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id": string,"parent_name"?: string,"phone"?: string | null
+                    "account_type"?: string,"child_limit"?: number,"created_at"?: string,"id": string,"parent_name"?: string,"phone"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"parent_name"?: string,"phone"?: string | null
+                    "account_type"?: string,"child_limit"?: number,"created_at"?: string,"id"?: string,"parent_name"?: string,"phone"?: string | null
                   }
                   Relationships: [
                     
                   ]
                 },"progress": {
                   Row: {
-                    "activity": string,"lesson_key": string,"stars": number,"updated_at": string,"user_id": string
+                    "activity": string,"child_id": string | null,"lesson_key": string,"stars": number,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "activity": string,"lesson_key": string,"stars": number,"updated_at"?: string,"user_id"?: string
+                    "activity": string,"child_id"?: string | null,"lesson_key": string,"stars": number,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "activity"?: string,"lesson_key"?: string,"stars"?: number,"updated_at"?: string,"user_id"?: string
+                    "activity"?: string,"child_id"?: string | null,"lesson_key"?: string,"stars"?: number,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
-                    
+                    {
+      foreignKeyName: "progress_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"site_blocks": {
                   Row: {
@@ -599,17 +645,23 @@ isOneToOne: false
                   ]
                 },"watch_history": {
                   Row: {
-                    "episode": number,"item_id": string,"scene": number,"total": number,"updated_at": string,"user_id": string
+                    "child_id": string | null,"episode": number,"item_id": string,"scene": number,"total": number,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "episode": number,"item_id": string,"scene": number,"total": number,"updated_at"?: string,"user_id"?: string
+                    "child_id"?: string | null,"episode": number,"item_id": string,"scene": number,"total": number,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "episode"?: number,"item_id"?: string,"scene"?: number,"total"?: number,"updated_at"?: string,"user_id"?: string
+                    "child_id"?: string | null,"episode"?: number,"item_id"?: string,"scene"?: number,"total"?: number,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
+      foreignKeyName: "watch_history_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "watch_history_item_id_fkey"
       columns: ["item_id"]
 isOneToOne: false
@@ -623,7 +675,24 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "admin_delete_parent":
+            "add_child":
+{ Args: { "p_age": number,"p_avatar": string,"p_color": string,"p_name": string }; Returns: {
+              "avatar": string,
+"birth_year": number,
+"color": string,
+"created_at": string,
+"daily_minutes": number | null,
+"id": string,
+"name": string,
+"parent_id": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "children"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"admin_delete_parent":
 { Args: { "p_id": string }; Returns: undefined
                            },
 "admin_guard":
@@ -674,8 +743,14 @@ isOneToOne: false
 "ar_norm":
 { Args: { "t": string }; Returns: string
                            },
+"child_report":
+{ Args: { "p_child": string,"p_days"?: number }; Returns: Json
+                           },
 "claim_guest_progress":
 { Args: { "p_guest": string }; Returns: number
+                           },
+"current_child":
+{ Args: Record<PropertyKey, never>; Returns: string
                            },
 "delete_my_account":
 { Args: Record<PropertyKey, never>; Returns: undefined
@@ -688,6 +763,9 @@ isOneToOne: false
                            },
 "local_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_children":
+{ Args: Record<PropertyKey, never>; Returns: Json
                            },
 "my_stars":
 { Args: Record<PropertyKey, never>; Returns: Json
@@ -716,6 +794,9 @@ isOneToOne: false
 { Args: Record<PropertyKey, never>; Returns: {
               "body": string,"goal": number,"item_id": string,"reward": string,"slug": string,"stars": number,"title": string
             }[]
+                           },
+"track_activity":
+{ Args: { "p_category": string,"p_image": string,"p_kind": string,"p_open": boolean,"p_ref": string,"p_seconds": number,"p_title": string }; Returns: undefined
                            }
           }
           Enums: {

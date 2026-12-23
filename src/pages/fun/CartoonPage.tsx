@@ -14,6 +14,7 @@ import { useAllProgress, useLessonProgress } from '../../lib/progress'
 import { useClearWatch, useSaveWatch, useWatchHistory } from '../../lib/watchHistory'
 import { ar, durationLabel } from '../../lib/storyFormat'
 import { pop } from '../../lib/sound'
+import { useTrack } from '../../lib/track'
 
 export default function CartoonPage() {
   const { slug } = useParams()
@@ -25,6 +26,7 @@ function CartoonView({ data }: { data: FunItemData }) {
   const { item, episodes, related } = data
   const { subscribed } = useSubscription()
   const can = canWatch(item, subscribed)
+  useTrack({ kind: 'cartoon', ref: `fun:cartoons:${item.slug}`, title: item.title, category: 'cartoons', image: item.image })
   const [params] = useSearchParams()
   const history = useWatchHistory().data?.find((h) => h.itemId === item.id)
   const navigate = useNavigate()

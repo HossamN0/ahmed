@@ -12,6 +12,7 @@ import { useLesson } from '../api/queries'
 import { Async } from '../components/QueryState'
 import { useLessonProgress } from '../lib/progress'
 import { pop, speak } from '../lib/sound'
+import { useTrack } from '../lib/track'
 
 function ActivityTile({ icon, bg, title, sub, to, onClick, done, index }: {
   icon: string
@@ -63,6 +64,7 @@ export default function LessonPage() {
 
 function LessonView({ lesson }: { lesson: Lesson }) {
   const { done, complete } = useLessonProgress(lesson?.base ?? '')
+  useTrack({ kind: 'lesson', ref: lesson.base, title: lesson.title, category: lesson.list.category })
 
   const { item, list, numbers, examples } = lesson
   const english = list.lang === 'en-US'

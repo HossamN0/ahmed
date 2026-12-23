@@ -111,6 +111,27 @@ export type StoryTopic = {
 export type NavLinkItem = { to: string; label: string; icon?: string }
 
 export type SiteBlocks = {
+  kids: {
+    title: string
+    subtitle: string
+    first_title: string
+    first_body: string
+    add: string
+    add_title: string
+    edit_title: string
+    name_label: string
+    age_label: string
+    avatar_label: string
+    color_label: string
+    save: string
+    cancel: string
+    limit_note: string
+    parent_link: string
+    stars: string
+    switch: string
+    avatars: string[]
+    colors: string[]
+  }
   nav: { header: NavLinkItem[]; bottom: NavLinkItem[]; register: string; back: string; account: string; logout: string }
   home: {
     title: string

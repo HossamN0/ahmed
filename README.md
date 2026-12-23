@@ -162,3 +162,5 @@ npx supabase gen types typescript --local > src/lib/database.types.ts
 - الأدمن يقدر يرفع ويمسح الملفات في باكت `media` و`songs`، والدالة `admin_media_usage(path)` بتقول الملف مستخدم فين قبل المسح.
 - أولياء الأمور والاشتراكات من اللوحة عن طريق دوال `admin_parents` و`admin_parent` و`admin_update_parent` و`admin_set_subscription` و`admin_delete_parent` (للأدمن بس، وكل تعديل بيتسجّل في `admin_log`).
 - القايمة اللي فوق والشريط اللي تحت بقوا من `site_blocks` (المفتاح `nav`)، والأدمن يقدر يضيف أدمن تاني من صفحة ولي الأمر (`admin_set_admin`).
+
+- **ملفات الأطفال** (`20261224000000_children.sql`): جدول `children` (لحد `profiles.child_limit`، ٣ لولي الأمر). الطفل المختار بيتبعت في هيدر `x-child-id` و`current_child()` بتتأكد إنه تبع الحساب؛ `progress` و`watch_history` و`game_plays` بقوا لكل طفل. `activity_log` + `track_activity()` بيسجلوا الطفل فتح إيه وقعد قد إيه، و`my_children()` و`child_report()` للتقارير. صفحة `/kids` لاختيار/إضافة طفل، ونصوصها في `site_blocks.kids`.

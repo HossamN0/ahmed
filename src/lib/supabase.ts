@@ -24,8 +24,21 @@ const sessionStore = {
   },
 }
 
+// الطفل اللي بيلعب دلوقتي: بيتبعت مع كل طلب، والقاعدة بتتأكد إنه تبع الحساب (current_child)
+let childId: string | null = null
+export const setChildHeader = (id: string | null) => {
+  childId = id
+}
+const withChild: typeof fetch = (input, init) => {
+  if (!childId) return fetch(input, init)
+  const headers = new Headers(init?.headers)
+  headers.set('x-child-id', childId)
+  return fetch(input, { ...init, headers })
+}
+
 export const supabase = createClient<Database>(url ?? 'http://localhost', key ?? 'missing-key', {
   auth: { persistSession: true, autoRefreshToken: true, storage: sessionStore },
+  global: { fetch: withChild },
   // إعادة المحاولة بتتعمل في react-query بس (علشان رسالة الخطأ متتأخرش)
   db: { retry: false },
 })
