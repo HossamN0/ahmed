@@ -2,8 +2,18 @@
 
 let audioCtx: AudioContext | null = null
 
+// إعدادات ولي الأمر: أصوات الأزرار ومستوى صوت المحتوى (٠-١)
+const prefs = { clicks: true, volume: 0.8 }
+export function setSoundPrefs(p: { clicks: boolean; volume: number }) {
+  prefs.clicks = p.clicks
+  prefs.volume = Math.min(1, Math.max(0, p.volume / 100))
+  document.querySelectorAll('audio, video').forEach((m) => ((m as HTMLMediaElement).volume = prefs.volume))
+}
+export const contentVolume = () => prefs.volume
+
 // صوت "بوب" لطيف لما الطفل يدوس
 export function pop(pitch = 1) {
+  if (!prefs.clicks) return
   try {
     audioCtx ??= new AudioContext()
     const t = audioCtx.currentTime
@@ -29,6 +39,7 @@ export function speak(text: string, lang: 'ar-SA' | 'en-US') {
   const synth = window.speechSynthesis
   synth.cancel()
   const u = new SpeechSynthesisUtterance(text)
+  u.volume = prefs.volume
   u.lang = lang
   u.rate = 0.85
   u.pitch = 1.25
@@ -43,6 +54,7 @@ export function narrate(text: string, onEnd: () => void) {
   const synth = window.speechSynthesis
   synth.cancel()
   const u = new SpeechSynthesisUtterance(text)
+  u.volume = prefs.volume
   u.lang = 'ar-SA'
   u.rate = 0.9
   u.pitch = 1.1
@@ -63,6 +75,7 @@ export function speakThen(text: string, lang: 'ar-SA' | 'en-US', onEnd: () => vo
   const synth = window.speechSynthesis
   synth.cancel()
   const u = new SpeechSynthesisUtterance(text)
+  u.volume = prefs.volume
   u.lang = lang
   u.rate = 0.85
   const voice = synth.getVoices().find((v) => v.lang.replace('_', '-').startsWith(lang.slice(0, 2)))

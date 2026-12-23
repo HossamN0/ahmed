@@ -4,6 +4,7 @@ import type { FunItem, Lyric } from '../api/types'
 import { useFunMedia } from '../api/queries'
 import { useLessonProgress } from './progress'
 import { useTrack } from './track'
+import { contentVolume } from './sound'
 
 export function useSongPlayer(items: FunItem[], canPlay: (it: FunItem) => boolean) {
   const audio = useRef<HTMLAudioElement | null>(null)
@@ -20,6 +21,7 @@ export function useSongPlayer(items: FunItem[], canPlay: (it: FunItem) => boolea
   // عنصر الصوت بيتعمل مرة واحدة
   useEffect(() => {
     const a = new Audio()
+    a.volume = contentVolume()
     a.preload = 'auto'
     audio.current = a
     const onTime = () => setTime(a.currentTime)

@@ -7,6 +7,7 @@ import BottomNav from './BottomNav'
 import MagicTrail from './fx/MagicTrail'
 import { PageLoading } from './QueryState'
 import ChildGate from './kids/ChildGate'
+import ScreenGuard from './kids/ScreenGuard'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -32,7 +33,9 @@ export default function Layout() {
           className="mx-auto w-[min(100%-1.5rem,72rem)]"
         >
           <Suspense fallback={<PageLoading />}>
-            <ChildGate>{outlet}</ChildGate>
+            <ChildGate>
+              <ScreenGuard>{outlet}</ScreenGuard>
+            </ChildGate>
           </Suspense>
         </motion.main>
         <BottomNav />

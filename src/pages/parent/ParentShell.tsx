@@ -1,5 +1,5 @@
 // شكل منطقة ولي الأمر: قايمة جانبية + المحتوى (على الموبايل القايمة بتبقى شريط فوق)
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Navigate, NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { Async, PageLoading } from '../../components/QueryState'
@@ -7,6 +7,8 @@ import { useSiteBlock } from '../../api/queries'
 import type { SiteBlocks } from '../../api/types'
 import { logout, useAccount } from '../../lib/auth'
 import { useMyChildren, type MyChildren } from '../../lib/children'
+import { isUnlocked, unlockParent, useSettings } from '../../lib/settings'
+import PinPad from '../../components/kids/PinPad'
 
 export type ParentCtx = { b: SiteBlocks['parent']; kids: MyChildren; userId: string; name?: string }
 
@@ -16,8 +18,27 @@ export default function ParentShell({ title, subtitle, children }: { title: (b: 
   const { account, name, ready } = useAccount()
   const kids = useMyChildren(account?.id)
   const { pathname } = useLocation()
+  const settings = useSettings(account?.id)
+  const sb = useSiteBlock('settings').data
+  const [open, setOpen] = useState(isUnlocked)
   if (!ready) return <PageLoading />
   if (!account) return <Navigate to={`/login?next=${encodeURIComponent(pathname)}`} replace />
+  if (settings.isPending || !sb) return <PageLoading />
+  const s = settings.data
+  if (s?.has_pin && s.pin_for_parent && !open && !isUnlocked()) {
+    return (
+      <div className="glass-gold mx-auto mt-10 max-w-md rounded-[2rem] p-6">
+        <PinPad
+          b={sb}
+          hasPin
+          onOk={() => {
+            unlockParent()
+            setOpen(true)
+          }}
+        />
+      </div>
+    )
+  }
   return (
     <Async {...block}>
       {(b) => (

@@ -19,6 +19,7 @@ const AccountPage = page(() => import('./pages/AccountPage'))
 const KidsPage = page(() => import('./pages/KidsPage'))
 const ParentHome = page(() => import('./pages/parent/ParentHome'))
 const ParentKids = page(() => import('./pages/parent/ParentKids'))
+const ParentSettings = page(() => import('./pages/parent/ParentSettings'))
 const ParentReports = page(() => import('./pages/parent/ParentReports'))
 const SearchPage = page(() => import('./pages/SearchPage'))
 const LessonPage = page(() => import('./pages/LessonPage'))
@@ -91,6 +92,7 @@ export default function App() {
         <Route path="kids" element={<KidsPage />} />
         <Route path="parent" element={<ParentHome />} />
         <Route path="parent/kids" element={<ParentKids />} />
+        <Route path="parent/settings" element={<ParentSettings />} />
         <Route path="parent/reports" element={<ParentReports />} />
         <Route path="parent/reports/:id" element={<ParentReports />} />
         <Route path="activities" element={<ActivitiesPage />} />

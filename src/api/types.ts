@@ -111,6 +111,82 @@ export type StoryTopic = {
 export type NavLinkItem = { to: string; label: string; icon?: string }
 
 export type SiteBlocks = {
+  forgot: {
+    page_title: string
+    page_subtitle: string
+    back_login: string
+    title: string
+    body: string
+    email_label: string
+    email_placeholder: string
+    send: string
+    remember: string
+    privacy_note: string
+    steps_title: string
+    steps: { title: string; body: string }[]
+    no_mail_title: string
+    no_mail_body: string
+    security_title: string
+    security_points: string[]
+    sent_title: string
+    sent_body: string
+    resend: string
+    no_account_title: string
+    no_account_body: string
+    no_account_cta: string
+  }
+  settings: {
+    title: string
+    subtitle: string
+    screen_title: string
+    limit_on: string
+    per_day: string
+    no_limit: string
+    min_label: string
+    max_label: string
+    bedtime_on: string
+    bedtime: string
+    wake_time: string
+    content_title: string
+    hide_games_school: string
+    sound_title: string
+    click_sounds: string
+    volume: string
+    weekly_report: string
+    renew_alert: string
+    time_alert: string
+    pin_title: string
+    pin_label: string
+    pin_set: string
+    pin_change: string
+    pin_remove: string
+    pin_for_parent: string
+    pin_for_payment: string
+    pin_old: string
+    pin_new: string
+    pin_confirm: string
+    pin_mismatch: string
+    pin_wrong: string
+    pin_locked: string
+    pin_saved: string
+    pin_enter: string
+    pin_forgot: string
+    password_label: string
+    save: string
+    cancel: string
+    saved: string
+    apply_note: string
+    guard_time_title: string
+    guard_time_body: string
+    guard_bed_title: string
+    guard_bed_body: string
+    guard_games_title: string
+    guard_games_body: string
+    guard_learn: string
+    guard_parent: string
+    guard_switch: string
+    warn_5: string
+  }
   parent: {
     nav: NavLinkItem[]
     note_title: string

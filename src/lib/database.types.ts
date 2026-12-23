@@ -381,6 +381,20 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"parent_settings": {
+                  Row: {
+                    "bedtime": string,"bedtime_on": boolean,"click_sounds": boolean,"hide_games_school": boolean,"pin_fails": number,"pin_for_parent": boolean,"pin_for_payment": boolean,"pin_hash": string | null,"pin_locked_until": string | null,"renew_alert": boolean,"time_alert": boolean,"updated_at": string,"user_id": string,"volume": number,"wake_time": string,"weekly_report": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bedtime"?: string,"bedtime_on"?: boolean,"click_sounds"?: boolean,"hide_games_school"?: boolean,"pin_fails"?: number,"pin_for_parent"?: boolean,"pin_for_payment"?: boolean,"pin_hash"?: string | null,"pin_locked_until"?: string | null,"renew_alert"?: boolean,"time_alert"?: boolean,"updated_at"?: string,"user_id": string,"volume"?: number,"wake_time"?: string,"weekly_report"?: boolean
+                  }
+                  Update: {
+                    "bedtime"?: string,"bedtime_on"?: boolean,"click_sounds"?: boolean,"hide_games_school"?: boolean,"pin_fails"?: number,"pin_for_parent"?: boolean,"pin_for_payment"?: boolean,"pin_hash"?: string | null,"pin_locked_until"?: string | null,"renew_alert"?: boolean,"time_alert"?: boolean,"updated_at"?: string,"user_id"?: string,"volume"?: number,"wake_time"?: string,"weekly_report"?: boolean
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"plans": {
                   Row: {
                     "badge": string | null,"currency": string,"equivalent": string | null,"full_title": string,"highlighted": boolean,"icon": string,"note": string | null,"period": string,"period_label": string,"price": number,"slug": string,"sort": number,"tagline": string | null,"title": string,"trial_days": number
@@ -743,6 +757,9 @@ isOneToOne: false
 "ar_norm":
 { Args: { "t": string }; Returns: string
                            },
+"check_pin":
+{ Args: { "p_pin": string }; Returns: string
+                           },
 "child_report":
 { Args: { "p_child": string,"p_days"?: number }; Returns: Json
                            },
@@ -767,14 +784,23 @@ isOneToOne: false
 "my_children":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
+"my_settings":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_stars":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "record_game_play":
 { Args: { "p_item": string,"p_stars": number }; Returns: undefined
                            },
+"reset_pin_with_password":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "save_progress":
 { Args: { "p_activity": string,"p_lesson_key": string,"p_stars": number }; Returns: undefined
+                           },
+"save_settings":
+{ Args: { "p": Json }; Returns: undefined
                            },
 "search_content":
 { Args: { "q": string }; Returns: {
@@ -783,6 +809,9 @@ isOneToOne: false
                            },
 "set_cancel_at_period_end":
 { Args: { "p_cancel": boolean }; Returns: undefined
+                           },
+"set_pin":
+{ Args: { "p_new": string,"p_old": string }; Returns: string
                            },
 "start_trial":
 { Args: { "p_plan": string }; Returns: string

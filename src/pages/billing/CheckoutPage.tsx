@@ -9,6 +9,8 @@ import SubscriptionStatus from '../../components/billing/SubscriptionStatus'
 import { usePlans, useSiteBlock } from '../../api/queries'
 import type { Plan, SiteBlocks } from '../../api/types'
 import { useAccount, withNext } from '../../lib/auth'
+import { isUnlocked, unlockParent, useSettings } from '../../lib/settings'
+import PinPad from '../../components/kids/PinPad'
 import { formatDate, useMySubscription, useStartTrial } from '../../lib/access'
 import { pop } from '../../lib/sound'
 import { ar } from '../../lib/storyFormat'
@@ -20,9 +22,20 @@ export default function CheckoutPage() {
   const { pathname, search } = useLocation()
   const block = useSiteBlock('subscribe')
   const plans = usePlans()
+  const settings = useSettings(account?.id)
+  const sb = useSiteBlock('settings').data
+  const [open, setOpen] = useState(isUnlocked)
   if (!ready) return <PageLoading />
   // لازم حساب حقيقي، فبنودّيه يسجّل ويرجع هنا
   if (!account) return <Navigate to={withNext('/register', pathname + search)} replace />
+  if (settings.isPending || !sb) return <PageLoading />
+  // ولي الأمر مفعّل "الرقم السري قبل أي دفع"
+  if (settings.data?.has_pin && settings.data.pin_for_payment && !open)
+    return (
+      <div className="glass-gold mx-auto mt-10 max-w-md rounded-[2rem] p-6">
+        <PinPad b={sb} hasPin onOk={() => (unlockParent(), setOpen(true))} />
+      </div>
+    )
   const data = block.data && plans.data ? { block: block.data, plans: plans.data } : undefined
   return (
     <Async data={data} isLoading={block.isLoading || plans.isLoading} error={block.error ?? plans.error} refetch={() => (block.refetch(), plans.refetch())}>
