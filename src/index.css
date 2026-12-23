@@ -112,8 +112,25 @@ body {
   .print-root {
     display: block;
   }
+  /* الشهادات بالعرض */
+  @page landscape {
+    size: A4 landscape;
+    margin: 0;
+  }
+  .print-root.landscape {
+    page: landscape;
+  }
   .print-root .print-sheet {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 }
+
+/* فانوس: بيطفو ويرمش ويسلّم */
+@keyframes fanous-float { 50% { transform: translateY(-6%); } }
+@keyframes fanous-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
+@keyframes fanous-wave { 50% { transform: rotate(-28deg); } }
+.fanous-float { animation: fanous-float 3.2s ease-in-out infinite; }
+.fanous-eye { transform-box: fill-box; transform-origin: center; animation: fanous-blink 4.2s infinite; }
+.fanous-wave { transform-box: fill-box; transform-origin: 0% 100%; animation: fanous-wave 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fanous-float, .fanous-eye, .fanous-wave { animation: none; } }

@@ -129,6 +129,59 @@ export type StoryTopic = {
 
 export type NavLinkItem = { to: string; label: string; icon?: string };
 
+export type ShopKind =
+  | "color"
+  | "hat"
+  | "glasses"
+  | "pet"
+  | "decor"
+  | "background";
+type RewardsText =
+  | "room_title"
+  | "room_subtitle"
+  | "wallet"
+  | "earn_cta"
+  | "streak_title"
+  | "streak_days"
+  | "streak_zero"
+  | "streak_today_done"
+  | "streak_today_todo"
+  | "streak_best"
+  | "milestones_title"
+  | "claim"
+  | "claimed"
+  | "locked"
+  | "claim_done_title"
+  | "claim_done_sub"
+  | "shop_title"
+  | "buy"
+  | "free"
+  | "wear"
+  | "remove"
+  | "put"
+  | "take"
+  | "using"
+  | "not_enough"
+  | "bought_title"
+  | "bought_sub"
+  | "chip_title"
+  | "cert_title"
+  | "cert_empty"
+  | "cert_open"
+  | "cert_heading"
+  | "cert_given"
+  | "cert_for_badge"
+  | "cert_for_level"
+  | "cert_line"
+  | "cert_date"
+  | "cert_sign"
+  | "cert_name_label"
+  | "cert_name_ph"
+  | "cert_print"
+  | "cert_tip"
+  | "cert_back"
+  | "cert_locked";
+
 type SchoolText =
   | "note_title"
   | "note_body"
@@ -319,6 +372,11 @@ export type SiteBlocks = {
     guard_parent: string;
     guard_switch: string;
     warn_5: string;
+  };
+  rewards: Record<RewardsText, string> & {
+    kinds: Record<ShopKind, string>;
+    kind_icons: Record<ShopKind, string>;
+    errors: Record<string, string>;
   };
   school: Record<SchoolText, string> & {
     nav: NavLinkItem[];

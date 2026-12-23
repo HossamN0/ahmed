@@ -1,0 +1,56 @@
+-- نصوص أوضة فانوس والمتجر وسلسلة الأيام والشهادات (بتتعدّل من لوحة التحكم)
+insert into public.site_blocks (key, value) values ('rewards', $j${
+  "room_title": "أوضة فانوس",
+  "room_subtitle": "اجمع نجوم من الدروس والألعاب، واشتري حاجات حلوة لفانوس وأوضته",
+  "wallet": "نجومك",
+  "earn_cta": "اجمع نجوم أكتر",
+  "streak_title": "سلسلة الأيام",
+  "streak_days": "{n} يوم ورا بعض",
+  "streak_zero": "العب النهارده وابدأ سلسلتك!",
+  "streak_today_done": "برافو! لعبت النهارده ✅",
+  "streak_today_todo": "العب أي حاجة النهارده علشان السلسلة ماتقطعش",
+  "streak_best": "أطول سلسلة: {n} يوم",
+  "milestones_title": "جوايز السلسلة",
+  "claim": "خُد {n} ⭐",
+  "claimed": "اتاخدت ✓",
+  "locked": "فاضل {n} يوم",
+  "claim_done_title": "جايزة السلسلة! 🔥",
+  "claim_done_sub": "+{n} نجمة في محفظتك",
+  "shop_title": "المتجر",
+  "kinds": {"color": "الألوان", "hat": "القبعات", "glasses": "النضارات", "pet": "الأصحاب", "decor": "ديكور الأوضة", "background": "الخلفيات"},
+  "kind_icons": {"color": "🎨", "hat": "🎩", "glasses": "🕶️", "pet": "🐾", "decor": "🧸", "background": "🖼️"},
+  "buy": "اشتري",
+  "free": "ببلاش",
+  "wear": "البس",
+  "remove": "اقلع",
+  "put": "حطّه في الأوضة",
+  "take": "شيله",
+  "using": "مستخدم ✓",
+  "not_enough": "محتاج {n} ⭐ كمان",
+  "bought_title": "مبروك! 🎉",
+  "bought_sub": "{item} بقى بتاعك",
+  "errors": {"not_enough": "النجوم مش مكفية لسه، العب واجمع نجوم أكتر ⭐", "owned": "إنت عندك دي خلاص", "claimed": "الجايزة دي اتاخدت قبل كده", "not_yet": "لسه موصلتش للجايزة دي", "default": "حصلت مشكلة، جرّب تاني"},
+  "chip_title": "سلسلة الأيام: {n}",
+  "cert_title": "شهاداتي",
+  "cert_empty": "خلّص وسام أو اطلع مستوى جديد علشان تاخد شهادة تطبعها 🏅",
+  "cert_open": "الشهادة",
+  "cert_heading": "شهادة تقدير",
+  "cert_given": "الشهادة دي متقدّمة للبطل",
+  "cert_for_badge": "علشان خد وسام",
+  "cert_for_level": "علشان وصل لمستوى",
+  "cert_line": "برافو عليك! إنت شاطر وبتتعلّم كل يوم 🌟",
+  "cert_date": "التاريخ",
+  "cert_sign": "فانوس",
+  "cert_name_label": "اسم البطل على الشهادة",
+  "cert_name_ph": "اكتب الاسم هنا",
+  "cert_print": "اطبع الشهادة",
+  "cert_tip": "اطبعها على ورق A4 بالعرض، أو اختار «حفظ كـ PDF» من نافذة الطباعة",
+  "cert_back": "رجوع لنجومي",
+  "cert_locked": "الشهادة دي لسه مقفولة — كمّل وهتاخدها 💪"
+}$j$::jsonb)
+on conflict (key) do update set value = excluded.value;
+
+-- لينك الأوضة في القايمة اللي تحت
+update public.site_blocks
+set value = jsonb_set(value, '{bottom}', (value -> 'bottom') || '[{"to": "/room", "icon": "🧸", "label": "أوضتي"}]'::jsonb)
+where key = 'nav' and not (value -> 'bottom') @> '[{"to": "/room"}]'::jsonb;

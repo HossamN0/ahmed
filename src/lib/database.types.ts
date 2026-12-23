@@ -421,6 +421,32 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"outfits": {
+                  Row: {
+                    "child_id": string | null,"item_slug": string,"slot": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "child_id"?: string | null,"item_slug": string,"slot": string,"user_id": string
+                  }
+                  Update: {
+                    "child_id"?: string | null,"item_slug"?: string,"slot"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "outfits_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "outfits_item_slug_fkey"
+      columns: ["item_slug"]
+isOneToOne: false
+      referencedRelation: "shop_items"
+      referencedColumns: ["slug"]
+    }
+                  ]
                 },"parent_settings": {
                   Row: {
                     "bedtime": string,"bedtime_on": boolean,"click_sounds": boolean,"hide_games_school": boolean,"pin_fails": number,"pin_for_parent": boolean,"pin_for_payment": boolean,"pin_hash": string | null,"pin_locked_until": string | null,"renew_alert": boolean,"time_alert": boolean,"updated_at": string,"user_id": string,"volume": number,"wake_time": string,"weekly_report": boolean
@@ -483,6 +509,46 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"purchases": {
+                  Row: {
+                    "child_id": string | null,"created_at": string,"id": number,"item_slug": string,"price": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "child_id"?: string | null,"created_at"?: string,"id"?: never,"item_slug": string,"price": number,"user_id": string
+                  }
+                  Update: {
+                    "child_id"?: string | null,"created_at"?: string,"id"?: never,"item_slug"?: string,"price"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "purchases_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "purchases_item_slug_fkey"
+      columns: ["item_slug"]
+isOneToOne: false
+      referencedRelation: "shop_items"
+      referencedColumns: ["slug"]
+    }
+                  ]
+                },"shop_items": {
+                  Row: {
+                    "active": boolean,"kind": string,"look": NonNullable<Json>,"price": number,"slug": string,"sort": number,"title": string,"item_slot": string | null
+                  }
+                  ComputedFields: "item_slot"
+                  Insert: {
+                    "active"?: boolean,"kind": string,"look"?: NonNullable<Json>,"price": number,"slug": string,"sort"?: number,"title": string
+                  }
+                  Update: {
+                    "active"?: boolean,"kind"?: string,"look"?: NonNullable<Json>,"price"?: number,"slug"?: string,"sort"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"site_blocks": {
                   Row: {
                     "key": string,"value": NonNullable<Json>
@@ -536,6 +602,40 @@ isOneToOne: true
       referencedRelation: "stories"
       referencedColumns: ["id"]
     }
+                  ]
+                },"streak_claims": {
+                  Row: {
+                    "child_id": string | null,"claimed_at": string,"days": number,"id": number,"stars": number,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "child_id"?: string | null,"claimed_at"?: string,"days": number,"id"?: never,"stars": number,"user_id": string
+                  }
+                  Update: {
+                    "child_id"?: string | null,"claimed_at"?: string,"days"?: number,"id"?: never,"stars"?: number,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "streak_claims_child_id_fkey"
+      columns: ["child_id"]
+isOneToOne: false
+      referencedRelation: "children"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"streak_milestones": {
+                  Row: {
+                    "days": number,"icon": string,"id": number,"stars": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "days": number,"icon"?: string,"id"?: never,"stars": number,"title": string
+                  }
+                  Update: {
+                    "days"?: number,"icon"?: string,"id"?: never,"stars"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
                   ]
                 },"subscriptions": {
                   Row: {
@@ -878,6 +978,9 @@ isOneToOne: true
 "ar_norm":
 { Args: { "t": string }; Returns: string
                            },
+"buy_item":
+{ Args: { "p_slug": string }; Returns: number
+                           },
 "check_pin":
 { Args: { "p_pin": string }; Returns: string
                            },
@@ -887,11 +990,20 @@ isOneToOne: true
 "claim_guest_progress":
 { Args: { "p_guest": string }; Returns: number
                            },
+"claim_guest_rewards":
+{ Args: { "p_guest": string }; Returns: undefined
+                           },
+"claim_streak":
+{ Args: { "p_days": number }; Returns: number
+                           },
 "current_child":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
 "delete_my_account":
 { Args: Record<PropertyKey, never>; Returns: undefined
+                           },
+"equip_item":
+{ Args: { "p_on"?: boolean,"p_slug": string }; Returns: undefined
                            },
 "is_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -899,13 +1011,22 @@ isOneToOne: true
 "is_subscriber":
 { Args: Record<PropertyKey, never>; Returns: boolean
                            },
+"item_slot":
+{ Args: { "i": Omit<Database["public"]['Tables']["shop_items"]['Row'], Database["public"]['Tables']["shop_items"]['ComputedFields']> }; Returns: string
+                           },
 "local_today":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"my_active_days":
+{ Args: Record<PropertyKey, never>; Returns: string[]
                            },
 "my_assignments":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "my_children":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
+"my_rewards":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
 "my_settings":
@@ -943,6 +1064,9 @@ isOneToOne: true
 "start_trial":
 { Args: { "p_plan": string }; Returns: string
                            },
+"streak_info":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "sub_state":
 { Args: { "s": Omit<Database["public"]['Tables']["subscriptions"]['Row'], Database["public"]['Tables']["subscriptions"]['ComputedFields']> }; Returns: string
                            },
@@ -956,6 +1080,9 @@ isOneToOne: true
                            },
 "track_activity":
 { Args: { "p_category": string,"p_image": string,"p_kind": string,"p_open": boolean,"p_ref": string,"p_seconds": number,"p_title": string }; Returns: undefined
+                           },
+"wallet_stars":
+{ Args: Record<PropertyKey, never>; Returns: number
                            }
           }
           Enums: {

@@ -11,21 +11,31 @@ const toAr = (n: number | string) =>
   String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[+d]);
 
 // بيصغّر الورقة على قد المكان اللي هي فيه
-export function FitSheet({ children }: { children: ReactNode }) {
+export function FitSheet({
+  children,
+  width = W,
+  height = H,
+}: {
+  children: ReactNode;
+  width?: number;
+  height?: number;
+}) {
   const box = useRef<HTMLDivElement>(null);
   const [k, setK] = useState(1);
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setK(Math.min(1, el.clientWidth / W)));
+    const ro = new ResizeObserver(() =>
+      setK(Math.min(1, el.clientWidth / width)),
+    );
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [width]);
   return (
-    <div ref={box} className="sheet-fit w-full" style={{ height: H * k }}>
+    <div ref={box} className="sheet-fit w-full" style={{ height: height * k }}>
       <div
         className="sheet-scale origin-top-right"
-        style={{ width: W, transform: `scale(${k})` }}
+        style={{ width, transform: `scale(${k})` }}
       >
         {children}
       </div>

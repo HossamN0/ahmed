@@ -32,3 +32,14 @@ async function fetchMyStars(): Promise<MyStars> {
 
 // تحت مفتاح progress عشان يتحدّث لوحده لما الطفل ياخد نجوم جديدة
 export const useMyStars = () => useQuery({ queryKey: ['progress', 'stars'], queryFn: fetchMyStars, staleTime: 30_000 })
+
+// كل المستويات (للشهادات)
+export const useLevels = () =>
+  useQuery({
+    queryKey: ['levels'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('levels').select('*').order('min_stars')
+      if (error) throw new Error(error.message)
+      return data as Level[]
+    },
+  })
