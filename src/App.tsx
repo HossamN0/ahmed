@@ -21,6 +21,11 @@ const ParentHome = page(() => import('./pages/parent/ParentHome'))
 const ParentKids = page(() => import('./pages/parent/ParentKids'))
 const ParentSettings = page(() => import('./pages/parent/ParentSettings'))
 const ParentReports = page(() => import('./pages/parent/ParentReports'))
+const SchoolHome = page(() => import('./pages/school/SchoolHome'))
+const SchoolClasses = page(() => import('./pages/school/SchoolClasses'))
+const SchoolStudents = page(() => import('./pages/school/SchoolStudents'))
+const SchoolAssignments = page(() => import('./pages/school/SchoolAssignments'))
+const SchoolReports = page(() => import('./pages/school/SchoolReports'))
 const SearchPage = page(() => import('./pages/SearchPage'))
 const LessonPage = page(() => import('./pages/LessonPage'))
 const TracePage = page(() => import('./pages/activities/TracePage'))
@@ -95,6 +100,13 @@ export default function App() {
         <Route path="parent/settings" element={<ParentSettings />} />
         <Route path="parent/reports" element={<ParentReports />} />
         <Route path="parent/reports/:id" element={<ParentReports />} />
+        <Route path="school" element={<SchoolHome />} />
+        <Route path="school/classes" element={<SchoolClasses />} />
+        <Route path="school/students" element={<SchoolStudents />} />
+        <Route path="school/assignments" element={<SchoolAssignments />} />
+        <Route path="school/reports" element={<SchoolReports />} />
+        <Route path="school/reports/:id" element={<ParentReports />} />
+        <Route path="school/settings" element={<ParentSettings />} />
         <Route path="activities" element={<ActivitiesPage />} />
         <Route path="terms" element={<LegalPage />} />
         <Route path="privacy" element={<LegalPage />} />

@@ -6,7 +6,7 @@ import { useAccount } from '../../lib/auth'
 import { useActiveChildId, useMyChildren } from '../../lib/children'
 import { PageLoading } from '../QueryState'
 
-const open = ['/kids', '/parent', '/account', '/login', '/register', '/forgot-password', '/reset-password', '/subscribe', '/checkout', '/terms', '/privacy']
+const open = ['/kids', '/parent', '/school', '/account', '/login', '/register', '/forgot-password', '/reset-password', '/subscribe', '/checkout', '/terms', '/privacy']
 
 export default function ChildGate({ children }: { children: ReactNode }) {
   const { account } = useAccount()

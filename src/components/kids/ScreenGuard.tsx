@@ -11,7 +11,7 @@ import { addExtraMinutes, extraMinutes, inBedtime, isSchoolDay, useSettings } fr
 import Mascot from '../fx/Mascot'
 import PinPad from './PinPad'
 
-const open = ['/kids', '/parent', '/account', '/login', '/register', '/forgot-password', '/reset-password', '/subscribe', '/checkout', '/terms', '/privacy']
+const open = ['/kids', '/parent', '/school', '/account', '/login', '/register', '/forgot-password', '/reset-password', '/subscribe', '/checkout', '/terms', '/privacy']
 const today = () => new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Cairo' })
 
 export default function ScreenGuard({ children }: { children: ReactNode }) {

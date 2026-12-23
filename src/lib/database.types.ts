@@ -71,6 +71,26 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"assignments": {
+                  Row: {
+                    "class_id": string | null,"created_at": string,"due": string | null,"id": string,"image": string,"kind": string,"link": string,"note": string,"owner_id": string,"ref": string,"starts": string,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "class_id"?: string | null,"created_at"?: string,"due"?: string | null,"id"?: string,"image"?: string,"kind": string,"link": string,"note"?: string,"owner_id": string,"ref": string,"starts"?: string,"title": string
+                  }
+                  Update: {
+                    "class_id"?: string | null,"created_at"?: string,"due"?: string | null,"id"?: string,"image"?: string,"kind"?: string,"link"?: string,"note"?: string,"owner_id"?: string,"ref"?: string,"starts"?: string,"title"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "assignments_class_id_fkey"
+      columns: ["class_id"]
+isOneToOne: false
+      referencedRelation: "classes"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"badges": {
                   Row: {
                     "category_slug": string | null,"description": string,"goal": number,"icon": string,"kind": string,"slug": string,"sort": number,"title": string
@@ -107,14 +127,34 @@ isOneToOne: false
                   ]
                 },"children": {
                   Row: {
-                    "avatar": string,"birth_year": number,"color": string,"created_at": string,"daily_minutes": number | null,"id": string,"name": string,"parent_id": string
+                    "avatar": string,"birth_year": number,"class_id": string | null,"color": string,"created_at": string,"daily_minutes": number | null,"id": string,"name": string,"parent_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar"?: string,"birth_year": number,"color"?: string,"created_at"?: string,"daily_minutes"?: number | null,"id"?: string,"name": string,"parent_id": string
+                    "avatar"?: string,"birth_year": number,"class_id"?: string | null,"color"?: string,"created_at"?: string,"daily_minutes"?: number | null,"id"?: string,"name": string,"parent_id": string
                   }
                   Update: {
-                    "avatar"?: string,"birth_year"?: number,"color"?: string,"created_at"?: string,"daily_minutes"?: number | null,"id"?: string,"name"?: string,"parent_id"?: string
+                    "avatar"?: string,"birth_year"?: number,"class_id"?: string | null,"color"?: string,"created_at"?: string,"daily_minutes"?: number | null,"id"?: string,"name"?: string,"parent_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "children_class_id_fkey"
+      columns: ["class_id"]
+isOneToOne: false
+      referencedRelation: "classes"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"classes": {
+                  Row: {
+                    "age_label": string,"color": string,"created_at": string,"icon": string,"id": string,"name": string,"owner_id": string,"teacher": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "age_label"?: string,"color"?: string,"created_at"?: string,"icon"?: string,"id"?: string,"name": string,"owner_id": string,"teacher"?: string
+                  }
+                  Update: {
+                    "age_label"?: string,"color"?: string,"created_at"?: string,"icon"?: string,"id"?: string,"name"?: string,"owner_id"?: string,"teacher"?: string
                   }
                   Relationships: [
                     
@@ -411,14 +451,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "account_type": string,"child_limit": number,"created_at": string,"id": string,"parent_name": string,"phone": string | null
+                    "account_type": string,"child_limit": number,"created_at": string,"id": string,"org_name": string,"parent_name": string,"phone": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "account_type"?: string,"child_limit"?: number,"created_at"?: string,"id": string,"parent_name"?: string,"phone"?: string | null
+                    "account_type"?: string,"child_limit"?: number,"created_at"?: string,"id": string,"org_name"?: string,"parent_name"?: string,"phone"?: string | null
                   }
                   Update: {
-                    "account_type"?: string,"child_limit"?: number,"created_at"?: string,"id"?: string,"parent_name"?: string,"phone"?: string | null
+                    "account_type"?: string,"child_limit"?: number,"created_at"?: string,"id"?: string,"org_name"?: string,"parent_name"?: string,"phone"?: string | null
                   }
                   Relationships: [
                     
@@ -689,10 +729,14 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "add_child":
-{ Args: { "p_age": number,"p_avatar": string,"p_color": string,"p_name": string }; Returns: {
+            "add_assignment":
+{ Args: { "p_class": string,"p_due"?: string,"p_image"?: string,"p_kind": string,"p_link": string,"p_note"?: string,"p_ref": string,"p_title": string }; Returns: string
+                           },
+"add_child":
+{ Args: { "p_age": number,"p_avatar"?: string,"p_class"?: string,"p_color"?: string,"p_name": string }; Returns: {
               "avatar": string,
 "birth_year": number,
+"class_id": string | null,
 "color": string,
 "created_at": string,
 "daily_minutes": number | null,
@@ -703,6 +747,23 @@ isOneToOne: false
                           SetofOptions: {
         from: "*"
         to: "children"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"add_class":
+{ Args: { "p_age_label"?: string,"p_color"?: string,"p_icon"?: string,"p_name": string,"p_teacher"?: string }; Returns: {
+              "age_label": string,
+"color": string,
+"created_at": string,
+"icon": string,
+"id": string,
+"name": string,
+"owner_id": string,
+"teacher": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "classes"
         isOneToOne: true
         isSetofReturn: false
       } },
@@ -781,6 +842,9 @@ isOneToOne: false
 "local_today":
 { Args: Record<PropertyKey, never>; Returns: string
                            },
+"my_assignments":
+{ Args: Record<PropertyKey, never>; Returns: Json
+                           },
 "my_children":
 { Args: Record<PropertyKey, never>; Returns: Json
                            },
@@ -801,6 +865,9 @@ isOneToOne: false
                            },
 "save_settings":
 { Args: { "p": Json }; Returns: undefined
+                           },
+"school_report":
+{ Args: { "p_class"?: string,"p_days"?: number }; Returns: Json
                            },
 "search_content":
 { Args: { "q": string }; Returns: {
