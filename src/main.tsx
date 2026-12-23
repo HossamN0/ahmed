@@ -10,6 +10,7 @@ import { ensureSession, supabaseConfigured } from "./lib/supabase";
 import { startAuth } from "./lib/auth";
 import { persistPublic } from "./lib/persist";
 import { captureRefFromUrl } from "./lib/referral";
+import { startPwa } from "./lib/pwa";
 
 // المحتوى مش بيتغيّر كل ثانية: بنحتفظ بيه ٥ دقايق قبل ما نجيبه تاني
 const queryClient = new QueryClient({
@@ -21,6 +22,7 @@ const queryClient = new QueryClient({
 const loadMotion = () => import("./lib/motionFeatures").then((r) => r.default);
 
 captureRefFromUrl();
+startPwa();
 persistPublic(queryClient);
 startAuth(queryClient);
 if (supabaseConfigured) ensureSession();

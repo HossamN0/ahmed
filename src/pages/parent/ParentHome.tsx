@@ -1,6 +1,7 @@
 // الرئيسية بتاعة ولي الأمر: كارت لكل طفل (النهارده، الأسبوع، النجوم، آخر نشاط)
 import { Link, useNavigate } from "react-router-dom";
 import { m as motion } from "motion/react";
+import InstallCard from "../../components/pwa/InstallCard";
 import ParentShell, { type ParentCtx } from "./ParentShell";
 import {
   ago,
@@ -26,6 +27,7 @@ function Home({ b, kids, userId }: ParentCtx) {
   const week = kids.children.reduce((s, k) => s + k.week_seconds, 0);
   return (
     <div className="space-y-6">
+      <InstallCard />
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {kids.children.map((k, i) => (
           <KidSummary key={k.id} k={k} i={i} b={b} userId={userId} />

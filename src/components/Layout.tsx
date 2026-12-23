@@ -5,6 +5,8 @@ import StarryBackground from './StarryBackground'
 import Header from './Header'
 import BottomNav from './BottomNav'
 import RefToast from './share/RefToast'
+import { OfflineBar } from './pwa/AppChrome'
+import { useSeo } from '../lib/seo'
 import MagicTrail from './fx/MagicTrail'
 import { PageLoading } from './QueryState'
 import ChildGate from './kids/ChildGate'
@@ -13,6 +15,7 @@ import ScreenGuard from './kids/ScreenGuard'
 export default function Layout() {
   const { pathname } = useLocation()
   const outlet = useOutlet()
+  useSeo()
 
   // كل صفحة جديدة تفتح من فوق
   useEffect(() => {
@@ -41,6 +44,7 @@ export default function Layout() {
         </motion.main>
         <BottomNav />
         <RefToast />
+        <OfflineBar />
         <MagicTrail />
       </div>
     </MotionConfig>

@@ -436,6 +436,33 @@ export type SiteBlocks = {
     | "nav",
     string
   > & { how: { icon: string; text: string }[] };
+  seo: Record<
+    | "site_name"
+    | "short_name"
+    | "title"
+    | "suffix"
+    | "description"
+    | "share_title"
+    | "share_description"
+    | "image_alt",
+    string
+  > & {
+    pages: Record<string, { title?: string; description?: string }>;
+  };
+  pwa: Record<
+    | "install_title"
+    | "install_body"
+    | "install"
+    | "later"
+    | "ios_title"
+    | "ok"
+    | "menu"
+    | "offline"
+    | "online",
+    string
+  > & {
+    ios_steps: string[];
+  };
   share: Record<
     "wa" | "more" | "copied" | "cert" | "story" | "cartoon" | "song",
     string

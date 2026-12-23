@@ -11,6 +11,8 @@ import { logout, useAccount } from "../lib/auth";
 import { useSiteBlock } from "../api/queries";
 import { useActiveChildId, useMyChildren, type Child } from "../lib/children";
 import { useRewards } from "../lib/rewards";
+import { promptInstall, useInstall } from "../lib/pwa";
+import InstallCard from "./pwa/InstallCard";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -183,6 +185,7 @@ export default function Header() {
                 {nav?.account}
               </NavLink>
             )}
+            <InstallItem onPick={() => setOpen(false)} />
             {account ? (
               <button
                 onClick={() => {
@@ -294,5 +297,43 @@ function StreakChip() {
         <span className="absolute -top-1 -left-1 h-3 w-3 animate-ping rounded-full bg-gold-300" />
       )}
     </Link>
+  );
+}
+
+// "ثبّت فانوس كتطبيق" في القايمة (على الآيفون بنوري الخطوات)
+function InstallItem({ onPick }: { onPick: () => void }) {
+  const mode = useInstall();
+  const b = useSiteBlock("pwa").data;
+  const [ios, setIos] = useState(false);
+  if (!mode || !b) return null;
+  return (
+    <>
+      <button
+        type="button"
+        data-install-item
+        onClick={() => {
+          onPick();
+          if (mode === "android") promptInstall();
+          else setIos(true);
+        }}
+        className="rounded-2xl px-4 py-2 text-right text-lg font-bold text-gold-200"
+      >
+        {b.menu}
+      </button>
+      {ios && (
+        <div
+          className="fixed inset-0 z-[70] grid place-items-center bg-black/60 p-4"
+          onClick={() => setIos(false)}
+        >
+          <div onClick={(e) => e.stopPropagation()} className="w-full max-w-lg">
+            <InstallCard
+              force
+              onClose={() => setIos(false)}
+              className="bg-night-900"
+            />
+          </div>
+        </div>
+      )}
+    </>
   );
 }

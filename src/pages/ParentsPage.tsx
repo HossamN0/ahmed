@@ -9,6 +9,7 @@ import Tilt3D from "../components/fx/Tilt3D";
 import { fadeUp } from "../components/fx/fadeUp";
 import FanousAvatar from "../components/rewards/FanousAvatar";
 import SectionHeader from "../components/SectionHeader";
+import InstallCard from "../components/pwa/InstallCard";
 import ShareButtons from "../components/share/ShareButtons";
 import { Async } from "../components/QueryState";
 import { useCategories, usePlans, useSiteBlock } from "../api/queries";
@@ -260,6 +261,8 @@ function Landing({ b }: { b: SiteBlocks["parents"] }) {
           </div>
         </section>
       </Reveal>
+
+      <InstallCard className="mx-auto mt-12 max-w-3xl" />
 
       <section className="mt-12 text-center">
         <p className="mb-3 text-xl font-extrabold text-gold-200">

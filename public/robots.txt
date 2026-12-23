@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /parent
+Disallow: /school
+Disallow: /account
+Disallow: /kids
+Disallow: /checkout
