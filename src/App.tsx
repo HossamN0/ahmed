@@ -15,6 +15,9 @@ const ComingSoon = page(() => import('./pages/ComingSoon'))
 const StarsPage = page(() => import('./pages/StarsPage'))
 const ActivitiesPage = page(() => import('./pages/ActivitiesPage'))
 const LegalPage = page(() => import('./pages/LegalPage'))
+const SupportPage = page(() => import('./pages/SupportPage'))
+const WorksheetsPage = page(() => import('./pages/worksheets/WorksheetsPage'))
+const WorksheetPage = page(() => import('./pages/worksheets/WorksheetPage'))
 const AccountPage = page(() => import('./pages/AccountPage'))
 const KidsPage = page(() => import('./pages/KidsPage'))
 const ParentHome = page(() => import('./pages/parent/ParentHome'))
@@ -110,6 +113,10 @@ export default function App() {
         <Route path="activities" element={<ActivitiesPage />} />
         <Route path="terms" element={<LegalPage />} />
         <Route path="privacy" element={<LegalPage />} />
+        <Route path="refund" element={<LegalPage />} />
+        <Route path="support" element={<SupportPage />} />
+        <Route path="worksheets" element={<WorksheetsPage />} />
+        <Route path="worksheets/:slug" element={<WorksheetPage />} />
         <Route path="games" element={<Navigate to="/fun/games" replace />} />
         <Route path="videos" element={<Navigate to="/fun/cartoons" replace />} />
         <Route path="stories" element={<Navigate to="/learn/islamic-stories/prophets" replace />} />

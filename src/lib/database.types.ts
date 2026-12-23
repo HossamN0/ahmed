@@ -557,6 +557,20 @@ isOneToOne: false
       referencedColumns: ["slug"]
     }
                   ]
+                },"support_tickets": {
+                  Row: {
+                    "admin_note": string,"created_at": string,"email": string,"id": string,"message": string,"name": string,"status": string,"topic": string,"updated_at": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "admin_note"?: string,"created_at"?: string,"email": string,"id"?: string,"message": string,"name": string,"status"?: string,"topic": string,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "admin_note"?: string,"created_at"?: string,"email"?: string,"id"?: string,"message"?: string,"name"?: string,"status"?: string,"topic"?: string,"updated_at"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"topic_activities": {
                   Row: {
                     "art": string | null,"free": boolean,"id": number,"image": string | null,"slug": string,"sort": number,"title": string,"topic_id": number
@@ -723,6 +737,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"worksheet_content": {
+                  Row: {
+                    "data": NonNullable<Json>,"worksheet_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "data"?: NonNullable<Json>,"worksheet_id": string
+                  }
+                  Update: {
+                    "data"?: NonNullable<Json>,"worksheet_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "worksheet_content_worksheet_id_fkey"
+      columns: ["worksheet_id"]
+isOneToOne: true
+      referencedRelation: "worksheets"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"worksheets": {
+                  Row: {
+                    "age_max": number,"age_min": number,"category": string,"color": string,"created_at": string,"emoji": string,"free": boolean,"id": string,"instructions": string,"kind": string,"slug": string,"sort": number,"title": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "age_max"?: number,"age_min"?: number,"category": string,"color"?: string,"created_at"?: string,"emoji"?: string,"free"?: boolean,"id"?: string,"instructions"?: string,"kind": string,"slug": string,"sort"?: number,"title": string
+                  }
+                  Update: {
+                    "age_max"?: number,"age_min"?: number,"category"?: string,"color"?: string,"created_at"?: string,"emoji"?: string,"free"?: boolean,"id"?: string,"instructions"?: string,"kind"?: string,"slug"?: string,"sort"?: number,"title"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {
@@ -885,6 +933,9 @@ isOneToOne: false
                            },
 "sub_state":
 { Args: { "s": Omit<Database["public"]['Tables']["subscriptions"]['Row'], Database["public"]['Tables']["subscriptions"]['ComputedFields']> }; Returns: string
+                           },
+"submit_ticket":
+{ Args: { "p_email": string,"p_message": string,"p_name": string,"p_topic": string }; Returns: string
                            },
 "today_challenge":
 { Args: Record<PropertyKey, never>; Returns: {

@@ -2,12 +2,12 @@
 import { useEffect } from 'react'
 import { ensureSession, supabase } from './supabase'
 
-export type TrackKind = 'lesson' | 'story' | 'vocab' | 'concept' | 'song' | 'cartoon' | 'game' | 'activity'
+export type TrackKind = 'lesson' | 'story' | 'vocab' | 'concept' | 'song' | 'cartoon' | 'game' | 'activity' | 'worksheet'
 export type TrackInfo = { kind: TrackKind; ref: string; title: string; category: string; image?: string | null }
 
 const BEAT = 30 // كل كام ثانية نبعت الوقت
 
-async function send(t: TrackInfo, seconds: number, open: boolean) {
+export async function send(t: TrackInfo, seconds: number, open: boolean) {
   if (!(await ensureSession())) return
   const { error } = await supabase.rpc('track_activity', {
     p_kind: t.kind,
